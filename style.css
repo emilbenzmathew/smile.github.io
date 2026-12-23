@@ -1,5 +1,5 @@
 /* ==========================================================================
-   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW (v100)
+   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW (v101)
    Theme 1: Cosmic Cyan (Default)
    Theme 2: Aquatic Acoustic Ocean (Moon Toggle)
    ========================================================================== */
@@ -1799,9 +1799,7 @@ body.solaris-theme .km-aurora-sweep {
   animation: knowmoreArrowGlide 1.55s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
 }
 
-.km-glide-arrow svg {
-  display: block;
-}
+.km-glide-arrow svg { display: block; }
 
 .knowmore-aurora-btn:hover {
   transform: translateY(-3px) scale(1.025);
@@ -1846,15 +1844,8 @@ body.solaris-theme .knowmore-aurora-btn:hover {
   transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.explore-beam-card.beam-dir-down::before {
-  top: 0;
-  bottom: auto;
-}
-
-.explore-beam-card.beam-dir-up::before {
-  bottom: 0;
-  top: auto;
-}
+.explore-beam-card.beam-dir-down::before { top: 0; bottom: auto; }
+.explore-beam-card.beam-dir-up::before { bottom: 0; top: auto; }
 
 .explore-beam-card.is-beam-focused::before {
   opacity: 0.95;
@@ -1901,9 +1892,7 @@ body.solaris-theme .explore-beam-card.is-beam-focused {
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.explore-stats-grid.is-beam-focused .explore-stat-card {
-  border-color: var(--border-strong);
-}
+.explore-stats-grid.is-beam-focused .explore-stat-card { border-color: var(--border-strong); }
 
 .explore-stat-num {
   font-family: var(--font-display);
@@ -2074,9 +2063,7 @@ body.solaris-theme .explore-teaser-card {
   background: #040812;
 }
 
-body.solaris-theme .whoami-view {
-  background: #020e17;
-}
+body.solaris-theme .whoami-view { background: #020e17; }
 
 .whoami-portrait-backdrop {
   position: absolute;
@@ -2176,9 +2163,7 @@ body.solaris-theme .whoami-portrait-vignette {
   margin-bottom: 0.75rem;
 }
 
-body.solaris-theme .whoami-kicker {
-  background: rgba(3, 20, 31, 0.72);
-}
+body.solaris-theme .whoami-kicker { background: rgba(3, 20, 31, 0.72); }
 
 .whoami-theme-dot {
   width: 6px;
@@ -2227,9 +2212,7 @@ body.solaris-theme .whoami-kicker {
   gap: 0.22rem;
 }
 
-body.solaris-theme .whoami-metric-card {
-  background: rgba(4, 23, 35, 0.48);
-}
+body.solaris-theme .whoami-metric-card { background: rgba(4, 23, 35, 0.48); }
 
 .whoami-metric-card--accent {
   background: linear-gradient(
@@ -2346,9 +2329,7 @@ body.solaris-theme .whoami-highlight-block {
   color: var(--text-primary);
 }
 
-body.solaris-theme .whoami-mantra {
-  background: rgba(4, 24, 36, 0.64);
-}
+body.solaris-theme .whoami-mantra { background: rgba(4, 24, 36, 0.64); }
 
 .mantra-dot { color: var(--accent-primary); }
 
@@ -2528,9 +2509,7 @@ body.solaris-theme .ach-spotlight-pod {
   transition: transform 0.45s ease;
 }
 
-.ach-pod-media:hover img {
-  transform: scale(1.05);
-}
+.ach-pod-media:hover img { transform: scale(1.05); }
 
 .ach-pod-tag {
   position: absolute;
@@ -2717,9 +2696,7 @@ body.solaris-theme .photo-card--live-shine::after {
   );
 }
 
-.photo-card--live-shine .achievement-img {
-  animation: achImgLiveDrift 15s ease-in-out infinite alternate;
-}
+.photo-card--live-shine .achievement-img { animation: achImgLiveDrift 15s ease-in-out infinite alternate; }
 
 .photo-frame {
   position: relative;
@@ -2882,9 +2859,7 @@ body.solaris-theme .journey-view {
   gap: 1.4rem;
 }
 
-.journey-inner .section-header {
-  margin-bottom: 0;
-}
+.journey-inner .section-header { margin-bottom: 0; }
 
 .journey-reel-viewport {
   position: relative;
@@ -2906,9 +2881,7 @@ body.solaris-theme .journey-view {
   animation: journeyReelFlow 34s linear infinite;
 }
 
-.journey-reel-viewport:hover .journey-reel-track {
-  animation-play-state: paused;
-}
+.journey-reel-viewport:hover .journey-reel-track { animation-play-state: paused; }
 
 .journey-reel-slide {
   flex: 0 0 220px;
@@ -2952,9 +2925,7 @@ body.solaris-theme .journey-view {
   transform: translateY(0);
 }
 
-.journey-story-box {
-  background: rgba(6, 12, 26, 0.58);
-}
+.journey-story-box { background: rgba(6, 12, 26, 0.58); }
 
 /* ==========================================================================
    VIEW 5A & 5B: MEDIA SPOTLIGHT & THE RETAIL KING STORY
@@ -3124,9 +3095,7 @@ body.solaris-theme .journey-view {
   transform-origin: left center;
 }
 
-.flag-waving {
-  animation: flagCleanFlutter 2.2s ease-in-out infinite;
-}
+.flag-waving { animation: flagCleanFlutter 2.2s ease-in-out infinite; }
 
 .country-stack-wrap {
   width: 100%;
@@ -3269,9 +3238,7 @@ body.solaris-theme .country-trigger-card {
 }
 
 .country-media-grid--three,
-.country-media-grid--five {
-  grid-template-columns: repeat(3, 1fr);
-}
+.country-media-grid--five { grid-template-columns: repeat(3, 1fr); }
 
 .country-media-item {
   background: var(--bg-elevated);
@@ -3352,9 +3319,7 @@ body.solaris-theme .country-trigger-card {
   box-shadow: 0 14px 30px -10px rgba(56, 189, 248, 0.35);
 }
 
-body.solaris-theme .social-card:hover {
-  box-shadow: 0 14px 30px -10px rgba(20, 184, 166, 0.38);
-}
+body.solaris-theme .social-card:hover { box-shadow: 0 14px 30px -10px rgba(20, 184, 166, 0.38); }
 
 .social-card:hover svg {
   transform: scale(1.14);
@@ -3433,23 +3398,13 @@ body.solaris-theme .social-card:hover {
 }
 
 @keyframes knowmoreArrowGlide {
-  0%, 100% {
-    transform: translateX(0px);
-    opacity: 0.9;
-  }
-  55% {
-    transform: translateX(6px);
-    opacity: 1;
-  }
+  0%, 100% { transform: translateX(0px); opacity: 0.9; }
+  55% { transform: translateX(6px); opacity: 1; }
 }
 
 @keyframes knowmoreArrowGlideHover {
-  0%, 100% {
-    transform: translateX(2px);
-  }
-  55% {
-    transform: translateX(9px);
-  }
+  0%, 100% { transform: translateX(2px); }
+  55% { transform: translateX(9px); }
 }
 
 @keyframes kmFirstImpressionFloat {
@@ -3815,9 +3770,7 @@ body.solaris-theme .social-card:hover {
    RESPONSIVE ADJUSTMENTS
    ========================================================================== */
 @media (max-width: 680px) {
-  .explore-stats-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  .explore-stats-grid { grid-template-columns: repeat(2, 1fr); }
 
   .explore-teaser-card,
   .explore-connect-strip {
@@ -3829,25 +3782,13 @@ body.solaris-theme .social-card:hover {
   .country-media-grid--three,
   .country-media-grid--five,
   .whoami-metrics,
-  .social-grid {
-    grid-template-columns: 1fr;
-  }
+  .social-grid { grid-template-columns: 1fr; }
 
-  .ach-spotlight-pod {
-    grid-template-columns: 1fr;
-  }
+  .ach-spotlight-pod { grid-template-columns: 1fr; }
+  .ach-mini-strip { grid-template-columns: repeat(2, 1fr); }
 
-  .ach-mini-strip {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .journey-reel-slide {
-    flex: 0 0 185px;
-  }
-
-  .journey-reel-slide img {
-    height: 215px;
-  }
+  .journey-reel-slide { flex: 0 0 185px; }
+  .journey-reel-slide img { height: 215px; }
 }
 
 @media (max-width: 540px) {
