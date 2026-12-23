@@ -19,6 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
     explore: document.getElementById("explore-view"),
     whoami: document.getElementById("whoami-view"),
     achievements: document.getElementById("achievements-view"),
+    journey: document.getElementById("journey-view"),
     spotlight: document.getElementById("spotlight-view"),
     retailking: document.getElementById("retail-king-view"),
     countries: document.getElementById("countries-view"),
@@ -32,6 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
     explore: "Explore",
     whoami: "Who am I?",
     achievements: "Achievements",
+    journey: "Journey",
     spotlight: "Media Spotlight",
     retailking: "The Retail King",
     countries: "Countries Visit",
@@ -45,7 +47,8 @@ document.addEventListener("DOMContentLoaded", () => {
     home: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5" /><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" /></svg>',
     explore: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" /></svg>',
     whoami: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4" /><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6" /></svg>',
-    achievements: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8" /><path d="M12 17v4" /><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" /><path d="M7 6H4v2a3 3 0 0 0 3 3" /><path d="M17 6h3v2a3 3 0 0 1-3 3" /></svg>',
+    achievements: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8" /><path d="M12 17v4" /><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" /><path d="M7 6H4v2a3 3 0 0 0 3 3" /><path d="M17 6h3v2a3 0 0 1-3 3" /></svg>',
+    journey: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2" /><path d="M8 21h8" /><path d="M12 18v3" /><circle cx="9" cy="10" r="1.5" /><path d="m21 15-5-5-6 6" /></svg>',
     spotlight: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>',
     retailking: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8" /><path d="M12 17v4" /><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" /><path d="M7 6H4v2a3 3 0 0 0 3 3" /><path d="M17 6h3v2a3 0 0 1-3 3" /></svg>',
     countries: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3.6 9h16.8" /><path d="M3.6 15h16.8" /><path d="M12 3a14 14 0 0 0 0 18" /><path d="M12 3a14 14 0 0 1 0 18" /></svg>',
@@ -88,8 +91,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const spotCtx = spotCanvas ? spotCanvas.getContext("2d") : null;
   const retailCanvas = document.getElementById("retailking-fx-canvas");
   const retailCtx = retailCanvas ? retailCanvas.getContext("2d") : null;
+  const journeyCanvas = document.getElementById("journey-fx-canvas");
+  const journeyCtx = journeyCanvas ? journeyCanvas.getContext("2d") : null;
+  const journeyWaveCanvas = document.getElementById("journey-wave-canvas");
+  const journeyWaveCtx = journeyWaveCanvas ? journeyWaveCanvas.getContext("2d") : null;
+
   let spotDots = [];
   let spotAnimId = null;
+  let journeyAnimId = null;
 
   // Theme & Lightbox
   const themeToggleBtn = document.getElementById("theme-toggle");
@@ -142,7 +151,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   // ========================================================================
-  // 0. WHO AM I? AUDIO + BEAT & VOLUME ANALYSER (Whoami_audio.mp3)
+  // 0. AUDIO + BEAT & VOLUME ANALYSER (Whoami_audio.mp3)
   // ========================================================================
   const whoamiPiano = (() => {
     const audioEl = document.getElementById("whoami-piano-audio");
@@ -260,7 +269,7 @@ document.addEventListener("DOMContentLoaded", () => {
     function startWatchdog() {
       stopWatchdog();
       watchdogTimer = setInterval(() => {
-        if (shouldPlay && !isFadingOut && currentView === "whoami" && audioEl) {
+        if (shouldPlay && !isFadingOut && (currentView === "whoami" || currentView === "journey") && audioEl) {
           ensurePlaying();
         }
       }, 900);
@@ -290,6 +299,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function start() {
+      if (shouldPlay && !isFadingOut && audioEl && !audioEl.paused) return;
       shouldPlay = true;
       isFadingOut = false;
       if (!audioEl) return;
@@ -349,9 +359,9 @@ document.addEventListener("DOMContentLoaded", () => {
       });
 
       audioEl.addEventListener("pause", () => {
-        if (shouldPlay && !isFadingOut && currentView === "whoami") {
+        if (shouldPlay && !isFadingOut && (currentView === "whoami" || currentView === "journey")) {
           setTimeout(() => {
-            if (shouldPlay && !isFadingOut && currentView === "whoami") {
+            if (shouldPlay && !isFadingOut && (currentView === "whoami" || currentView === "journey")) {
               ensurePlaying();
             }
           }, 120);
@@ -359,14 +369,14 @@ document.addEventListener("DOMContentLoaded", () => {
       });
 
       audioEl.addEventListener("stalled", () => {
-        if (shouldPlay && !isFadingOut && currentView === "whoami") {
+        if (shouldPlay && !isFadingOut && (currentView === "whoami" || currentView === "journey")) {
           ensurePlaying();
         }
       });
     }
 
     document.addEventListener("visibilitychange", () => {
-      if (!document.hidden && shouldPlay && !isFadingOut && currentView === "whoami") {
+      if (!document.hidden && shouldPlay && !isFadingOut && (currentView === "whoami" || currentView === "journey")) {
         ensurePlaying();
       }
     });
@@ -437,7 +447,6 @@ document.addEventListener("DOMContentLoaded", () => {
       volumeEnvelope += (instantVolume - volumeEnvelope) * volLerp;
 
       const combined = beatEnvelope * 0.56 + volumeEnvelope * 0.44;
-
       const speed = playing
         ? Math.max(0.52, Math.min(3.1, 0.52 + combined * 1.92))
         : 0.45;
@@ -644,6 +653,7 @@ document.addEventListener("DOMContentLoaded", () => {
       resizeCanvas();
       initCosmicScene();
       if (currentView === "whoami") startWhoamiInspiringBeatFx();
+      if (currentView === "journey") startJourneyFx();
       if (currentView === "spotlight" || currentView === "retailking") startSpotlightDotsFx();
       if (currentView === "explore") updateExploreHorizonScroll(false);
     });
@@ -945,6 +955,111 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     whoamiAnimId = requestAnimationFrame(drawInspiringBeatMotion);
+  }
+
+  // ========================================================================
+  // 2B. JOURNEY PAGE FX — RISING SPARKS + BOTTOM BEAT EQUALIZER
+  // ========================================================================
+  function stopJourneyFx() {
+    if (journeyAnimId) {
+      cancelAnimationFrame(journeyAnimId);
+      journeyAnimId = null;
+    }
+  }
+
+  function startJourneyFx() {
+    stopJourneyFx();
+    const panel = VIEWS.journey;
+    if (!panel) return;
+
+    const rect = panel.getBoundingClientRect();
+    if (journeyCanvas && journeyCtx) {
+      journeyCanvas.width = Math.max(260, Math.floor(rect.width));
+      journeyCanvas.height = Math.max(460, Math.floor(rect.height));
+    }
+
+    if (journeyWaveCanvas && journeyWaveCtx) {
+      const wRect = journeyWaveCanvas.getBoundingClientRect();
+      journeyWaveCanvas.width = Math.max(240, Math.floor(wRect.width || rect.width - 40));
+      journeyWaveCanvas.height = 64;
+    }
+
+    const cw = journeyCanvas ? journeyCanvas.width : 500;
+    const ch = journeyCanvas ? journeyCanvas.height : 800;
+
+    const sparks = Array.from({ length: 24 }, (_, idx) => ({
+      x: Math.random() * cw,
+      y: Math.random() * ch,
+      r: 0.9 + Math.random() * 1.15,
+      vy: -(0.32 + Math.random() * 0.36),
+      sway: 4 + Math.random() * 7,
+      phase: Math.random() * Math.PI * 2,
+      slot: idx % 3,
+    }));
+
+    const barCount = 32;
+
+    function drawJourneyFrame() {
+      if (currentView !== "journey") return;
+      const state = whoamiPiano.getBeatAndVolumeState();
+      const spd = state.speed;
+      const isAquatic = body.classList.contains("solaris-theme");
+      const palette = isAquatic
+        ? ["45, 212, 191", "56, 189, 248", "204, 251, 241"]
+        : ["56, 189, 248", "129, 140, 248", "224, 242, 254"];
+
+      if (journeyCanvas && journeyCtx) {
+        journeyCtx.clearRect(0, 0, journeyCanvas.width, journeyCanvas.height);
+        for (let i = 0; i < sparks.length; i++) {
+          const s = sparks[i];
+          s.phase += 0.018 * spd;
+          s.y += s.vy * spd;
+          if (s.y < -12) {
+            s.y = journeyCanvas.height + 10;
+            s.x = Math.random() * journeyCanvas.width;
+          }
+          const x = s.x + Math.sin(s.phase) * s.sway;
+          const rgb = palette[s.slot];
+          journeyCtx.beginPath();
+          journeyCtx.arc(x, s.y, s.r, 0, Math.PI * 2);
+          journeyCtx.fillStyle = `rgba(${rgb}, ${(0.35 + state.combined * 0.35).toFixed(3)})`;
+          journeyCtx.fill();
+        }
+      }
+
+      if (journeyWaveCanvas && journeyWaveCtx) {
+        const ww = journeyWaveCanvas.width;
+        const wh = journeyWaveCanvas.height;
+        journeyWaveCtx.clearRect(0, 0, ww, wh);
+        const gap = ww / barCount;
+        const t = performance.now() * 0.004 * spd;
+
+        for (let b = 0; b < barCount; b++) {
+          const norm = b / barCount;
+          const env = Math.sin(norm * Math.PI);
+          const wave =
+            0.22 +
+            0.78 *
+              Math.abs(
+                Math.sin(t + b * 0.36) * (0.45 + state.beat * 0.65) +
+                  Math.cos(t * 0.7 - b * 0.22) * state.volume * 0.35
+              );
+          const barH = Math.max(5, Math.min(wh - 10, wave * env * (wh - 10)));
+          const x = b * gap + gap * 0.22;
+          const wBar = Math.max(2, gap * 0.56);
+          const rgb = palette[b % 3];
+
+          journeyWaveCtx.fillStyle = `rgba(${rgb}, 0.85)`;
+          journeyWaveCtx.beginPath();
+          journeyWaveCtx.roundRect(x, wh - barH - 4, wBar, barH, 3);
+          journeyWaveCtx.fill();
+        }
+      }
+
+      journeyAnimId = requestAnimationFrame(drawJourneyFrame);
+    }
+
+    journeyAnimId = requestAnimationFrame(drawJourneyFrame);
   }
 
   // ========================================================================
@@ -1282,9 +1397,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!VIEWS[targetId]) return;
     stopSpotlightDotsFx();
     stopWhoamiInspiringBeatFx();
+    stopJourneyFx();
     teardownExploreHorizonScroll();
 
-    if (targetId === "whoami") {
+    if (targetId === "whoami" || targetId === "journey") {
       whoamiPiano.start();
     } else {
       whoamiPiano.stop();
@@ -1330,6 +1446,8 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     } else if (targetId === "whoami") {
       setTimeout(startWhoamiInspiringBeatFx, 70);
+    } else if (targetId === "journey") {
+      setTimeout(startJourneyFx, 70);
     } else if (targetId === "spotlight") {
       const cardOneImg = document.querySelector('.photo-card[data-slot="0"] .achievement-img');
       if (cardOneImg && spotlightFeaturePhoto && cardOneImg.src) {
@@ -1358,7 +1476,7 @@ document.addEventListener("DOMContentLoaded", () => {
     hideMenuForNavigation();
     if (targetId === currentView) return;
 
-    if (targetId === "whoami") {
+    if (targetId === "whoami" || targetId === "journey") {
       whoamiPiano.unlockIfPending();
     }
 
@@ -1526,9 +1644,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  document.querySelectorAll(".country-media-item").forEach((card) => {
+  document.querySelectorAll(".country-media-item, .journey-photo-card").forEach((card) => {
     const imgEl = card.querySelector(".achievement-img");
-    const frameEl = card.querySelector(".country-media-frame");
+    const frameEl = card.querySelector(".country-media-frame, .journey-photo-frame");
     const capEl = card.querySelector("figcaption");
     bindLightboxToFrame(frameEl, imgEl, capEl ? capEl.textContent : "");
   });
@@ -1631,6 +1749,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (currentView === "whoami") {
         startWhoamiInspiringBeatFx();
+      } else if (currentView === "journey") {
+        startJourneyFx();
       } else if (currentView === "spotlight" || currentView === "retailking") {
         startSpotlightDotsFx();
       }
