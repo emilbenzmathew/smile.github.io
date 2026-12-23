@@ -12,7 +12,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=99" type="text/css" />
+    <link rel="stylesheet" href="style.css?v=100" type="text/css" />
   </head>
   <body style="background-color:#03050c;color:#ffffff;">
     <!-- Deep-Space, Aquatic & Nebula Live Background -->
@@ -478,7 +478,7 @@
               </div>
             </div>
 
-            <!-- 4. Featured Achievements (Realistic Slow Full-Card Live Shine) -->
+            <!-- 4. Featured Achievements -->
             <div class="explore-section-block reveal-item" style="--ri: 4">
               <div class="explore-block-head">
                 <span class="explore-block-kicker">RECOGNITION</span>
@@ -538,7 +538,7 @@
               </div>
             </div>
 
-            <!-- 5. Core Focus (Entrepreneurship & Authorship — 3 Children's Books) -->
+            <!-- 5. Core Focus -->
             <div class="explore-section-block reveal-item" style="--ri: 5">
               <div class="explore-block-head">
                 <span class="explore-block-kicker">CORE FOCUS</span>
@@ -566,7 +566,7 @@
               </div>
             </div>
 
-            <!-- 6. Quick Connect Strip (GPU-Safe Orbiting Border Light Button) -->
+            <!-- 6. Quick Connect Strip -->
             <div class="explore-connect-strip explore-beam-card reveal-item" style="--ri: 6" data-explore-scroll>
               <div>
                 <h4>Ready to connect or collaborate?</h4>
@@ -584,7 +584,7 @@
           </div>
 
           <!-- ==============================================================
-               VIEW 3: WHO AM I? (B&W PORTRAIT + INSPIRING BEAT-SYNCED FX)
+               VIEW 3: WHO AM I?
                ============================================================== -->
           <div class="view-panel whoami-view" id="whoami-view" data-view="whoami" aria-hidden="true">
             <div class="whoami-portrait-backdrop" aria-hidden="true">
@@ -701,72 +701,92 @@
           </div>
 
           <!-- ==============================================================
-               VIEW 4: ACHIEVEMENTS (FIRST IMAGE + RETAIL KING BELOW, NO ADD FORM)
+               VIEW 4: ACHIEVEMENTS (STYLISH JOURNEY DECK + LIVE FX OVERLAY)
                ============================================================== -->
           <div class="view-panel achievements-view" id="achievements-view" data-view="achievements" aria-hidden="true">
-            <div class="section-header reveal-item" style="--ri: 0">
-              <span class="section-kicker">RECOGNITION &amp; MILESTONES</span>
-              <h2>Achievements</h2>
-              <p class="section-subtitle">
-                Defining moments from my entrepreneurial journey.
-              </p>
-            </div>
+            <canvas id="ach-live-canvas" class="ach-live-canvas" aria-hidden="true"></canvas>
+            <div class="ach-prism-overlay" aria-hidden="true"></div>
 
-            <div class="achievements-single-stage reveal-item" style="--ri: 1" id="achievements-cards-container">
-              <figure class="photo-card photo-card--featured photo-card--live-shine" data-slot="0">
-                <div class="photo-frame spotlight-image-trigger" data-open-spotlight title="Open Media Spotlight">
+            <div class="ach-stage-inner">
+              <div class="section-header reveal-item" style="--ri: 0">
+                <span class="section-kicker">INTERACTIVE MILESTONE TRAIL</span>
+                <h2>Achievements</h2>
+                <p class="section-subtitle">
+                  Tap a stop along the trail to bring the moment to center stage.
+                </p>
+              </div>
+
+              <div class="ach-trail-pills reveal-item" style="--ri: 1" role="tablist" aria-label="Achievement Milestones">
+                <button type="button" class="ach-trail-pill is-active" data-ach-index="0" role="tab" aria-selected="true">
+                  <span class="ach-pill-dot"></span>
+                  <span>Media Spotlight</span>
+                </button>
+                <button type="button" class="ach-trail-pill" data-ach-index="1" role="tab" aria-selected="false">
+                  <span class="ach-pill-dot"></span>
+                  <span>Retail King</span>
+                </button>
+                <button type="button" class="ach-trail-pill" data-ach-index="2" role="tab" aria-selected="false">
+                  <span class="ach-pill-dot"></span>
+                  <span>Star 1000</span>
+                </button>
+                <button type="button" class="ach-trail-pill" data-ach-index="3" role="tab" aria-selected="false">
+                  <span class="ach-pill-dot"></span>
+                  <span>Ruby Executive</span>
+                </button>
+              </div>
+
+              <div class="ach-spotlight-pod reveal-item" style="--ri: 2" id="ach-spotlight-pod">
+                <div class="ach-pod-media" id="ach-pod-media-trigger" title="Preview photo">
                   <img
                     src="achievement-1.jpg"
                     alt="At 20, I Made My First Mark in the Media"
-                    class="achievement-img"
-                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    id="ach-pod-img"
+                    onerror="this.style.display='none';"
                   />
-                  <div class="photo-placeholder">
-                    <span class="placeholder-code">achievement-1.jpg</span>
-                    <span class="placeholder-title">Media Spotlight</span>
-                  </div>
-                  <span class="photo-badge">Media interview</span>
+                  <span class="ach-pod-tag" id="ach-pod-tag">SIGNATURE@12 &bull; MEDIA</span>
                 </div>
-                <figcaption class="photo-caption">
-                  <h3>At 20, I Made My First Mark in the Media</h3>
-                  <p>Some dreams begin quietly, but their impact speaks loudly.</p>
-                  <div class="card-action-row">
-                    <button type="button" class="story-trigger-chip" data-open-spotlight>
+
+                <div class="ach-pod-body">
+                  <span class="ach-pod-step" id="ach-pod-step">STOP 01 / 04</span>
+                  <h3 id="ach-pod-title">At 20, I Made My First Mark in the Media</h3>
+                  <p id="ach-pod-desc">
+                    Some dreams begin quietly, but their impact speaks loudly. First media interview at age 20.
+                  </p>
+                  <div class="ach-pod-actions">
+                    <button type="button" class="story-trigger-chip" id="ach-pod-story-btn" data-ach-action="spotlight">
                       Read Spotlight &rarr;
                     </button>
+                    <div class="ach-pod-nav">
+                      <button type="button" class="ach-step-btn" id="ach-prev-btn" aria-label="Previous milestone">&larr;</button>
+                      <button type="button" class="ach-step-btn" id="ach-next-btn" aria-label="Next milestone">&rarr;</button>
+                    </div>
                   </div>
-                </figcaption>
-              </figure>
-
-              <figure class="photo-card photo-card--featured photo-card--live-shine" data-slot="1">
-                <div class="photo-frame retail-king-trigger" data-open-retailking title="Open Retail King Story">
-                  <img
-                    src="1000152832.jpg"
-                    alt="THE RETAIL KING — Signature@12"
-                    class="achievement-img"
-                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                  />
-                  <div class="photo-placeholder">
-                    <span class="placeholder-code">1000152832.jpg</span>
-                    <span class="placeholder-title">The Retail King</span>
-                  </div>
-                  <span class="photo-badge">Signature@12</span>
                 </div>
-                <figcaption class="photo-caption">
-                  <h3>THE RETAIL KING</h3>
-                  <p>A Title Earned Through Courage, Consistency &amp; The Power of Learning.</p>
-                  <div class="card-action-row">
-                    <button type="button" class="story-trigger-chip" data-open-retailking>
-                      Read Story &rarr;
-                    </button>
-                  </div>
-                </figcaption>
-              </figure>
+              </div>
+
+              <div class="ach-mini-strip reveal-item" style="--ri: 3">
+                <button type="button" class="ach-mini-card is-selected" data-ach-index="0">
+                  <img src="achievement-1.jpg" alt="Media Spotlight" onerror="this.style.display='none';" />
+                  <span>Media Interview</span>
+                </button>
+                <button type="button" class="ach-mini-card" data-ach-index="1">
+                  <img src="retail-king-stage.jpg" alt="Retail King" onerror="this.style.display='none';" />
+                  <span>Retail King</span>
+                </button>
+                <button type="button" class="ach-mini-card" data-ach-index="2">
+                  <img src="star-1000-milestone.jpg" alt="Star 1000" onerror="this.style.display='none';" />
+                  <span>Star 1000</span>
+                </button>
+                <button type="button" class="ach-mini-card" data-ach-index="3">
+                  <img src="journey-ruby.jpg" alt="Ruby Executive" onerror="this.style.display='none';" />
+                  <span>Ruby Executive</span>
+                </button>
+              </div>
             </div>
           </div>
 
           <!-- ==============================================================
-               VIEW 4B: JOURNEY REEL & STORY (CLEAN, NO AUDIO TEXT, NO EQUALIZER)
+               VIEW 4B: JOURNEY REEL & STORY
                ============================================================== -->
           <div class="view-panel journey-view" id="journey-view" data-view="journey" aria-hidden="true">
             <canvas id="journey-fx-canvas" class="journey-fx-canvas" aria-hidden="true"></canvas>
@@ -780,7 +800,6 @@
                 </p>
               </div>
 
-              <!-- Flowing Video-Like Journey Reel Track -->
               <div class="journey-reel-viewport" aria-label="Journey Moments Reel">
                 <div class="journey-reel-track">
                   <figure class="journey-reel-slide">
@@ -811,7 +830,6 @@
                     <img src="journey-ruby.jpg" alt="Ruby Executive Recognition" class="achievement-img" onerror="this.style.display='none';" />
                     <figcaption>Ruby Executive Recognition</figcaption>
                   </figure>
-                  <!-- Seamless loop duplicate -->
                   <figure class="journey-reel-slide" aria-hidden="true">
                     <img src="retail-king-stage.jpg" alt="" class="achievement-img" onerror="this.style.display='none';" />
                     <figcaption>Retail King Stage</figcaption>
@@ -1372,7 +1390,7 @@
           </div>
 
           <!-- ==============================================================
-               VIEW 9: CONNECT ME (GITHUB REMOVED — CLEAN 3-CARD LAYOUT)
+               VIEW 9: CONNECT ME
                ============================================================== -->
           <div class="view-panel connect-view" id="connect-view" data-view="connect" aria-hidden="true">
             <div class="section-header reveal-item" style="--ri: 0">
@@ -1456,6 +1474,6 @@
     </div>
 
     <audio id="whoami-piano-audio" src="Whoami_audio.mp3" loop preload="auto"></audio>
-    <script src="app.js?v=99"></script>
+    <script src="app.js?v=100"></script>
   </body>
 </html>
