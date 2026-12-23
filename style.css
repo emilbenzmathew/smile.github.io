@@ -1,5 +1,5 @@
 /* ==========================================================================
-   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW (v101)
+   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW (v102)
    Theme 1: Cosmic Cyan (Default)
    Theme 2: Aquatic Acoustic Ocean (Moon Toggle)
    ========================================================================== */
@@ -165,13 +165,8 @@ body.journey-clean-outer #live-bg {
   transition: opacity 0.5s ease, background 0.65s ease;
 }
 
-body.whoami-clean-outer .space-nebula {
-  opacity: 0;
-}
-
-body.journey-clean-outer .space-nebula {
-  opacity: 0.28;
-}
+body.whoami-clean-outer .space-nebula { opacity: 0; }
+body.journey-clean-outer .space-nebula { opacity: 0.28; }
 
 .space-nebula--one {
   width: 460px;
@@ -279,9 +274,7 @@ body.solaris-theme .shutter-blade {
   opacity: 0;
 }
 
-body.solaris-theme .shutter-prism-line {
-  box-shadow: 0 0 24px rgba(45, 212, 191, 0.85);
-}
+body.solaris-theme .shutter-prism-line { box-shadow: 0 0 24px rgba(45, 212, 191, 0.85); }
 
 .shutter-prism-line--a { transform: rotate(-14deg) scaleX(0); }
 .shutter-prism-line--b { transform: rotate(14deg) scaleX(0); }
@@ -342,9 +335,7 @@ body.solaris-theme .shutter-depth-badge {
   animation: shutterBadgePop 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-#main.is-card-shuttering {
-  animation: kineticCardDepth 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
+#main.is-card-shuttering { animation: kineticCardDepth 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
 /* ==========================================================================
    OVERLAY 2: HORIZON BLOOM ("Who am I?")
@@ -581,15 +572,9 @@ body.solaris-theme .flight-dest-tag {
   box-shadow: 0 0 26px rgba(20, 184, 166, 0.5);
 }
 
-.flight-transition-stage.is-flying {
-  animation: genzFlightBackdrop 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-.flight-transition-stage.is-flying .flight-route-arc {
-  animation: genzFlightArcDraw 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-.flight-transition-stage.is-flying .mini-flight-craft {
-  animation: genzFlightTakeoffGlide 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
+.flight-transition-stage.is-flying { animation: genzFlightBackdrop 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.flight-transition-stage.is-flying .flight-route-arc { animation: genzFlightArcDraw 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.flight-transition-stage.is-flying .mini-flight-craft { animation: genzFlightTakeoffGlide 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
 
 .spotlight-celeb-stage {
   position: fixed;
@@ -679,18 +664,10 @@ body.solaris-theme .spotlight-burst-label {
   box-shadow: 0 0 30px rgba(20, 184, 166, 0.65);
 }
 
-.spotlight-celeb-stage.is-celebrating {
-  animation: spotlightStageFade 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-.spotlight-celeb-stage.is-celebrating .spotlight-cone {
-  animation: spotlightConeDrop 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-.spotlight-celeb-stage.is-celebrating .spotlight-ring {
-  animation: spotlightRingExpand 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-.spotlight-celeb-stage.is-celebrating .spotlight-burst-label {
-  animation: spotlightLabelPop 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
+.spotlight-celeb-stage.is-celebrating { animation: spotlightStageFade 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.spotlight-celeb-stage.is-celebrating .spotlight-cone { animation: spotlightConeDrop 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.spotlight-celeb-stage.is-celebrating .spotlight-ring { animation: spotlightRingExpand 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.spotlight-celeb-stage.is-celebrating .spotlight-burst-label { animation: spotlightLabelPop 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
 
 /* ==========================================================================
    MINIMAL CLASSIC MENU DRAWER + BACK TRANSITION INTO 3-LINE BUTTON ONLY
@@ -707,10 +684,7 @@ body.solaris-theme .spotlight-burst-label {
 }
 
 .nav-drawer-backdrop[hidden] { display: none; }
-
-.nav-drawer-backdrop.is-open {
-  opacity: 1;
-}
+.nav-drawer-backdrop.is-open { opacity: 1; }
 
 .nav-drawer {
   position: fixed;
@@ -927,9 +901,7 @@ body.solaris-theme .nav-drawer {
   color: #03050c;
 }
 
-body.solaris-theme .nav-drawer-item.active .nav-icon {
-  color: #020c14;
-}
+body.solaris-theme .nav-drawer-item.active .nav-icon { color: #020c14; }
 
 .nav-drawer-item.active .nav-chevron {
   opacity: 1;
@@ -976,9 +948,7 @@ body.solaris-theme .nav-drawer-item.active .nav-icon {
 }
 
 @media (min-width: 681px) {
-  .glass-card {
-    transform: perspective(1400px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
-  }
+  .glass-card { transform: perspective(1400px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)); }
 }
 
 .glass-card::before {
@@ -1040,13 +1010,8 @@ body.solaris-theme .portal-sweep {
   );
 }
 
-.portal-sweep.is-sweeping-forward {
-  animation: portalCurtainForward 0.82s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.portal-sweep.is-sweeping-backward {
-  animation: portalCurtainBackward 0.82s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
+.portal-sweep.is-sweeping-forward { animation: portalCurtainForward 0.82s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.portal-sweep.is-sweeping-backward { animation: portalCurtainBackward 0.82s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
 .card-back-veil {
   position: absolute;
@@ -1101,19 +1066,10 @@ body.solaris-theme .card-back-ribbon {
   box-shadow: 0 0 18px var(--accent-primary);
 }
 
-.card-back-veil.is-back-rewinding {
-  animation: cardBackVeilSmooth 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-.card-back-veil.is-back-rewinding .card-back-ribbon {
-  animation: cardBackRibbonSmooth 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-.card-back-veil.is-back-rewinding .card-back-edge {
-  animation: cardBackEdgeSmooth 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.glass-card.is-card-rewinding {
-  animation: cardSoftRewindSettle 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
+.card-back-veil.is-back-rewinding { animation: cardBackVeilSmooth 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.card-back-veil.is-back-rewinding .card-back-ribbon { animation: cardBackRibbonSmooth 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.card-back-veil.is-back-rewinding .card-back-edge { animation: cardBackEdgeSmooth 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.glass-card.is-card-rewinding { animation: cardSoftRewindSettle 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
 /* Top Bar */
 .top-header {
@@ -1176,9 +1132,7 @@ body.solaris-theme .card-back-ribbon {
   transform: translateY(-1px);
 }
 
-body.solaris-theme .hamburger-btn:hover {
-  box-shadow: 0 0 18px rgba(20, 184, 166, 0.35);
-}
+body.solaris-theme .hamburger-btn:hover { box-shadow: 0 0 18px rgba(20, 184, 166, 0.35); }
 
 .hamburger-btn:hover .ham-line {
   width: 18px;
@@ -1289,10 +1243,7 @@ body.solaris-theme .theme-toggle {
 /* ==========================================================================
    UNIFORM CLASSIC CONTENT REVEAL
    ========================================================================== */
-#tabs {
-  position: relative;
-  z-index: 3;
-}
+#tabs { position: relative; z-index: 3; }
 
 .view-panel {
   display: none;
@@ -1309,17 +1260,9 @@ body.solaris-theme .theme-toggle {
   animation: feelablePageEnter 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.view-panel.active.enter-from-shutter {
-  animation: shutterArrivalEnter 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.view-panel.active.enter-from-whoami {
-  animation: whoamiArrivalEnter 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.view-panel.active.enter-from-back {
-  animation: backReturnClassicEnter 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
+.view-panel.active.enter-from-shutter { animation: shutterArrivalEnter 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.view-panel.active.enter-from-whoami { animation: whoamiArrivalEnter 0.85s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.view-panel.active.enter-from-back { animation: backReturnClassicEnter 0.65s cubic-bezier(0.16, 1, 0.3, 1) both; }
 
 .view-panel.active .reveal-item {
   animation: classicContentReveal 0.72s cubic-bezier(0.16, 1, 0.3, 1)
@@ -1553,9 +1496,7 @@ body.solaris-theme .orbit-light-btn:hover {
   color: var(--accent-primary);
 }
 
-.home-view.active .prelude-phrase {
-  animation: preludeFadeIn 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
-}
+.home-view.active .prelude-phrase { animation: preludeFadeIn 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both; }
 
 .hero-heading {
   position: relative;
@@ -1664,9 +1605,7 @@ body.solaris-theme .orbit-light-btn:hover {
   animation-delay: calc(var(--r, 0) * 1.1s);
 }
 
-body.solaris-theme .role-item--duo {
-  filter: drop-shadow(0 0 8px rgba(20, 184, 166, 0.38));
-}
+body.solaris-theme .role-item--duo { filter: drop-shadow(0 0 8px rgba(20, 184, 166, 0.38)); }
 
 .role-sep {
   color: var(--accent-primary);
@@ -1863,13 +1802,8 @@ body.solaris-theme .explore-beam-card.is-beam-focused {
     inset 0 1px 0 rgba(204, 251, 241, 0.2);
 }
 
-.explore-beam-card.beam-sweep-down {
-  animation: horizonElasticDown 0.62s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.explore-beam-card.beam-sweep-up {
-  animation: horizonElasticUp 0.62s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
+.explore-beam-card.beam-sweep-down { animation: horizonElasticDown 0.62s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.explore-beam-card.beam-sweep-up { animation: horizonElasticUp 0.62s cubic-bezier(0.16, 1, 0.3, 1) both; }
 
 .explore-stats-grid {
   width: 100%;
@@ -2564,10 +2498,7 @@ body.solaris-theme .ach-spotlight-pod {
   padding-top: 0.35rem;
 }
 
-.ach-pod-nav {
-  display: inline-flex;
-  gap: 0.4rem;
-}
+.ach-pod-nav { display: inline-flex; gap: 0.4rem; }
 
 .ach-step-btn {
   width: 34px;
@@ -2650,9 +2581,7 @@ body.solaris-theme .ach-spotlight-pod {
   box-shadow: 0 20px 42px -14px rgba(56, 189, 248, 0.34);
 }
 
-body.solaris-theme .photo-card:hover {
-  box-shadow: 0 20px 42px -14px rgba(20, 184, 166, 0.38);
-}
+body.solaris-theme .photo-card:hover { box-shadow: 0 20px 42px -14px rgba(20, 184, 166, 0.38); }
 
 .photo-card--live-shine {
   border-color: rgba(56, 189, 248, 0.36);
@@ -2819,29 +2748,25 @@ body.solaris-theme .photo-card--live-shine::after {
 }
 
 /* ==========================================================================
-   VIEW 4B: JOURNEY REEL + DOWNWARD SCROLL REVEAL + SOFT AMBIENT FX
+   VIEW 4B: JOURNEY CHAPTER DECK — THEME-MATCHED OVERLAY & LIVE FX
    ========================================================================== */
 .journey-view {
   text-align: left;
-  padding: 1.95rem 1.7rem 2.2rem;
-  background: linear-gradient(
-    180deg,
-    rgba(6, 14, 30, 0.92) 0%,
-    rgba(9, 21, 44, 0.86) 52%,
-    rgba(5, 11, 24, 0.95) 100%
-  );
+  padding: 2rem 1.7rem 2.25rem;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.16), transparent 52%),
+    radial-gradient(circle at 86% 88%, rgba(129, 140, 248, 0.15), transparent 55%),
+    rgba(6, 12, 26, 0.92);
 }
 
 body.solaris-theme .journey-view {
-  background: linear-gradient(
-    180deg,
-    rgba(4, 22, 34, 0.94) 0%,
-    rgba(6, 34, 48, 0.88) 52%,
-    rgba(3, 16, 26, 0.96) 100%
-  );
+  background:
+    radial-gradient(circle at 18% 12%, rgba(45, 212, 191, 0.18), transparent 52%),
+    radial-gradient(circle at 86% 88%, rgba(56, 189, 248, 0.16), transparent 55%),
+    rgba(3, 18, 28, 0.94);
 }
 
-.journey-fx-canvas {
+.jrn-live-canvas {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -2850,82 +2775,254 @@ body.solaris-theme .journey-view {
   z-index: 1;
 }
 
+.jrn-prism-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    linear-gradient(180deg, rgba(56, 189, 248, 0.1) 0%, transparent 18%, transparent 82%, rgba(129, 140, 248, 0.1) 100%),
+    inset 0 0 0 1px rgba(56, 189, 248, 0.12);
+}
+
+body.solaris-theme .jrn-prism-overlay {
+  background:
+    linear-gradient(180deg, rgba(45, 212, 191, 0.11) 0%, transparent 18%, transparent 82%, rgba(56, 189, 248, 0.11) 100%),
+    inset 0 0 0 1px rgba(45, 212, 191, 0.16);
+}
+
 .journey-inner {
   position: relative;
   z-index: 3;
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 1.4rem;
+  gap: 1.15rem;
 }
 
 .journey-inner .section-header { margin-bottom: 0; }
 
-.journey-reel-viewport {
-  position: relative;
-  width: 100%;
-  overflow: hidden;
-  border-radius: 20px;
-  border: 1px solid var(--border-subtle);
-  background: rgba(4, 9, 20, 0.72);
-  padding: 0.75rem 0;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    0 18px 42px -18px rgba(0, 0, 0, 0.65);
-}
-
-.journey-reel-track {
+.jrn-top-meta {
   display: flex;
-  gap: 0.85rem;
-  width: max-content;
-  padding: 0 0.75rem;
-  animation: journeyReelFlow 34s linear infinite;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
 }
 
-.journey-reel-viewport:hover .journey-reel-track { animation-play-state: paused; }
+.jrn-kpi-strip {
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
 
-.journey-reel-slide {
-  flex: 0 0 220px;
-  border-radius: 16px;
-  overflow: hidden;
+.jrn-kpi {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  padding: 0.38rem 0.75rem;
+  border-radius: 12px;
   border: 1px solid var(--border-subtle);
   background: var(--bg-elevated);
-  cursor: zoom-in;
-  transition: transform 0.35s ease, border-color 0.35s ease;
-}
-
-.journey-reel-slide:hover {
-  transform: translateY(-4px) scale(1.02);
-  border-color: var(--border-strong);
-}
-
-.journey-reel-slide img {
-  width: 100%;
-  height: 255px;
-  object-fit: cover;
-  object-position: center 22%;
-  display: block;
-}
-
-.journey-reel-slide figcaption {
-  padding: 0.52rem 0.68rem;
   font-family: var(--font-mono);
   font-size: 0.68rem;
   color: var(--text-secondary);
 }
 
-.journey-scroll-reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+.jrn-kpi strong {
+  color: var(--accent-primary);
+  font-size: 0.82rem;
 }
 
-.journey-scroll-reveal.is-revealed {
+.jrn-auto-btn {
+  padding: 0.44rem 0.92rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.jrn-auto-btn.is-playing {
+  background: var(--accent-primary);
+  color: #03050c;
+}
+
+.jrn-chapter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+}
+
+.jrn-pill {
+  padding: 0.42rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.jrn-pill.is-active,
+.jrn-pill:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+  background: var(--bg-elevated-hover);
+}
+
+.jrn-stage-card {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: rgba(8, 16, 34, 0.88);
+  box-shadow: 0 22px 54px -18px rgba(0, 0, 0, 0.78);
+}
+
+body.solaris-theme .jrn-stage-card { background: rgba(4, 24, 36, 0.9); }
+
+.jrn-stage-media {
+  position: relative;
+  min-height: 270px;
+  background: rgba(15, 23, 42, 0.6);
+  cursor: zoom-in;
+  overflow: hidden;
+}
+
+.jrn-stage-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+
+.jrn-stage-badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.25rem 0.68rem;
+  border-radius: 999px;
+  background: rgba(4, 8, 18, 0.84);
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  color: var(--accent-primary);
+}
+
+.jrn-stage-meta {
+  padding: 1.3rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.jrn-stage-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  color: var(--accent-primary);
+}
+
+.jrn-stage-meta h3 {
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-top: 0.22rem;
+}
+
+.jrn-stage-meta p {
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.jrn-progress-track {
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.jrn-progress-fill {
+  display: block;
+  height: 100%;
+  background: var(--theme-beam);
+  transition: width 0.35s ease;
+}
+
+.jrn-stage-controls {
+  display: flex;
+  gap: 0.55rem;
+  padding-top: 0.2rem;
+}
+
+.jrn-nav-btn {
+  padding: 0.48rem 0.92rem;
+  border-radius: 11px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.jrn-nav-btn--primary {
+  background: var(--accent-primary);
+  border-color: transparent;
+  color: #03050c;
+  font-weight: 700;
+}
+
+.jrn-thumb-strip {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.45rem;
+}
+
+.jrn-thumb {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  padding: 2px;
+  cursor: pointer;
+  opacity: 0.72;
+  transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.jrn-thumb img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 9px;
+  display: block;
+}
+
+.jrn-thumb.is-selected,
+.jrn-thumb:hover {
   opacity: 1;
-  transform: translateY(0);
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
 }
 
-.journey-story-box { background: rgba(6, 12, 26, 0.58); }
+.jrn-story-panel { background: rgba(6, 12, 26, 0.72); }
 
 /* ==========================================================================
    VIEW 5A & 5B: MEDIA SPOTLIGHT & THE RETAIL KING STORY
@@ -3387,11 +3484,6 @@ body.solaris-theme .social-card:hover { box-shadow: 0 14px 30px -10px rgba(20, 1
 /* ==========================================================================
    KEYFRAME ANIMATIONS
    ========================================================================== */
-@keyframes journeyReelFlow {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
 @keyframes portraitZoomedOutBreathe {
   0% { transform: scale(0.84) translateY(0px); }
   100% { transform: scale(0.87) translateY(-4px); }
@@ -3784,11 +3876,11 @@ body.solaris-theme .social-card:hover { box-shadow: 0 14px 30px -10px rgba(20, 1
   .whoami-metrics,
   .social-grid { grid-template-columns: 1fr; }
 
-  .ach-spotlight-pod { grid-template-columns: 1fr; }
-  .ach-mini-strip { grid-template-columns: repeat(2, 1fr); }
+  .ach-spotlight-pod,
+  .jrn-stage-card { grid-template-columns: 1fr; }
 
-  .journey-reel-slide { flex: 0 0 185px; }
-  .journey-reel-slide img { height: 215px; }
+  .ach-mini-strip { grid-template-columns: repeat(2, 1fr); }
+  .jrn-thumb-strip { grid-template-columns: repeat(4, 1fr); }
 }
 
 @media (max-width: 540px) {
