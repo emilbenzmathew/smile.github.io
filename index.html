@@ -12,7 +12,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=97" type="text/css" />
+    <link rel="stylesheet" href="style.css?v=98" type="text/css" />
   </head>
   <body style="background-color:#03050c;color:#ffffff;">
     <!-- Deep-Space, Aquatic & Nebula Live Background -->
@@ -146,7 +146,21 @@
           <span class="nav-chevron" aria-hidden="true">&rsaquo;</span>
         </button>
 
-        <button type="button" class="nav-drawer-item" data-nav-target="countries" style="--m: 3" role="menuitem">
+        <button type="button" class="nav-drawer-item" data-nav-target="journey" style="--m: 3" role="menuitem">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="14" rx="2" />
+              <path d="M8 21h8" />
+              <path d="M12 18v3" />
+              <circle cx="9" cy="10" r="1.5" />
+              <path d="m21 15-5-5-6 6" />
+            </svg>
+          </span>
+          <span class="nav-label">Journey</span>
+          <span class="nav-chevron" aria-hidden="true">&rsaquo;</span>
+        </button>
+
+        <button type="button" class="nav-drawer-item" data-nav-target="countries" style="--m: 4" role="menuitem">
           <span class="nav-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="9" />
@@ -160,7 +174,7 @@
           <span class="nav-chevron" aria-hidden="true">&rsaquo;</span>
         </button>
 
-        <button type="button" class="nav-drawer-item" data-nav-target="connect" style="--m: 4" role="menuitem">
+        <button type="button" class="nav-drawer-item" data-nav-target="connect" style="--m: 5" role="menuitem">
           <span class="nav-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M22 2 11 13" />
@@ -752,6 +766,186 @@
           </div>
 
           <!-- ==============================================================
+               VIEW 4B: JOURNEY GALLERY & STORY (MENU -> JOURNEY)
+               ============================================================== -->
+          <div class="view-panel journey-view" id="journey-view" data-view="journey" aria-hidden="true">
+            <canvas id="journey-fx-canvas" class="journey-fx-canvas" aria-hidden="true"></canvas>
+
+            <div class="journey-inner">
+              <div class="section-header reveal-item" style="--ri: 0">
+                <span class="section-kicker">MOMENTS &bull; MILESTONES &bull; REFLECTION</span>
+                <h2>The Journey Behind the Recognition</h2>
+                <p class="section-subtitle">
+                  Every recognition has a story. Behind every photograph is a moment, a lesson, and the courage to keep growing.
+                </p>
+              </div>
+
+              <div class="journey-audio-strip reveal-item" style="--ri: 1">
+                <span class="journey-audio-dot" aria-hidden="true"></span>
+                <span>Synced with Whoami_audio.mp3 &bull; Beat-Reactive Motion</span>
+              </div>
+
+              <div class="journey-gallery-grid reveal-item" style="--ri: 2">
+                <figure class="journey-photo-card">
+                  <div class="journey-photo-frame">
+                    <img src="1000164406.jpg" alt="Retail King Stage Recognition" class="achievement-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                    <div class="photo-placeholder"><span class="placeholder-code">1000164406.jpg</span></div>
+                  </div>
+                  <figcaption>Retail King Stage</figcaption>
+                </figure>
+
+                <figure class="journey-photo-card">
+                  <div class="journey-photo-frame">
+                    <img src="1000164403.jpg" alt="Star 1000 Award" class="achievement-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                    <div class="photo-placeholder"><span class="placeholder-code">1000164403.jpg</span></div>
+                  </div>
+                  <figcaption>Star 1000 Milestone</figcaption>
+                </figure>
+
+                <figure class="journey-photo-card">
+                  <div class="journey-photo-frame">
+                    <img src="1000164402.jpg" alt="Mentors & Leadership" class="achievement-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                    <div class="photo-placeholder"><span class="placeholder-code">1000164402.jpg</span></div>
+                  </div>
+                  <figcaption>Mentors &amp; Brotherhood</figcaption>
+                </figure>
+
+                <figure class="journey-photo-card">
+                  <div class="journey-photo-frame">
+                    <img src="1000164401.jpg" alt="Team Celebration" class="achievement-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                    <div class="photo-placeholder"><span class="placeholder-code">1000164401.jpg</span></div>
+                  </div>
+                  <figcaption>Team Recognition</figcaption>
+                </figure>
+
+                <figure class="journey-photo-card">
+                  <div class="journey-photo-frame">
+                    <img src="1000164400.jpg" alt="Trophy & Medal" class="achievement-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                    <div class="photo-placeholder"><span class="placeholder-code">1000164400.jpg</span></div>
+                  </div>
+                  <figcaption>Trophy &amp; Medal</figcaption>
+                </figure>
+
+                <figure class="journey-photo-card">
+                  <div class="journey-photo-frame">
+                    <img src="1000164399.jpg" alt="On-Stage Honour" class="achievement-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                    <div class="photo-placeholder"><span class="placeholder-code">1000164399.jpg</span></div>
+                  </div>
+                  <figcaption>On-Stage Honour</figcaption>
+                </figure>
+
+                <figure class="journey-photo-card journey-photo-card--wide">
+                  <div class="journey-photo-frame">
+                    <img src="1000164398.jpg" alt="Ruby Executive Recognition" class="achievement-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                    <div class="photo-placeholder"><span class="placeholder-code">1000164398.jpg</span></div>
+                  </div>
+                  <figcaption>Ruby Executive Recognition</figcaption>
+                </figure>
+              </div>
+
+              <article class="spotlight-story-paper journey-story-box reveal-item" style="--ri: 3">
+                <p>Every recognition has a story. Mine is no different.</p>
+                <p>
+                  What happens when a young mind dares to dream beyond the boundaries of an ordinary life?
+                </p>
+                <p>
+                  Does success begin with an opportunity, or does it begin with the courage to believe that you are capable of creating one?
+                </p>
+                <p>For me, it began with a decision.</p>
+                <p>
+                  A decision to explore a different path. To step beyond familiarity. To challenge the limits people often place on age, experience and possibility.
+                </p>
+                <p>
+                  I didn&rsquo;t have every answer when I started. I didn&rsquo;t know exactly where the journey would lead me. But I knew one thing &mdash; I wasn&rsquo;t willing to settle for a life that never tested my potential.
+                </p>
+                <p>And that decision changed the direction of my story.</p>
+                <p><strong>Beyond the Awards, There Is a Journey.</strong></p>
+                <p>
+                  Over time, what started as an ambition gradually became a journey of learning, leadership and personal transformation.
+                </p>
+                <p>
+                  There were rooms I once could only imagine entering, stages I never expected to stand on, and recognitions I once saw as distant dreams.
+                </p>
+                <p>
+                  From achieving milestones like Star 1000 and Ruby Executive to being recognised with the title of Retail King, every moment became a reminder of how far a single decision can take you.
+                </p>
+                <p>But here&rsquo;s something I have come to understand:</p>
+                <p>
+                  An award can recognise an achievement, but it can never fully explain the journey behind it.
+                </p>
+                <p>
+                  Behind every photograph is a moment.<br />
+                  Behind every moment is an experience.<br />
+                  Behind every experience is a lesson.<br />
+                  And behind every achievement is a version of yourself that refused to stop growing.
+                </p>
+                <p><strong>The People Who Made the Journey Meaningful.</strong></p>
+                <p>No meaningful journey is built entirely alone.</p>
+                <p>
+                  Some people teach you through their words. Some inspire you through their actions. And some change the way you see your own potential simply by believing in you.
+                </p>
+                <p>
+                  The mentors, leaders, friends and people I have met along this journey have contributed something far greater than memories.
+                </p>
+                <p>
+                  They have given me perspectives, challenged my thinking and reminded me that leadership isn&rsquo;t just about reaching a position.
+                </p>
+                <p>
+                  It&rsquo;s about becoming someone who can help others discover their own potential.
+                </p>
+                <p>
+                  Because what is the value of reaching the top if you have no one to inspire along the way?
+                </p>
+                <p><strong>The World Beyond My Comfort Zone.</strong></p>
+                <p>
+                  Every new platform brought a new perspective. Every recognition introduced a new responsibility. Every conversation opened another door to learning.
+                </p>
+                <p>
+                  From business platforms and award ceremonies to media interactions and conversations with inspiring personalities, each experience added another dimension to my journey.
+                </p>
+                <p>I began to realise that success isn&rsquo;t simply about being seen.</p>
+                <p>It&rsquo;s about having something meaningful to stand for.</p>
+                <p>
+                  It&rsquo;s not about how many people recognise your name, but about what your name eventually comes to represent.
+                </p>
+                <p><strong>And This Is Only the Beginning.</strong></p>
+                <p>
+                  Today, when I look back at these photographs, I don&rsquo;t just see trophies, certificates, celebrations or special occasions.
+                </p>
+                <p>
+                  I see the courage to begin.<br />
+                  I see the willingness to learn.<br />
+                  I see the people who stood beside me.<br />
+                  I see the experiences that shaped me.<br />
+                  And most importantly, I see how much more there is left to become.
+                </p>
+                <p>
+                  I am grateful for every milestone, but I am even more excited about the milestones that are yet to come.
+                </p>
+                <p>
+                  Because I have never believed that a person&rsquo;s potential should be measured by their current achievements.
+                </p>
+                <p>
+                  The real question isn&rsquo;t how far you have come. It&rsquo;s how far you are willing to go.
+                </p>
+                <p>I am still learning. Still building. Still evolving.</p>
+                <p>And if there is one thing this journey has taught me, it is this:</p>
+                <p>
+                  Don&rsquo;t just dream of being part of something extraordinary. Have the courage to build a life that becomes extraordinary.
+                </p>
+                <p>This isn&rsquo;t the story of someone who has arrived.</p>
+                <p>This is the story of someone who has only just begun.</p>
+                <p class="spotlight-signature">&mdash; Emil Benz Mathew</p>
+              </article>
+
+              <!-- Creative Bottom Live Equalizer / Wave Strip -->
+              <div class="journey-bottom-fx reveal-item" style="--ri: 4" aria-hidden="true">
+                <canvas id="journey-wave-canvas" class="journey-wave-canvas"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==============================================================
                VIEW 5A: MEDIA SPOTLIGHT
                ============================================================== -->
           <div class="view-panel spotlight-view" id="spotlight-view" data-view="spotlight" aria-hidden="true">
@@ -1283,6 +1477,6 @@
     </div>
 
     <audio id="whoami-piano-audio" src="Whoami_audio.mp3" loop preload="auto"></audio>
-    <script src="app.js?v=97"></script>
+    <script src="app.js?v=98"></script>
   </body>
 </html>
