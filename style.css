@@ -1,5 +1,5 @@
 /* ==========================================================================
-   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW (v98)
+   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW (v99)
    Theme 1: Cosmic Cyan (Default)
    Theme 2: Aquatic Acoustic Ocean (Moon Toggle)
    ========================================================================== */
@@ -150,7 +150,8 @@ body {
 }
 
 body.no-cosmic-comets #live-bg,
-body.whoami-clean-outer #live-bg {
+body.whoami-clean-outer #live-bg,
+body.journey-clean-outer #live-bg {
   opacity: 0;
 }
 
@@ -166,6 +167,10 @@ body.whoami-clean-outer #live-bg {
 
 body.whoami-clean-outer .space-nebula {
   opacity: 0;
+}
+
+body.journey-clean-outer .space-nebula {
+  opacity: 0.28;
 }
 
 .space-nebula--one {
@@ -2591,11 +2596,26 @@ body.solaris-theme .photo-card--live-shine::after {
 }
 
 /* ==========================================================================
-   VIEW 4B: JOURNEY GALLERY & STORY (CREATIVE TIMELINE + BOTTOM FX)
+   VIEW 4B: JOURNEY REEL + DOWNWARD SCROLL REVEAL + SOFT AMBIENT FX
    ========================================================================== */
 .journey-view {
   text-align: left;
-  padding: 1.9rem 1.7rem 2.1rem;
+  padding: 1.95rem 1.7rem 2.2rem;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 14, 30, 0.92) 0%,
+    rgba(9, 21, 44, 0.86) 52%,
+    rgba(5, 11, 24, 0.95) 100%
+  );
+}
+
+body.solaris-theme .journey-view {
+  background: linear-gradient(
+    180deg,
+    rgba(4, 22, 34, 0.94) 0%,
+    rgba(6, 34, 48, 0.88) 52%,
+    rgba(3, 16, 26, 0.96) 100%
+  );
 }
 
 .journey-fx-canvas {
@@ -2613,97 +2633,83 @@ body.solaris-theme .photo-card--live-shine::after {
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1.4rem;
 }
 
 .journey-inner .section-header {
   margin-bottom: 0;
 }
 
-.journey-audio-strip {
-  display: inline-flex;
-  align-items: center;
-  align-self: flex-start;
-  gap: 0.52rem;
-  padding: 0.36rem 0.85rem;
-  border-radius: 999px;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-strong);
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  color: var(--accent-primary);
-}
-
-.journey-audio-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent-primary);
-  box-shadow: 0 0 12px var(--accent-primary);
-  animation: pulseDot 1.8s ease-in-out infinite;
-}
-
-.journey-gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.85rem;
-}
-
-.journey-photo-card {
+/* Video-like flowing photo reel */
+.journey-reel-viewport {
   position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(4, 9, 20, 0.72);
+  padding: 0.75rem 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 18px 42px -18px rgba(0, 0, 0, 0.65);
+}
+
+.journey-reel-track {
+  display: flex;
+  gap: 0.85rem;
+  width: max-content;
+  padding: 0 0.75rem;
+  animation: journeyReelFlow 34s linear infinite;
+}
+
+.journey-reel-viewport:hover .journey-reel-track {
+  animation-play-state: paused;
+}
+
+.journey-reel-slide {
+  flex: 0 0 220px;
   border-radius: 16px;
   overflow: hidden;
   border: 1px solid var(--border-subtle);
   background: var(--bg-elevated);
-  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
-}
-
-.journey-photo-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--border-strong);
-  box-shadow: 0 16px 34px -14px rgba(56, 189, 248, 0.32);
-}
-
-.journey-photo-card--wide {
-  grid-column: 1 / -1;
-}
-
-.journey-photo-frame {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  background: rgba(15, 23, 42, 0.45);
   cursor: zoom-in;
+  transition: transform 0.35s ease, border-color 0.35s ease;
 }
 
-.journey-photo-card--wide .journey-photo-frame {
-  aspect-ratio: 16 / 10;
+.journey-reel-slide:hover {
+  transform: translateY(-4px) scale(1.02);
+  border-color: var(--border-strong);
 }
 
-.journey-photo-card figcaption {
-  padding: 0.58rem 0.72rem;
+.journey-reel-slide img {
+  width: 100%;
+  height: 255px;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+
+.journey-reel-slide figcaption {
+  padding: 0.52rem 0.68rem;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   color: var(--text-secondary);
 }
 
+/* Downward-only scroll reveal for story lines */
+.journey-scroll-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.journey-scroll-reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 .journey-story-box {
-  margin-top: 0.2rem;
-}
-
-.journey-bottom-fx {
-  width: 100%;
-  height: 64px;
-  border-radius: 16px;
-  overflow: hidden;
-  border: 1px solid var(--border-subtle);
-  background: rgba(6, 12, 26, 0.65);
-}
-
-.journey-wave-canvas {
-  width: 100%;
-  height: 100%;
-  display: block;
+  background: rgba(6, 12, 26, 0.58);
 }
 
 /* ==========================================================================
@@ -3172,6 +3178,11 @@ body.solaris-theme .social-card:hover {
 /* ==========================================================================
    KEYFRAME ANIMATIONS
    ========================================================================== */
+@keyframes journeyReelFlow {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
 @keyframes portraitZoomedOutBreathe {
   0% { transform: scale(0.84) translateY(0px); }
   100% { transform: scale(0.87) translateY(-4px); }
@@ -3574,9 +3585,16 @@ body.solaris-theme .social-card:hover {
   .country-media-grid--three,
   .country-media-grid--five,
   .whoami-metrics,
-  .social-grid,
-  .journey-gallery-grid {
+  .social-grid {
     grid-template-columns: 1fr;
+  }
+
+  .journey-reel-slide {
+    flex: 0 0 185px;
+  }
+
+  .journey-reel-slide img {
+    height: 215px;
   }
 }
 
