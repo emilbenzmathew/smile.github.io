@@ -50,7 +50,7 @@ document.addEventListener("DOMContentLoaded", () => {
     achievements: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8" /><path d="M12 17v4" /><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" /><path d="M7 6H4v2a3 3 0 0 0 3 3" /><path d="M17 6h3v2a3 3 0 0 1-3 3" /></svg>',
     journey: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2" /><path d="M8 21h8" /><path d="M12 18v3" /><circle cx="9" cy="10" r="1.5" /><path d="m21 15-5-5-6 6" /></svg>',
     spotlight: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>',
-    retailking: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8" /><path d="M12 17v4" /><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" /><path d="M7 6H4v2a3 3 0 0 0 3 3" /><path d="M17 6h3v2a3 0 0 1-3 3" /></svg>',
+    retailking: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8" /><path d="M12 17v4" /><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" /><path d="M7 6H4v2a3 3 0 0 0 3 3" /><path d="M17 6h3v2a3 3 0 0 1-3 3" /></svg>',
     countries: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3.6 9h16.8" /><path d="M3.6 15h16.8" /><path d="M12 3a14 14 0 0 0 0 18" /><path d="M12 3a14 14 0 0 1 0 18" /></svg>',
     thailand: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3.6 9h16.8" /><path d="M3.6 15h16.8" /><path d="M12 3a14 14 0 0 0 0 18" /><path d="M12 3a14 14 0 0 1 0 18" /></svg>',
     malaysia: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3.6 9h16.8" /><path d="M3.6 15h16.8" /><path d="M12 3a14 14 0 0 0 0 18" /><path d="M12 3a14 14 0 0 1 0 18" /></svg>',
@@ -1010,9 +1010,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     targets.forEach((el, idx) => {
       el.classList.remove("is-revealed");
-      if (idx === 0) {
-        el.classList.add("is-revealed");
-      }
+      if (idx === 0) el.classList.add("is-revealed");
     });
 
     if ("IntersectionObserver" in window) {
@@ -1500,9 +1498,7 @@ document.addEventListener("DOMContentLoaded", () => {
     drawerCloseTimer = setTimeout(() => {
       navDrawer.classList.remove("is-menu-backing");
       hamburgerBtn.classList.remove("is-menu-back-focus");
-      if (navDrawerBackdrop) {
-        navDrawerBackdrop.hidden = true;
-      }
+      if (navDrawerBackdrop) navDrawerBackdrop.hidden = true;
       drawerCloseTimer = null;
     }, 450);
   }
@@ -1551,12 +1547,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function updateHeaderUI() {
-    if (activePageLabel) {
-      activePageLabel.textContent = VIEW_TITLES[currentView] || "Home";
-    }
-    if (activePageIcon) {
-      activePageIcon.innerHTML = VIEW_ICONS[currentView] || VIEW_ICONS.home;
-    }
+    if (activePageLabel) activePageLabel.textContent = VIEW_TITLES[currentView] || "Home";
+    if (activePageIcon) activePageIcon.innerHTML = VIEW_ICONS[currentView] || VIEW_ICONS.home;
 
     const drawerHighlight =
       currentView === "spotlight" || currentView === "retailking"
@@ -1663,9 +1655,7 @@ document.addEventListener("DOMContentLoaded", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
 
     if (targetId === "explore") {
-      requestAnimationFrame(() => {
-        initExploreHorizonScroll();
-      });
+      requestAnimationFrame(() => initExploreHorizonScroll());
     } else if (targetId === "whoami") {
       setTimeout(startWhoamiInspiringBeatFx, 70);
     } else if (targetId === "journey") {
@@ -1709,11 +1699,8 @@ document.addEventListener("DOMContentLoaded", () => {
     resetAllOverlays();
 
     if (pushHistory) {
-      if (targetId === "home") {
-        navStack = [];
-      } else if (navStack[navStack.length - 1] !== currentView) {
-        navStack.push(currentView);
-      }
+      if (targetId === "home") navStack = [];
+      else if (navStack[navStack.length - 1] !== currentView) navStack.push(currentView);
     }
 
     if (transition === "back") {
@@ -1725,10 +1712,7 @@ document.addEventListener("DOMContentLoaded", () => {
         void cardContainer.offsetWidth;
         cardContainer.classList.add("is-card-rewinding");
       }
-
-      transitionTimers.push(
-        setTimeout(() => activateView(targetId, "enter-from-back"), 210)
-      );
+      transitionTimers.push(setTimeout(() => activateView(targetId, "enter-from-back"), 210));
       transitionTimers.push(setTimeout(resetAllOverlays, 760));
       return;
     }
@@ -1743,9 +1727,7 @@ document.addEventListener("DOMContentLoaded", () => {
         void shutterStage.offsetWidth;
         shutterStage.classList.add("is-shuttering");
       }
-      transitionTimers.push(
-        setTimeout(() => activateView(targetId, "enter-from-shutter"), 580)
-      );
+      transitionTimers.push(setTimeout(() => activateView(targetId, "enter-from-shutter"), 580));
       transitionTimers.push(setTimeout(resetAllOverlays, 1270));
       return;
     }
@@ -1756,18 +1738,14 @@ document.addEventListener("DOMContentLoaded", () => {
         void whoamiUnveilStage.offsetWidth;
         whoamiUnveilStage.classList.add("is-unveiling");
       }
-      transitionTimers.push(
-        setTimeout(() => activateView(targetId, "enter-from-whoami"), 560)
-      );
+      transitionTimers.push(setTimeout(() => activateView(targetId, "enter-from-whoami"), 560));
       transitionTimers.push(setTimeout(resetAllOverlays, 1270));
       return;
     }
 
     if (transition === "flight") {
       warpBoost = 4.8;
-      if (flightDestTag && flightDest) {
-        flightDestTag.textContent = "FLYING → " + flightDest;
-      }
+      if (flightDestTag && flightDest) flightDestTag.textContent = "FLYING → " + flightDest;
       if (flightStage) {
         void flightStage.offsetWidth;
         flightStage.classList.add("is-flying");
@@ -1911,11 +1889,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  window.addEventListener(
-    "pointermove",
-    (e) => handlePointer(e.clientX, e.clientY),
-    { passive: true }
-  );
+  window.addEventListener("pointermove", (e) => handlePointer(e.clientX, e.clientY), {
+    passive: true,
+  });
 
   document.addEventListener("mouseleave", () => {
     pointer.active = false;
