@@ -91,8 +91,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const spotCtx = spotCanvas ? spotCanvas.getContext("2d") : null;
   const retailCanvas = document.getElementById("retailking-fx-canvas");
   const retailCtx = retailCanvas ? retailCanvas.getContext("2d") : null;
-  const journeyCanvas = document.getElementById("journey-fx-canvas");
-  const journeyCtx = journeyCanvas ? journeyCanvas.getContext("2d") : null;
+
+  const jrnCanvas = document.getElementById("jrn-live-canvas");
+  const jrnCtx = jrnCanvas ? jrnCanvas.getContext("2d") : null;
+  let jrnAnimId = null;
 
   const achCanvas = document.getElementById("ach-live-canvas");
   const achCtx = achCanvas ? achCanvas.getContext("2d") : null;
@@ -100,11 +102,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let spotDots = [];
   let spotAnimId = null;
-  let journeyAnimId = null;
-
-  // Journey downward-only scroll reveal state
-  let journeyObserver = null;
-  let journeyLastScrollY = window.scrollY || 0;
 
   // Theme & Lightbox
   const themeToggleBtn = document.getElementById("theme-toggle");
@@ -256,9 +253,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       audioEl.loop = true;
       audioEl.muted = false;
-      if (audioEl.volume < 0.08) {
-        audioEl.volume = targetVolume;
-      }
+      if (audioEl.volume < 0.08) audioEl.volume = targetVolume;
       if (audioEl.paused || audioEl.ended) {
         if (audioEl.ended) {
           try {
@@ -450,9 +445,7 @@ document.addEventListener("DOMContentLoaded", () => {
           instantBeat = Math.min(1.55, lowAvg * 1.95 + delta + rms * 1.2);
           prevVolume = instantVolume;
 
-          if (instantVolume > 0.025 || instantBeat > 0.025) {
-            liveSignal = true;
-          }
+          if (instantVolume > 0.025 || instantBeat > 0.025) liveSignal = true;
         } catch (e) {
           liveSignal = false;
         }
@@ -681,7 +674,7 @@ document.addEventListener("DOMContentLoaded", () => {
       resizeCanvas();
       initCosmicScene();
       if (currentView === "whoami") startWhoamiInspiringBeatFx();
-      if (currentView === "journey") startJourneyAmbientFx();
+      if (currentView === "journey") startJourneyChapterFx();
       if (currentView === "achievements") startAchievementsFx();
       if (currentView === "spotlight" || currentView === "retailking") startSpotlightDotsFx();
       if (currentView === "explore") updateExploreHorizonScroll(false);
@@ -723,8 +716,7 @@ document.addEventListener("DOMContentLoaded", () => {
   );
 
   function renderCosmicBackground(dtScale) {
-    if (!canvas || !ctx) return;
-    if (isActivelyScrolling) return;
+    if (!canvas || !ctx || isActivelyScrolling) return;
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
@@ -928,20 +920,14 @@ document.addEventListener("DOMContentLoaded", () => {
       for (let i = 0; i < motes.length; i++) {
         const m = motes[i];
         m.phase += m.swayFreq * (0.65 + spd * 0.65);
-
-        const riseRate =
-          m.baseVy * spd * (0.72 + state.beat * 0.42 * m.sensitivity);
-        m.y += riseRate;
+        m.y += m.baseVy * spd * (0.72 + state.beat * 0.42 * m.sensitivity);
 
         if (m.y < -14) {
           m.y = ch + 8 + Math.random() * 14;
           m.x = Math.random() * cw;
         }
 
-        const driftX =
-          Math.sin(m.phase) *
-          m.swayAmp *
-          (0.55 + state.combined * 0.72);
+        const driftX = Math.sin(m.phase) * m.swayAmp * (0.55 + state.combined * 0.72);
         const drawX = m.x + driftX;
 
         const progressUp = Math.max(0, Math.min(1, 1 - m.y / ch));
@@ -958,12 +944,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const rgb = themeColors[m.colorIndex];
         const trailLen = (3.5 + state.combined * 8.5) * Math.min(1.85, spd * 0.85);
 
-        const trailGrad = whoamiCtx.createLinearGradient(
-          drawX,
-          m.y + trailLen,
-          drawX,
-          m.y
-        );
+        const trailGrad = whoamiCtx.createLinearGradient(drawX, m.y + trailLen, drawX, m.y);
         trailGrad.addColorStop(0, `rgba(${rgb}, 0)`);
         trailGrad.addColorStop(1, `rgba(${rgb}, ${(alpha * 0.68).toFixed(3)})`);
 
@@ -989,107 +970,231 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ========================================================================
-  // 2B. JOURNEY AMBIENT FX (NO COMETS, SOFT HORIZONTAL RIBBONS & LIGHT)
+  // 2B. JOURNEY CHAPTER DECK + AUTO-PLAY + LIVE CONSTELLATION FX
   // ========================================================================
-  function stopJourneyAmbientFx() {
-    if (journeyAnimId) {
-      cancelAnimationFrame(journeyAnimId);
-      journeyAnimId = null;
+  const JOURNEY_CHAPTERS = [
+    {
+      badge: "CHAPTER 01 / 07",
+      kicker: "SIGNATURE@12 MILESTONE",
+      title: "Retail King Stage",
+      caption: "Standing on stage with the recognition earned through relentless consistency.",
+      img: "retail-king-stage.jpg",
+    },
+    {
+      badge: "CHAPTER 02 / 07",
+      kicker: "MILESTONE AWARD",
+      title: "Star 1000 Milestone",
+      caption: "Every early follow-up and disciplined habit compounding into stage recognition.",
+      img: "star-1000-milestone.jpg",
+    },
+    {
+      badge: "CHAPTER 03 / 07",
+      kicker: "GUIDANCE & ROOTS",
+      title: "Mentors & Brotherhood",
+      caption: "Leaders who challenged my thinking and helped me see a wider horizon.",
+      img: "journey-mentors.jpg",
+    },
+    {
+      badge: "CHAPTER 04 / 07",
+      kicker: "SHARED MOMENTUM",
+      title: "Team Recognition",
+      caption: "Celebrating a community where individual growth lifts everyone around it.",
+      img: "journey-team.jpg",
+    },
+    {
+      badge: "CHAPTER 05 / 07",
+      kicker: "HONOUR & MEDAL",
+      title: "Trophy & Medal",
+      caption: "Proof that starting without experience never limits what consistency can build.",
+      img: "journey-trophy.jpg",
+    },
+    {
+      badge: "CHAPTER 06 / 07",
+      kicker: "STAGE TRIBUTE",
+      title: "On-Stage Honour",
+      caption: "A quiet decision to begin, now reflected in moments that stay forever.",
+      img: "journey-honour.jpg",
+    },
+    {
+      badge: "CHAPTER 07 / 07",
+      kicker: "LEADERSHIP RANK",
+      title: "Ruby Executive Recognition",
+      caption: "Building systems, mentoring emerging voices, and preparing for the next decade.",
+      img: "journey-ruby.jpg",
+    },
+  ];
+
+  let activeJrnIdx = 0;
+  let jrnAutoTimer = null;
+  let jrnAutoPlaying = false;
+
+  const jrnStageImg = document.getElementById("jrn-stage-img");
+  const jrnStageBadge = document.getElementById("jrn-stage-badge");
+  const jrnStageKicker = document.getElementById("jrn-stage-kicker");
+  const jrnStageTitle = document.getElementById("jrn-stage-title");
+  const jrnStageCaption = document.getElementById("jrn-stage-caption");
+  const jrnStageMedia = document.getElementById("jrn-stage-media");
+  const jrnProgressFill = document.getElementById("jrn-progress-fill");
+  const jrnAutoBtn = document.getElementById("jrn-auto-btn");
+  const jrnPrevBtn = document.getElementById("jrn-prev-btn");
+  const jrnNextBtn = document.getElementById("jrn-next-btn");
+  const jrnPills = Array.from(document.querySelectorAll(".jrn-pill"));
+  const jrnThumbs = Array.from(document.querySelectorAll(".jrn-thumb"));
+
+  function selectJourneyChapter(idx) {
+    activeJrnIdx = (idx + JOURNEY_CHAPTERS.length) % JOURNEY_CHAPTERS.length;
+    const ch = JOURNEY_CHAPTERS[activeJrnIdx];
+
+    if (jrnStageImg) {
+      jrnStageImg.style.display = "block";
+      jrnStageImg.src = ch.img;
+      jrnStageImg.alt = ch.title;
     }
-    if (journeyObserver) {
-      journeyObserver.disconnect();
-      journeyObserver = null;
+    if (jrnStageBadge) jrnStageBadge.textContent = ch.badge;
+    if (jrnStageKicker) jrnStageKicker.textContent = ch.kicker;
+    if (jrnStageTitle) jrnStageTitle.textContent = ch.title;
+    if (jrnStageCaption) jrnStageCaption.textContent = ch.caption;
+    if (jrnProgressFill) {
+      const pct = ((activeJrnIdx + 1) / JOURNEY_CHAPTERS.length) * 100;
+      jrnProgressFill.style.width = `${pct.toFixed(2)}%`;
+    }
+
+    jrnPills.forEach((p, i) => {
+      const act = i === activeJrnIdx;
+      p.classList.toggle("is-active", act);
+      p.setAttribute("aria-selected", String(act));
+    });
+    jrnThumbs.forEach((t, i) => t.classList.toggle("is-selected", i === activeJrnIdx));
+  }
+
+  function stopJourneyAutoPlay() {
+    jrnAutoPlaying = false;
+    if (jrnAutoTimer) {
+      clearInterval(jrnAutoTimer);
+      jrnAutoTimer = null;
+    }
+    if (jrnAutoBtn) {
+      jrnAutoBtn.classList.remove("is-playing");
+      jrnAutoBtn.setAttribute("aria-pressed", "false");
+      jrnAutoBtn.textContent = "Auto-Play Deck";
     }
   }
 
-  function initJourneyDownwardReveal() {
-    const panel = VIEWS.journey;
-    if (!panel) return;
-    const targets = Array.from(panel.querySelectorAll("[data-journey-reveal]"));
-    journeyLastScrollY = window.scrollY || window.pageYOffset || 0;
+  function toggleJourneyAutoPlay() {
+    if (jrnAutoPlaying) {
+      stopJourneyAutoPlay();
+      return;
+    }
+    jrnAutoPlaying = true;
+    if (jrnAutoBtn) {
+      jrnAutoBtn.classList.add("is-playing");
+      jrnAutoBtn.setAttribute("aria-pressed", "true");
+      jrnAutoBtn.textContent = "Pause Deck";
+    }
+    jrnAutoTimer = setInterval(() => {
+      if (currentView !== "journey") {
+        stopJourneyAutoPlay();
+        return;
+      }
+      selectJourneyChapter(activeJrnIdx + 1);
+    }, 3400);
+  }
 
-    targets.forEach((el, idx) => {
-      el.classList.remove("is-revealed");
-      if (idx === 0) el.classList.add("is-revealed");
+  if (jrnAutoBtn) jrnAutoBtn.addEventListener("click", toggleJourneyAutoPlay);
+  jrnPills.forEach((p) =>
+    p.addEventListener("click", () => {
+      stopJourneyAutoPlay();
+      selectJourneyChapter(Number(p.dataset.jrnIndex || 0));
+    })
+  );
+  jrnThumbs.forEach((t) =>
+    t.addEventListener("click", () => {
+      stopJourneyAutoPlay();
+      selectJourneyChapter(Number(t.dataset.jrnIndex || 0));
+    })
+  );
+  if (jrnPrevBtn)
+    jrnPrevBtn.addEventListener("click", () => {
+      stopJourneyAutoPlay();
+      selectJourneyChapter(activeJrnIdx - 1);
+    });
+  if (jrnNextBtn)
+    jrnNextBtn.addEventListener("click", () => {
+      stopJourneyAutoPlay();
+      selectJourneyChapter(activeJrnIdx + 1);
     });
 
-    if ("IntersectionObserver" in window) {
-      journeyObserver = new IntersectionObserver(
-        (entries) => {
-          const currentY = window.scrollY || window.pageYOffset || 0;
-          const scrollingDown = currentY >= journeyLastScrollY - 4;
-          journeyLastScrollY = currentY;
+  if (jrnStageMedia && lightbox && lightboxImg) {
+    jrnStageMedia.addEventListener("click", () => {
+      const ch = JOURNEY_CHAPTERS[activeJrnIdx];
+      if (!ch) return;
+      lightboxImg.src = ch.img;
+      if (lightboxCaption) lightboxCaption.textContent = ch.title;
+      lightbox.hidden = false;
+    });
+  }
 
-          entries.forEach((entry) => {
-            if (entry.isIntersecting && scrollingDown) {
-              entry.target.classList.add("is-revealed");
-            }
-          });
-        },
-        { threshold: 0.14, rootMargin: "0px 0px -6% 0px" }
-      );
-
-      targets.forEach((el, idx) => {
-        if (idx > 0) journeyObserver.observe(el);
-      });
-    } else {
-      targets.forEach((el) => el.classList.add("is-revealed"));
+  function stopJourneyChapterFx() {
+    stopJourneyAutoPlay();
+    if (jrnAnimId) {
+      cancelAnimationFrame(jrnAnimId);
+      jrnAnimId = null;
     }
   }
 
-  function startJourneyAmbientFx() {
-    stopJourneyAmbientFx();
-    initJourneyDownwardReveal();
-
+  function startJourneyChapterFx() {
+    stopJourneyChapterFx();
+    selectJourneyChapter(activeJrnIdx);
     const panel = VIEWS.journey;
-    if (!journeyCanvas || !journeyCtx || !panel) return;
+    if (!jrnCanvas || !jrnCtx || !panel) return;
 
     const rect = panel.getBoundingClientRect();
-    const w = Math.max(260, Math.floor(rect.width));
-    const h = Math.max(460, Math.floor(rect.height));
-    journeyCanvas.width = w;
-    journeyCanvas.height = h;
+    jrnCanvas.width = Math.max(260, Math.floor(rect.width));
+    jrnCanvas.height = Math.max(420, Math.floor(rect.height));
 
-    let phase = 0;
+    const orbs = Array.from({ length: 16 }, (_, i) => ({
+      x: Math.random() * jrnCanvas.width,
+      y: Math.random() * jrnCanvas.height,
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: (Math.random() - 0.5) * 0.35,
+      r: 1.5 + (i % 3) * 0.85,
+    }));
 
-    function drawJourneyRibbons() {
+    function drawJrnFx() {
       if (currentView !== "journey") return;
-      journeyCtx.clearRect(0, 0, journeyCanvas.width, journeyCanvas.height);
+      jrnCtx.clearRect(0, 0, jrnCanvas.width, jrnCanvas.height);
 
-      const cw = journeyCanvas.width;
-      const ch = journeyCanvas.height;
-      const state = whoamiPiano.getBeatAndVolumeState();
       const isAquatic = body.classList.contains("solaris-theme");
-
       const c1 = isAquatic ? "45, 212, 191" : "56, 189, 248";
       const c2 = isAquatic ? "56, 189, 248" : "129, 140, 248";
 
-      phase += 0.008 + state.combined * 0.012;
+      for (let i = 0; i < orbs.length; i++) {
+        const a = orbs[i];
+        a.x += a.vx;
+        a.y += a.vy;
+        if (a.x < 0 || a.x > jrnCanvas.width) a.vx *= -1;
+        if (a.y < 0 || a.y > jrnCanvas.height) a.vy *= -1;
 
-      const ribbons = [
-        { yBase: ch * 0.22, amp: 14 + state.beat * 10, rgb: c1, alpha: 0.14 },
-        { yBase: ch * 0.55, amp: 18 + state.volume * 12, rgb: c2, alpha: 0.12 },
-        { yBase: ch * 0.85, amp: 12 + state.combined * 9, rgb: c1, alpha: 0.13 },
-      ];
-
-      for (let r = 0; r < ribbons.length; r++) {
-        const rb = ribbons[r];
-        journeyCtx.beginPath();
-        for (let x = 0; x <= cw; x += 18) {
-          const env = Math.sin((x / cw) * Math.PI);
-          const y = rb.yBase + Math.sin(x * 0.0075 + phase * (r % 2 === 0 ? 1 : -1)) * rb.amp * env;
-          if (x === 0) journeyCtx.moveTo(x, y);
-          else journeyCtx.lineTo(x, y);
+        for (let j = i + 1; j < orbs.length; j++) {
+          const b = orbs[j];
+          const d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (d < 130) {
+            jrnCtx.strokeStyle = `rgba(${c2}, ${(0.16 * (1 - d / 130)).toFixed(3)})`;
+            jrnCtx.lineWidth = 0.85;
+            jrnCtx.beginPath();
+            jrnCtx.moveTo(a.x, a.y);
+            jrnCtx.lineTo(b.x, b.y);
+            jrnCtx.stroke();
+          }
         }
-        journeyCtx.strokeStyle = `rgba(${rb.rgb}, ${rb.alpha.toFixed(3)})`;
-        journeyCtx.lineWidth = 1.6;
-        journeyCtx.stroke();
+        jrnCtx.fillStyle = `rgba(${c1}, 0.62)`;
+        jrnCtx.beginPath();
+        jrnCtx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+        jrnCtx.fill();
       }
-
-      journeyAnimId = requestAnimationFrame(drawJourneyRibbons);
+      jrnAnimId = requestAnimationFrame(drawJrnFx);
     }
-
-    journeyAnimId = requestAnimationFrame(drawJourneyRibbons);
+    jrnAnimId = requestAnimationFrame(drawJrnFx);
   }
 
   // ========================================================================
@@ -1173,12 +1278,12 @@ document.addEventListener("DOMContentLoaded", () => {
     achMiniCards.forEach((c, i) => c.classList.toggle("is-selected", i === activeAchIdx));
   }
 
-  achTrailPills.forEach((pill) => {
-    pill.addEventListener("click", () => selectAchievementStop(Number(pill.dataset.achIndex || 0)));
-  });
-  achMiniCards.forEach((card) => {
-    card.addEventListener("click", () => selectAchievementStop(Number(card.dataset.achIndex || 0)));
-  });
+  achTrailPills.forEach((pill) =>
+    pill.addEventListener("click", () => selectAchievementStop(Number(pill.dataset.achIndex || 0)))
+  );
+  achMiniCards.forEach((card) =>
+    card.addEventListener("click", () => selectAchievementStop(Number(card.dataset.achIndex || 0)))
+  );
   if (achPrevBtn) achPrevBtn.addEventListener("click", () => selectAchievementStop(activeAchIdx - 1));
   if (achNextBtn) achNextBtn.addEventListener("click", () => selectAchievementStop(activeAchIdx + 1));
 
@@ -1425,18 +1530,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function handleWindowScroll() {
     markActivelyScrolling();
-    if (currentView === "journey" && VIEWS.journey) {
-      const currentY = window.scrollY || window.pageYOffset || 0;
-      if (currentY > journeyLastScrollY + 2) {
-        const vh = window.innerHeight || 800;
-        VIEWS.journey.querySelectorAll("[data-journey-reveal]").forEach((el) => {
-          const r = el.getBoundingClientRect();
-          if (r.top < vh * 0.92) el.classList.add("is-revealed");
-        });
-      }
-      journeyLastScrollY = currentY;
-      return;
-    }
     if (currentView !== "explore") return;
 
     const currentY = window.scrollY || window.pageYOffset || 0;
@@ -1609,7 +1702,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!VIEWS[targetId]) return;
     stopSpotlightDotsFx();
     stopWhoamiInspiringBeatFx();
-    stopJourneyAmbientFx();
+    stopJourneyChapterFx();
     stopAchievementsFx();
     teardownExploreHorizonScroll();
 
@@ -1625,7 +1718,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const isSpotlightLike = targetId === "spotlight" || targetId === "retailking";
-    body.classList.toggle("no-cosmic-comets", isSpotlightLike || targetId === "whoami" || targetId === "journey");
+    body.classList.toggle(
+      "no-cosmic-comets",
+      isSpotlightLike || targetId === "whoami" || targetId === "journey"
+    );
     body.classList.toggle("whoami-clean-outer", targetId === "whoami");
     body.classList.toggle("journey-clean-outer", targetId === "journey");
 
@@ -1659,7 +1755,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } else if (targetId === "whoami") {
       setTimeout(startWhoamiInspiringBeatFx, 70);
     } else if (targetId === "journey") {
-      setTimeout(startJourneyAmbientFx, 70);
+      setTimeout(startJourneyChapterFx, 70);
     } else if (targetId === "achievements") {
       selectAchievementStop(activeAchIdx);
       setTimeout(startAchievementsFx, 60);
@@ -1854,12 +1950,6 @@ document.addEventListener("DOMContentLoaded", () => {
     bindLightboxToFrame(frameEl, imgEl, capEl ? capEl.textContent : "");
   });
 
-  document.querySelectorAll(".journey-reel-slide").forEach((slide) => {
-    const imgEl = slide.querySelector(".achievement-img");
-    const capEl = slide.querySelector("figcaption");
-    bindLightboxToFrame(slide, imgEl, capEl ? capEl.textContent : "");
-  });
-
   function closeLightbox() {
     if (lightbox) lightbox.hidden = true;
   }
@@ -1957,7 +2047,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (currentView === "whoami") {
         startWhoamiInspiringBeatFx();
       } else if (currentView === "journey") {
-        startJourneyAmbientFx();
+        startJourneyChapterFx();
       } else if (currentView === "achievements") {
         startAchievementsFx();
       } else if (currentView === "spotlight" || currentView === "retailking") {
