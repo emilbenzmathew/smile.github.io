@@ -47,7 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
     home: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5" /><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" /></svg>',
     explore: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" /></svg>',
     whoami: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4" /><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6" /></svg>',
-    achievements: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8" /><path d="M12 17v4" /><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" /><path d="M7 6H4v2a3 3 0 0 0 3 3" /><path d="M17 6h3v2a3 0 0 1-3 3" /></svg>',
+    achievements: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8" /><path d="M12 17v4" /><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" /><path d="M7 6H4v2a3 3 0 0 0 3 3" /><path d="M17 6h3v2a3 3 0 0 1-3 3" /></svg>',
     journey: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2" /><path d="M8 21h8" /><path d="M12 18v3" /><circle cx="9" cy="10" r="1.5" /><path d="m21 15-5-5-6 6" /></svg>',
     spotlight: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>',
     retailking: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8" /><path d="M12 17v4" /><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" /><path d="M7 6H4v2a3 3 0 0 0 3 3" /><path d="M17 6h3v2a3 0 0 1-3 3" /></svg>',
@@ -93,6 +93,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const retailCtx = retailCanvas ? retailCanvas.getContext("2d") : null;
   const journeyCanvas = document.getElementById("journey-fx-canvas");
   const journeyCtx = journeyCanvas ? journeyCanvas.getContext("2d") : null;
+
+  const achCanvas = document.getElementById("ach-live-canvas");
+  const achCtx = achCanvas ? achCanvas.getContext("2d") : null;
+  let achAnimId = null;
 
   let spotDots = [];
   let spotAnimId = null;
@@ -678,6 +682,7 @@ document.addEventListener("DOMContentLoaded", () => {
       initCosmicScene();
       if (currentView === "whoami") startWhoamiInspiringBeatFx();
       if (currentView === "journey") startJourneyAmbientFx();
+      if (currentView === "achievements") startAchievementsFx();
       if (currentView === "spotlight" || currentView === "retailking") startSpotlightDotsFx();
       if (currentView === "explore") updateExploreHorizonScroll(false);
     });
@@ -1090,6 +1095,182 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ========================================================================
+  // 2C. ACHIEVEMENTS INTERACTIVE TRAIL POD + LIVE CONSTELLATION CANVAS
+  // ========================================================================
+  const ACHIEVEMENTS_TRAIL = [
+    {
+      step: "STOP 01 / 04",
+      tag: "SIGNATURE@12 · MEDIA",
+      title: "At 20, I Made My First Mark in the Media",
+      desc: "Some dreams begin quietly, but their impact speaks loudly. First media interview at age 20.",
+      img: "achievement-1.jpg",
+      action: "spotlight",
+      cta: "Read Spotlight →",
+    },
+    {
+      step: "STOP 02 / 04",
+      tag: "SIGNATURE@12 · TITLE",
+      title: "THE RETAIL KING",
+      desc: "Honoured at Signature@12 before ~1,500 people for being the Highest Product Seller.",
+      img: "retail-king-stage.jpg",
+      action: "retailking",
+      cta: "Read Story →",
+    },
+    {
+      step: "STOP 03 / 04",
+      tag: "MILESTONE · STAR 1000",
+      title: "Star 1000 Recognition",
+      desc: "Consistency, late-night follow-ups, and disciplined execution turned into stage recognition.",
+      img: "star-1000-milestone.jpg",
+      action: "journey",
+      cta: "View Journey →",
+    },
+    {
+      step: "STOP 04 / 04",
+      tag: "LEADERSHIP · RUBY EXECUTIVE",
+      title: "Ruby Executive Rank",
+      desc: "Building a team that grows together—turning personal momentum into shared results.",
+      img: "journey-ruby.jpg",
+      action: "journey",
+      cta: "View Journey →",
+    },
+  ];
+
+  let activeAchIdx = 0;
+  const achPodImg = document.getElementById("ach-pod-img");
+  const achPodTag = document.getElementById("ach-pod-tag");
+  const achPodStep = document.getElementById("ach-pod-step");
+  const achPodTitle = document.getElementById("ach-pod-title");
+  const achPodDesc = document.getElementById("ach-pod-desc");
+  const achPodStoryBtn = document.getElementById("ach-pod-story-btn");
+  const achPodMediaTrigger = document.getElementById("ach-pod-media-trigger");
+  const achPrevBtn = document.getElementById("ach-prev-btn");
+  const achNextBtn = document.getElementById("ach-next-btn");
+  const achTrailPills = Array.from(document.querySelectorAll(".ach-trail-pill"));
+  const achMiniCards = Array.from(document.querySelectorAll(".ach-mini-card"));
+
+  function selectAchievementStop(idx) {
+    activeAchIdx = (idx + ACHIEVEMENTS_TRAIL.length) % ACHIEVEMENTS_TRAIL.length;
+    const item = ACHIEVEMENTS_TRAIL[activeAchIdx];
+
+    if (achPodImg) {
+      achPodImg.style.display = "block";
+      achPodImg.src = item.img;
+      achPodImg.alt = item.title;
+    }
+    if (achPodTag) achPodTag.textContent = item.tag;
+    if (achPodStep) achPodStep.textContent = item.step;
+    if (achPodTitle) achPodTitle.textContent = item.title;
+    if (achPodDesc) achPodDesc.textContent = item.desc;
+    if (achPodStoryBtn) {
+      achPodStoryBtn.textContent = item.cta;
+      achPodStoryBtn.dataset.achAction = item.action;
+    }
+
+    achTrailPills.forEach((p, i) => {
+      const isAct = i === activeAchIdx;
+      p.classList.toggle("is-active", isAct);
+      p.setAttribute("aria-selected", String(isAct));
+    });
+    achMiniCards.forEach((c, i) => c.classList.toggle("is-selected", i === activeAchIdx));
+  }
+
+  achTrailPills.forEach((pill) => {
+    pill.addEventListener("click", () => selectAchievementStop(Number(pill.dataset.achIndex || 0)));
+  });
+  achMiniCards.forEach((card) => {
+    card.addEventListener("click", () => selectAchievementStop(Number(card.dataset.achIndex || 0)));
+  });
+  if (achPrevBtn) achPrevBtn.addEventListener("click", () => selectAchievementStop(activeAchIdx - 1));
+  if (achNextBtn) achNextBtn.addEventListener("click", () => selectAchievementStop(activeAchIdx + 1));
+
+  if (achPodStoryBtn) {
+    achPodStoryBtn.addEventListener("click", () => {
+      const action = achPodStoryBtn.dataset.achAction || "spotlight";
+      navigateTo(action, {
+        transition: action === "journey" ? "standard" : "spotlight",
+        pushHistory: true,
+      });
+    });
+  }
+
+  if (achPodMediaTrigger && lightbox && lightboxImg) {
+    achPodMediaTrigger.addEventListener("click", () => {
+      const item = ACHIEVEMENTS_TRAIL[activeAchIdx];
+      if (!item) return;
+      lightboxImg.src = item.img;
+      if (lightboxCaption) lightboxCaption.textContent = item.title;
+      lightbox.hidden = false;
+    });
+  }
+
+  function stopAchievementsFx() {
+    if (achAnimId) {
+      cancelAnimationFrame(achAnimId);
+      achAnimId = null;
+    }
+  }
+
+  function startAchievementsFx() {
+    stopAchievementsFx();
+    const panel = VIEWS.achievements;
+    if (!achCanvas || !achCtx || !panel) return;
+
+    const rect = panel.getBoundingClientRect();
+    const w = Math.max(260, Math.floor(rect.width));
+    const h = Math.max(360, Math.floor(rect.height));
+    achCanvas.width = w;
+    achCanvas.height = h;
+
+    const nodes = Array.from({ length: 18 }, (_, i) => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.45,
+      vy: (Math.random() - 0.5) * 0.45,
+      r: 1.6 + (i % 3) * 0.9,
+    }));
+
+    function drawAchFx() {
+      if (currentView !== "achievements") return;
+      achCtx.clearRect(0, 0, achCanvas.width, achCanvas.height);
+
+      const isAquatic = body.classList.contains("solaris-theme");
+      const c1 = isAquatic ? "45, 212, 191" : "56, 189, 248";
+      const c2 = isAquatic ? "56, 189, 248" : "129, 140, 248";
+
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        a.x += a.vx;
+        a.y += a.vy;
+        if (a.x < 0 || a.x > achCanvas.width) a.vx *= -1;
+        if (a.y < 0 || a.y > achCanvas.height) a.vy *= -1;
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const dist = Math.hypot(a.x - b.x, a.y - b.y);
+          if (dist < 120) {
+            achCtx.strokeStyle = `rgba(${c2}, ${(0.18 * (1 - dist / 120)).toFixed(3)})`;
+            achCtx.lineWidth = 0.9;
+            achCtx.beginPath();
+            achCtx.moveTo(a.x, a.y);
+            achCtx.lineTo(b.x, b.y);
+            achCtx.stroke();
+          }
+        }
+
+        achCtx.fillStyle = `rgba(${c1}, 0.65)`;
+        achCtx.beginPath();
+        achCtx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+        achCtx.fill();
+      }
+
+      achAnimId = requestAnimationFrame(drawAchFx);
+    }
+
+    achAnimId = requestAnimationFrame(drawAchFx);
+  }
+
+  // ========================================================================
   // 3. SPOTLIGHT & RETAIL KING LOCAL DOTS CANVAS
   // ========================================================================
   function stopSpotlightDotsFx() {
@@ -1437,6 +1618,7 @@ document.addEventListener("DOMContentLoaded", () => {
     stopSpotlightDotsFx();
     stopWhoamiInspiringBeatFx();
     stopJourneyAmbientFx();
+    stopAchievementsFx();
     teardownExploreHorizonScroll();
 
     if (targetId === "whoami" || targetId === "journey") {
@@ -1488,6 +1670,9 @@ document.addEventListener("DOMContentLoaded", () => {
       setTimeout(startWhoamiInspiringBeatFx, 70);
     } else if (targetId === "journey") {
       setTimeout(startJourneyAmbientFx, 70);
+    } else if (targetId === "achievements") {
+      selectAchievementStop(activeAchIdx);
+      setTimeout(startAchievementsFx, 60);
     } else if (targetId === "spotlight") {
       const cardOneImg = document.querySelector('.photo-card[data-slot="0"] .achievement-img');
       if (cardOneImg && spotlightFeaturePhoto && cardOneImg.src) {
@@ -1797,6 +1982,8 @@ document.addEventListener("DOMContentLoaded", () => {
         startWhoamiInspiringBeatFx();
       } else if (currentView === "journey") {
         startJourneyAmbientFx();
+      } else if (currentView === "achievements") {
+        startAchievementsFx();
       } else if (currentView === "spotlight" || currentView === "retailking") {
         startSpotlightDotsFx();
       }
