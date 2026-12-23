@@ -93,12 +93,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const retailCtx = retailCanvas ? retailCanvas.getContext("2d") : null;
   const journeyCanvas = document.getElementById("journey-fx-canvas");
   const journeyCtx = journeyCanvas ? journeyCanvas.getContext("2d") : null;
-  const journeyWaveCanvas = document.getElementById("journey-wave-canvas");
-  const journeyWaveCtx = journeyWaveCanvas ? journeyWaveCanvas.getContext("2d") : null;
 
   let spotDots = [];
   let spotAnimId = null;
   let journeyAnimId = null;
+
+  // Journey downward-only scroll reveal state
+  let journeyObserver = null;
+  let journeyLastScrollY = window.scrollY || 0;
 
   // Theme & Lightbox
   const themeToggleBtn = document.getElementById("theme-toggle");
@@ -269,7 +271,12 @@ document.addEventListener("DOMContentLoaded", () => {
     function startWatchdog() {
       stopWatchdog();
       watchdogTimer = setInterval(() => {
-        if (shouldPlay && !isFadingOut && (currentView === "whoami" || currentView === "journey") && audioEl) {
+        if (
+          shouldPlay &&
+          !isFadingOut &&
+          (currentView === "whoami" || currentView === "journey") &&
+          audioEl
+        ) {
           ensurePlaying();
         }
       }, 900);
@@ -359,9 +366,17 @@ document.addEventListener("DOMContentLoaded", () => {
       });
 
       audioEl.addEventListener("pause", () => {
-        if (shouldPlay && !isFadingOut && (currentView === "whoami" || currentView === "journey")) {
+        if (
+          shouldPlay &&
+          !isFadingOut &&
+          (currentView === "whoami" || currentView === "journey")
+        ) {
           setTimeout(() => {
-            if (shouldPlay && !isFadingOut && (currentView === "whoami" || currentView === "journey")) {
+            if (
+              shouldPlay &&
+              !isFadingOut &&
+              (currentView === "whoami" || currentView === "journey")
+            ) {
               ensurePlaying();
             }
           }, 120);
@@ -369,14 +384,23 @@ document.addEventListener("DOMContentLoaded", () => {
       });
 
       audioEl.addEventListener("stalled", () => {
-        if (shouldPlay && !isFadingOut && (currentView === "whoami" || currentView === "journey")) {
+        if (
+          shouldPlay &&
+          !isFadingOut &&
+          (currentView === "whoami" || currentView === "journey")
+        ) {
           ensurePlaying();
         }
       });
     }
 
     document.addEventListener("visibilitychange", () => {
-      if (!document.hidden && shouldPlay && !isFadingOut && (currentView === "whoami" || currentView === "journey")) {
+      if (
+        !document.hidden &&
+        shouldPlay &&
+        !isFadingOut &&
+        (currentView === "whoami" || currentView === "journey")
+      ) {
         ensurePlaying();
       }
     });
@@ -653,7 +677,7 @@ document.addEventListener("DOMContentLoaded", () => {
       resizeCanvas();
       initCosmicScene();
       if (currentView === "whoami") startWhoamiInspiringBeatFx();
-      if (currentView === "journey") startJourneyFx();
+      if (currentView === "journey") startJourneyAmbientFx();
       if (currentView === "spotlight" || currentView === "retailking") startSpotlightDotsFx();
       if (currentView === "explore") updateExploreHorizonScroll(false);
     });
@@ -664,7 +688,8 @@ document.addEventListener("DOMContentLoaded", () => {
     (e) => {
       if (
         body.classList.contains("no-cosmic-comets") ||
-        body.classList.contains("whoami-clean-outer")
+        body.classList.contains("whoami-clean-outer") ||
+        body.classList.contains("journey-clean-outer")
       ) {
         return;
       }
@@ -700,7 +725,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (
       body.classList.contains("no-cosmic-comets") ||
-      body.classList.contains("whoami-clean-outer")
+      body.classList.contains("whoami-clean-outer") ||
+      body.classList.contains("journey-clean-outer")
     ) {
       return;
     }
@@ -958,108 +984,109 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ========================================================================
-  // 2B. JOURNEY PAGE FX — RISING SPARKS + BOTTOM BEAT EQUALIZER
+  // 2B. JOURNEY AMBIENT FX (NO COMETS, SOFT HORIZONTAL RIBBONS & LIGHT)
   // ========================================================================
-  function stopJourneyFx() {
+  function stopJourneyAmbientFx() {
     if (journeyAnimId) {
       cancelAnimationFrame(journeyAnimId);
       journeyAnimId = null;
     }
+    if (journeyObserver) {
+      journeyObserver.disconnect();
+      journeyObserver = null;
+    }
   }
 
-  function startJourneyFx() {
-    stopJourneyFx();
+  function initJourneyDownwardReveal() {
     const panel = VIEWS.journey;
     if (!panel) return;
+    const targets = Array.from(panel.querySelectorAll("[data-journey-reveal]"));
+    journeyLastScrollY = window.scrollY || window.pageYOffset || 0;
+
+    targets.forEach((el, idx) => {
+      el.classList.remove("is-revealed");
+      if (idx === 0) {
+        el.classList.add("is-revealed");
+      }
+    });
+
+    if ("IntersectionObserver" in window) {
+      journeyObserver = new IntersectionObserver(
+        (entries) => {
+          const currentY = window.scrollY || window.pageYOffset || 0;
+          const scrollingDown = currentY >= journeyLastScrollY - 4;
+          journeyLastScrollY = currentY;
+
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && scrollingDown) {
+              entry.target.classList.add("is-revealed");
+            }
+          });
+        },
+        { threshold: 0.14, rootMargin: "0px 0px -6% 0px" }
+      );
+
+      targets.forEach((el, idx) => {
+        if (idx > 0) journeyObserver.observe(el);
+      });
+    } else {
+      targets.forEach((el) => el.classList.add("is-revealed"));
+    }
+  }
+
+  function startJourneyAmbientFx() {
+    stopJourneyAmbientFx();
+    initJourneyDownwardReveal();
+
+    const panel = VIEWS.journey;
+    if (!journeyCanvas || !journeyCtx || !panel) return;
 
     const rect = panel.getBoundingClientRect();
-    if (journeyCanvas && journeyCtx) {
-      journeyCanvas.width = Math.max(260, Math.floor(rect.width));
-      journeyCanvas.height = Math.max(460, Math.floor(rect.height));
-    }
+    const w = Math.max(260, Math.floor(rect.width));
+    const h = Math.max(460, Math.floor(rect.height));
+    journeyCanvas.width = w;
+    journeyCanvas.height = h;
 
-    if (journeyWaveCanvas && journeyWaveCtx) {
-      const wRect = journeyWaveCanvas.getBoundingClientRect();
-      journeyWaveCanvas.width = Math.max(240, Math.floor(wRect.width || rect.width - 40));
-      journeyWaveCanvas.height = 64;
-    }
+    let phase = 0;
 
-    const cw = journeyCanvas ? journeyCanvas.width : 500;
-    const ch = journeyCanvas ? journeyCanvas.height : 800;
-
-    const sparks = Array.from({ length: 24 }, (_, idx) => ({
-      x: Math.random() * cw,
-      y: Math.random() * ch,
-      r: 0.9 + Math.random() * 1.15,
-      vy: -(0.32 + Math.random() * 0.36),
-      sway: 4 + Math.random() * 7,
-      phase: Math.random() * Math.PI * 2,
-      slot: idx % 3,
-    }));
-
-    const barCount = 32;
-
-    function drawJourneyFrame() {
+    function drawJourneyRibbons() {
       if (currentView !== "journey") return;
+      journeyCtx.clearRect(0, 0, journeyCanvas.width, journeyCanvas.height);
+
+      const cw = journeyCanvas.width;
+      const ch = journeyCanvas.height;
       const state = whoamiPiano.getBeatAndVolumeState();
-      const spd = state.speed;
       const isAquatic = body.classList.contains("solaris-theme");
-      const palette = isAquatic
-        ? ["45, 212, 191", "56, 189, 248", "204, 251, 241"]
-        : ["56, 189, 248", "129, 140, 248", "224, 242, 254"];
 
-      if (journeyCanvas && journeyCtx) {
-        journeyCtx.clearRect(0, 0, journeyCanvas.width, journeyCanvas.height);
-        for (let i = 0; i < sparks.length; i++) {
-          const s = sparks[i];
-          s.phase += 0.018 * spd;
-          s.y += s.vy * spd;
-          if (s.y < -12) {
-            s.y = journeyCanvas.height + 10;
-            s.x = Math.random() * journeyCanvas.width;
-          }
-          const x = s.x + Math.sin(s.phase) * s.sway;
-          const rgb = palette[s.slot];
-          journeyCtx.beginPath();
-          journeyCtx.arc(x, s.y, s.r, 0, Math.PI * 2);
-          journeyCtx.fillStyle = `rgba(${rgb}, ${(0.35 + state.combined * 0.35).toFixed(3)})`;
-          journeyCtx.fill();
+      const c1 = isAquatic ? "45, 212, 191" : "56, 189, 248";
+      const c2 = isAquatic ? "56, 189, 248" : "129, 140, 248";
+
+      phase += 0.008 + state.combined * 0.012;
+
+      const ribbons = [
+        { yBase: ch * 0.22, amp: 14 + state.beat * 10, rgb: c1, alpha: 0.14 },
+        { yBase: ch * 0.55, amp: 18 + state.volume * 12, rgb: c2, alpha: 0.12 },
+        { yBase: ch * 0.85, amp: 12 + state.combined * 9, rgb: c1, alpha: 0.13 },
+      ];
+
+      for (let r = 0; r < ribbons.length; r++) {
+        const rb = ribbons[r];
+        journeyCtx.beginPath();
+        for (let x = 0; x <= cw; x += 18) {
+          const env = Math.sin((x / cw) * Math.PI);
+          const y = rb.yBase + Math.sin(x * 0.0075 + phase * (r % 2 === 0 ? 1 : -1)) * rb.amp * env;
+          if (x === 0) journeyCtx.moveTo(x, y);
+          else journeyCtx.lineTo(x, y);
         }
+        journeyCtx.strokeStyle = `rgba(${rb.rgb}, ${rb.alpha.toFixed(3)})`;
+        journeyCtx.lineWidth = 1.6;
+        journeyCtx.stroke();
       }
 
-      if (journeyWaveCanvas && journeyWaveCtx) {
-        const ww = journeyWaveCanvas.width;
-        const wh = journeyWaveCanvas.height;
-        journeyWaveCtx.clearRect(0, 0, ww, wh);
-        const gap = ww / barCount;
-        const t = performance.now() * 0.004 * spd;
-
-        for (let b = 0; b < barCount; b++) {
-          const norm = b / barCount;
-          const env = Math.sin(norm * Math.PI);
-          const wave =
-            0.22 +
-            0.78 *
-              Math.abs(
-                Math.sin(t + b * 0.36) * (0.45 + state.beat * 0.65) +
-                  Math.cos(t * 0.7 - b * 0.22) * state.volume * 0.35
-              );
-          const barH = Math.max(5, Math.min(wh - 10, wave * env * (wh - 10)));
-          const x = b * gap + gap * 0.22;
-          const wBar = Math.max(2, gap * 0.56);
-          const rgb = palette[b % 3];
-
-          journeyWaveCtx.fillStyle = `rgba(${rgb}, 0.85)`;
-          journeyWaveCtx.beginPath();
-          journeyWaveCtx.roundRect(x, wh - barH - 4, wBar, barH, 3);
-          journeyWaveCtx.fill();
-        }
-      }
-
-      journeyAnimId = requestAnimationFrame(drawJourneyFrame);
+      journeyAnimId = requestAnimationFrame(drawJourneyRibbons);
     }
 
-    journeyAnimId = requestAnimationFrame(drawJourneyFrame);
+    journeyAnimId = requestAnimationFrame(drawJourneyRibbons);
   }
 
   // ========================================================================
@@ -1219,6 +1246,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function handleWindowScroll() {
     markActivelyScrolling();
+    if (currentView === "journey" && VIEWS.journey) {
+      const currentY = window.scrollY || window.pageYOffset || 0;
+      if (currentY > journeyLastScrollY + 2) {
+        const vh = window.innerHeight || 800;
+        VIEWS.journey.querySelectorAll("[data-journey-reveal]").forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.top < vh * 0.92) el.classList.add("is-revealed");
+        });
+      }
+      journeyLastScrollY = currentY;
+      return;
+    }
     if (currentView !== "explore") return;
 
     const currentY = window.scrollY || window.pageYOffset || 0;
@@ -1397,7 +1436,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!VIEWS[targetId]) return;
     stopSpotlightDotsFx();
     stopWhoamiInspiringBeatFx();
-    stopJourneyFx();
+    stopJourneyAmbientFx();
     teardownExploreHorizonScroll();
 
     if (targetId === "whoami" || targetId === "journey") {
@@ -1412,8 +1451,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const isSpotlightLike = targetId === "spotlight" || targetId === "retailking";
-    body.classList.toggle("no-cosmic-comets", isSpotlightLike || targetId === "whoami");
+    body.classList.toggle("no-cosmic-comets", isSpotlightLike || targetId === "whoami" || targetId === "journey");
     body.classList.toggle("whoami-clean-outer", targetId === "whoami");
+    body.classList.toggle("journey-clean-outer", targetId === "journey");
 
     Object.entries(VIEWS).forEach(([key, panel]) => {
       if (!panel) return;
@@ -1447,7 +1487,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } else if (targetId === "whoami") {
       setTimeout(startWhoamiInspiringBeatFx, 70);
     } else if (targetId === "journey") {
-      setTimeout(startJourneyFx, 70);
+      setTimeout(startJourneyAmbientFx, 70);
     } else if (targetId === "spotlight") {
       const cardOneImg = document.querySelector('.photo-card[data-slot="0"] .achievement-img');
       if (cardOneImg && spotlightFeaturePhoto && cardOneImg.src) {
@@ -1644,11 +1684,17 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  document.querySelectorAll(".country-media-item, .journey-photo-card").forEach((card) => {
+  document.querySelectorAll(".country-media-item").forEach((card) => {
     const imgEl = card.querySelector(".achievement-img");
-    const frameEl = card.querySelector(".country-media-frame, .journey-photo-frame");
+    const frameEl = card.querySelector(".country-media-frame");
     const capEl = card.querySelector("figcaption");
     bindLightboxToFrame(frameEl, imgEl, capEl ? capEl.textContent : "");
+  });
+
+  document.querySelectorAll(".journey-reel-slide").forEach((slide) => {
+    const imgEl = slide.querySelector(".achievement-img");
+    const capEl = slide.querySelector("figcaption");
+    bindLightboxToFrame(slide, imgEl, capEl ? capEl.textContent : "");
   });
 
   function closeLightbox() {
@@ -1750,7 +1796,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (currentView === "whoami") {
         startWhoamiInspiringBeatFx();
       } else if (currentView === "journey") {
-        startJourneyFx();
+        startJourneyAmbientFx();
       } else if (currentView === "spotlight" || currentView === "retailking") {
         startSpotlightDotsFx();
       }
