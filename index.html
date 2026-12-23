@@ -12,7 +12,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=101" type="text/css" />
+    <link rel="stylesheet" href="style.css?v=102" type="text/css" />
   </head>
   <body style="background-color:#03050c;color:#ffffff;">
     <!-- Deep-Space, Aquatic & Nebula Live Background -->
@@ -780,158 +780,127 @@
           </div>
 
           <!-- ==============================================================
-               VIEW 4B: JOURNEY REEL & STORY
+               VIEW 4B: JOURNEY CHAPTER DECK (UPGRADED, NO SCROLL REVEAL)
                ============================================================== -->
           <div class="view-panel journey-view" id="journey-view" data-view="journey" aria-hidden="true">
-            <canvas id="journey-fx-canvas" class="journey-fx-canvas" aria-hidden="true"></canvas>
+            <canvas id="jrn-live-canvas" class="jrn-live-canvas" aria-hidden="true"></canvas>
+            <div class="jrn-prism-overlay" aria-hidden="true"></div>
 
             <div class="journey-inner">
-              <div class="section-header journey-scroll-reveal" data-journey-reveal>
-                <span class="section-kicker">MOMENTS &bull; MILESTONES &bull; REFLECTION</span>
+              <div class="section-header">
+                <span class="section-kicker">SIGNATURE@12 &bull; CHAPTER ARCHIVE</span>
                 <h2>The Journey Behind the Recognition</h2>
                 <p class="section-subtitle">
-                  Every recognition has a story. Behind every photograph is a moment, a lesson, and the courage to keep growing.
+                  Every recognition has a story. Select a chapter to inspect the moment or auto-play the deck.
                 </p>
               </div>
 
-              <div class="journey-reel-viewport" aria-label="Journey Moments Reel">
-                <div class="journey-reel-track">
-                  <figure class="journey-reel-slide">
-                    <img src="retail-king-stage.jpg" alt="Retail King Stage Recognition" class="achievement-img" onerror="this.style.display='none';" />
-                    <figcaption>Retail King Stage</figcaption>
-                  </figure>
-                  <figure class="journey-reel-slide">
-                    <img src="star-1000-milestone.jpg" alt="Star 1000 Award" class="achievement-img" onerror="this.style.display='none';" />
-                    <figcaption>Star 1000 Milestone</figcaption>
-                  </figure>
-                  <figure class="journey-reel-slide">
-                    <img src="journey-mentors.jpg" alt="Mentors & Leadership" class="achievement-img" onerror="this.style.display='none';" />
-                    <figcaption>Mentors &amp; Brotherhood</figcaption>
-                  </figure>
-                  <figure class="journey-reel-slide">
-                    <img src="journey-team.jpg" alt="Team Celebration" class="achievement-img" onerror="this.style.display='none';" />
-                    <figcaption>Team Recognition</figcaption>
-                  </figure>
-                  <figure class="journey-reel-slide">
-                    <img src="journey-trophy.jpg" alt="Trophy & Medal" class="achievement-img" onerror="this.style.display='none';" />
-                    <figcaption>Trophy &amp; Medal</figcaption>
-                  </figure>
-                  <figure class="journey-reel-slide">
-                    <img src="journey-honour.jpg" alt="On-Stage Honour" class="achievement-img" onerror="this.style.display='none';" />
-                    <figcaption>On-Stage Honour</figcaption>
-                  </figure>
-                  <figure class="journey-reel-slide">
-                    <img src="journey-ruby.jpg" alt="Ruby Executive Recognition" class="achievement-img" onerror="this.style.display='none';" />
-                    <figcaption>Ruby Executive Recognition</figcaption>
-                  </figure>
-                  <figure class="journey-reel-slide" aria-hidden="true">
-                    <img src="retail-king-stage.jpg" alt="" class="achievement-img" onerror="this.style.display='none';" />
-                    <figcaption>Retail King Stage</figcaption>
-                  </figure>
-                  <figure class="journey-reel-slide" aria-hidden="true">
-                    <img src="star-1000-milestone.jpg" alt="" class="achievement-img" onerror="this.style.display='none';" />
-                    <figcaption>Star 1000 Milestone</figcaption>
-                  </figure>
-                  <figure class="journey-reel-slide" aria-hidden="true">
-                    <img src="journey-mentors.jpg" alt="" class="achievement-img" onerror="this.style.display='none';" />
-                    <figcaption>Mentors &amp; Brotherhood</figcaption>
-                  </figure>
+              <div class="jrn-top-meta">
+                <div class="jrn-kpi-strip">
+                  <div class="jrn-kpi"><strong>7</strong><span>Chapters</span></div>
+                  <div class="jrn-kpi"><strong>&#8377;8L+</strong><span>1-Yr Profit</span></div>
+                  <div class="jrn-kpi"><strong>Age 20</strong><span>Retail King</span></div>
+                </div>
+                <button type="button" class="jrn-auto-btn" id="jrn-auto-btn" aria-pressed="false">
+                  Auto-Play Deck
+                </button>
+              </div>
+
+              <div class="jrn-chapter-pills" role="tablist" aria-label="Journey Chapters">
+                <button type="button" class="jrn-pill is-active" data-jrn-index="0" role="tab" aria-selected="true">01 Retail King</button>
+                <button type="button" class="jrn-pill" data-jrn-index="1" role="tab" aria-selected="false">02 Star 1000</button>
+                <button type="button" class="jrn-pill" data-jrn-index="2" role="tab" aria-selected="false">03 Mentors</button>
+                <button type="button" class="jrn-pill" data-jrn-index="3" role="tab" aria-selected="false">04 Team</button>
+                <button type="button" class="jrn-pill" data-jrn-index="4" role="tab" aria-selected="false">05 Trophy</button>
+                <button type="button" class="jrn-pill" data-jrn-index="5" role="tab" aria-selected="false">06 Honour</button>
+                <button type="button" class="jrn-pill" data-jrn-index="6" role="tab" aria-selected="false">07 Ruby</button>
+              </div>
+
+              <div class="jrn-stage-card" id="jrn-stage-card">
+                <div class="jrn-stage-media" id="jrn-stage-media" title="Open full preview">
+                  <img src="retail-king-stage.jpg" alt="Retail King Stage Recognition" id="jrn-stage-img" onerror="this.style.display='none';" />
+                  <span class="jrn-stage-badge" id="jrn-stage-badge">CHAPTER 01 / 07</span>
+                </div>
+                <div class="jrn-stage-meta">
+                  <div>
+                    <span class="jrn-stage-kicker" id="jrn-stage-kicker">SIGNATURE@12 MILESTONE</span>
+                    <h3 id="jrn-stage-title">Retail King Stage</h3>
+                  </div>
+                  <p id="jrn-stage-caption">Standing on stage with the recognition earned through relentless consistency.</p>
+                  <div class="jrn-progress-track" aria-hidden="true">
+                    <span class="jrn-progress-fill" id="jrn-progress-fill" style="width: 14.28%;"></span>
+                  </div>
+                  <div class="jrn-stage-controls">
+                    <button type="button" class="jrn-nav-btn" id="jrn-prev-btn" aria-label="Previous chapter">&larr; Prev</button>
+                    <button type="button" class="jrn-nav-btn jrn-nav-btn--primary" id="jrn-next-btn" aria-label="Next chapter">Next &rarr;</button>
+                  </div>
                 </div>
               </div>
 
-              <article class="spotlight-story-paper journey-story-box">
-                <p class="journey-scroll-reveal" data-journey-reveal>Every recognition has a story. Mine is no different.</p>
-                <p class="journey-scroll-reveal" data-journey-reveal>
-                  What happens when a young mind dares to dream beyond the boundaries of an ordinary life?
-                </p>
-                <p class="journey-scroll-reveal" data-journey-reveal>
-                  Does success begin with an opportunity, or does it begin with the courage to believe that you are capable of creating one?
-                </p>
-                <p class="journey-scroll-reveal" data-journey-reveal>For me, it began with a decision.</p>
-                <p class="journey-scroll-reveal" data-journey-reveal>
-                  A decision to explore a different path. To step beyond familiarity. To challenge the limits people often place on age, experience and possibility.
-                </p>
-                <p class="journey-scroll-reveal" data-journey-reveal>
-                  I didn&rsquo;t have every answer when I started. I didn&rsquo;t know exactly where the journey would lead me. But I knew one thing &mdash; I wasn&rsquo;t willing to settle for a life that never tested my potential.
-                </p>
-                <p class="journey-scroll-reveal" data-journey-reveal>And that decision changed the direction of my story.</p>
-                <p class="journey-scroll-reveal" data-journey-reveal><strong>Beyond the Awards, There Is a Journey.</strong></p>
-                <p class="journey-scroll-reveal" data-journey-reveal>
-                  Over time, what started as an ambition gradually became a journey of learning, leadership and personal transformation.
-                </p>
-                <p class="journey-scroll-reveal" data-journey-reveal>
-                  There were rooms I once could only imagine entering, stages I never expected to stand on, and recognitions I once saw as distant dreams.
-                </p>
-                <p class="journey-scroll-reveal" data-journey-reveal>
-                  From achieving milestones like Star 1000 and Ruby Executive to being recognised with the title of Retail King, every moment became a reminder of how far a single decision can take you.
-                </p>
-                <p class="journey-scroll-reveal" data-journey-reveal>But here&rsquo;s something I have come to understand:</p>
-                <p class="journey-scroll-reveal" data-journey-reveal>
-                  An award can recognise an achievement, but it can never fully explain the journey behind it.
-                </p>
-                <p class="journey-scroll-reveal" data-journey-reveal>
-                  Behind every photograph is a moment.<br />
-                  Behind every moment is an experience.<br />
-                  Behind every experience is a lesson.<br />
-                  And behind every achievement is a version of yourself that refused to stop growing.
-                </p>
-                <p class="journey-scroll-reveal" data-journey-reveal><strong>The People Who Made the Journey Meaningful.</strong></p>
-                <p class="journey-scroll-reveal" data-journey-reveal>No meaningful journey is built entirely alone.</p>
-                <p class="journey-scroll-reveal" data-journey-reveal>
-                  Some people teach you through their words. Some inspire you through their actions. And some change the way you see your own potential simply by believing in you.
-                </p>
-                <p class="journey-scroll-reveal" data-journey-reveal>
-                  The mentors, leaders, friends and people I have met along this journey have contributed something far greater than memories.
-                </p>
-                <p class="journey-scroll-reveal" data-journey-reveal>
-                  They have given me perspectives, challenged my thinking and reminded me that leadership isn&rsquo;t just about reaching a position.
-                </p>
-                <p class="journey-scroll-reveal" data-journey-reveal>
-                  It&rsquo;s about becoming someone who can help others discover their own potential.
-                </p>
-                <p class="journey-scroll-reveal" data-journey-reveal>
-                  Because what is the value of reaching the top if you have no one to inspire along the way?
-                </p>
-                <p class="journey-scroll-reveal" data-journey-reveal><strong>The World Beyond My Comfort Zone.</strong></p>
-                <p class="journey-scroll-reveal" data-journey-reveal>
-                  Every new platform brought a new perspective. Every recognition introduced a new responsibility. Every conversation opened another door to learning.
-                </p>
-                <p class="journey-scroll-reveal" data-journey-reveal>
-                  From business platforms and award ceremonies to media interactions and conversations with inspiring personalities, each experience added another dimension to my journey.
-                </p>
-                <p class="journey-scroll-reveal" data-journey-reveal>I began to realise that success isn&rsquo;t simply about being seen.</p>
-                <p class="journey-scroll-reveal" data-journey-reveal>It&rsquo;s about having something meaningful to stand for.</p>
-                <p class="journey-scroll-reveal" data-journey-reveal>
-                  It&rsquo;s not about how many people recognise your name, but about what your name eventually comes to represent.
-                </p>
-                <p class="journey-scroll-reveal" data-journey-reveal><strong>And This Is Only the Beginning.</strong></p>
-                <p class="journey-scroll-reveal" data-journey-reveal>
-                  Today, when I look back at these photographs, I don&rsquo;t just see trophies, certificates, celebrations or special occasions.
-                </p>
-                <p class="journey-scroll-reveal" data-journey-reveal>
-                  I see the courage to begin.<br />
-                  I see the willingness to learn.<br />
-                  I see the people who stood beside me.<br />
-                  I see the experiences that shaped me.<br />
-                  And most importantly, I see how much more there is left to become.
-                </p>
-                <p class="journey-scroll-reveal" data-journey-reveal>
-                  I am grateful for every milestone, but I am even more excited about the milestones that are yet to come.
-                </p>
-                <p class="journey-scroll-reveal" data-journey-reveal>
-                  Because I have never believed that a person&rsquo;s potential should be measured by their current achievements.
-                </p>
-                <p class="journey-scroll-reveal" data-journey-reveal>
-                  The real question isn&rsquo;t how far you have come. It&rsquo;s how far you are willing to go.
-                </p>
-                <p class="journey-scroll-reveal" data-journey-reveal>I am still learning. Still building. Still evolving.</p>
-                <p class="journey-scroll-reveal" data-journey-reveal>And if there is one thing this journey has taught me, it is this:</p>
-                <p class="journey-scroll-reveal" data-journey-reveal>
-                  Don&rsquo;t just dream of being part of something extraordinary. Have the courage to build a life that becomes extraordinary.
-                </p>
-                <p class="journey-scroll-reveal" data-journey-reveal>This isn&rsquo;t the story of someone who has arrived.</p>
-                <p class="journey-scroll-reveal" data-journey-reveal>This is the story of someone who has only just begun.</p>
-                <p class="spotlight-signature journey-scroll-reveal" data-journey-reveal>&mdash; Emil Benz Mathew</p>
+              <div class="jrn-thumb-strip">
+                <button type="button" class="jrn-thumb is-selected" data-jrn-index="0" aria-label="Retail King Stage">
+                  <img src="retail-king-stage.jpg" alt="Retail King Stage" onerror="this.style.display='none';" />
+                </button>
+                <button type="button" class="jrn-thumb" data-jrn-index="1" aria-label="Star 1000">
+                  <img src="star-1000-milestone.jpg" alt="Star 1000" onerror="this.style.display='none';" />
+                </button>
+                <button type="button" class="jrn-thumb" data-jrn-index="2" aria-label="Mentors">
+                  <img src="journey-mentors.jpg" alt="Mentors" onerror="this.style.display='none';" />
+                </button>
+                <button type="button" class="jrn-thumb" data-jrn-index="3" aria-label="Team">
+                  <img src="journey-team.jpg" alt="Team" onerror="this.style.display='none';" />
+                </button>
+                <button type="button" class="jrn-thumb" data-jrn-index="4" aria-label="Trophy">
+                  <img src="journey-trophy.jpg" alt="Trophy" onerror="this.style.display='none';" />
+                </button>
+                <button type="button" class="jrn-thumb" data-jrn-index="5" aria-label="Honour">
+                  <img src="journey-honour.jpg" alt="Honour" onerror="this.style.display='none';" />
+                </button>
+                <button type="button" class="jrn-thumb" data-jrn-index="6" aria-label="Ruby Executive">
+                  <img src="journey-ruby.jpg" alt="Ruby Executive" onerror="this.style.display='none';" />
+                </button>
+              </div>
+
+              <article class="spotlight-story-paper jrn-story-panel">
+                <p>Every recognition has a story. Mine is no different.</p>
+                <p>What happens when a young mind dares to dream beyond the boundaries of an ordinary life?</p>
+                <p>Does success begin with an opportunity, or does it begin with the courage to believe that you are capable of creating one?</p>
+                <p>For me, it began with a decision.</p>
+                <p>A decision to explore a different path. To step beyond familiarity. To challenge the limits people often place on age, experience and possibility.</p>
+                <p>I didn&rsquo;t have every answer when I started. I didn&rsquo;t know exactly where the journey would lead me. But I knew one thing &mdash; I wasn&rsquo;t willing to settle for a life that never tested my potential.</p>
+                <p>And that decision changed the direction of my story.</p>
+                <p><strong>Beyond the Awards, There Is a Journey.</strong></p>
+                <p>Over time, what started as an ambition gradually became a journey of learning, leadership and personal transformation.</p>
+                <p>There were rooms I once could only imagine entering, stages I never expected to stand on, and recognitions I once saw as distant dreams.</p>
+                <p>From achieving milestones like Star 1000 and Ruby Executive to being recognised with the title of Retail King, every moment became a reminder of how far a single decision can take you.</p>
+                <p>But here&rsquo;s something I have come to understand:</p>
+                <p>An award can recognise an achievement, but it can never fully explain the journey behind it.</p>
+                <p>Behind every photograph is a moment.<br />Behind every moment is an experience.<br />Behind every experience is a lesson.<br />And behind every achievement is a version of yourself that refused to stop growing.</p>
+                <p><strong>The People Who Made the Journey Meaningful.</strong></p>
+                <p>No meaningful journey is built entirely alone.</p>
+                <p>Some people teach you through their words. Some inspire you through their actions. And some change the way you see your own potential simply by believing in you.</p>
+                <p>The mentors, leaders, friends and people I have met along this journey have contributed something far greater than memories.</p>
+                <p>They have given me perspectives, challenged my thinking and reminded me that leadership isn&rsquo;t just about reaching a position.</p>
+                <p>It&rsquo;s about becoming someone who can help others discover their own potential.</p>
+                <p>Because what is the value of reaching the top if you have no one to inspire along the way?</p>
+                <p><strong>The World Beyond My Comfort Zone.</strong></p>
+                <p>Every new platform brought a new perspective. Every recognition introduced a new responsibility. Every conversation opened another door to learning.</p>
+                <p>From business platforms and award ceremonies to media interactions and conversations with inspiring personalities, each experience added another dimension to my journey.</p>
+                <p>I began to realise that success isn&rsquo;t simply about being seen.</p>
+                <p>It&rsquo;s about having something meaningful to stand for.</p>
+                <p>It&rsquo;s not about how many people recognise your name, but about what your name eventually comes to represent.</p>
+                <p><strong>And This Is Only the Beginning.</strong></p>
+                <p>Today, when I look back at these photographs, I don&rsquo;t just see trophies, certificates, celebrations or special occasions.</p>
+                <p>I see the courage to begin.<br />I see the willingness to learn.<br />I see the people who stood beside me.<br />I see the experiences that shaped me.<br />And most importantly, I see how much more there is left to become.</p>
+                <p>I am grateful for every milestone, but I am even more excited about the milestones that are yet to come.</p>
+                <p>Because I have never believed that a person&rsquo;s potential should be measured by their current achievements.</p>
+                <p>The real question isn&rsquo;t how far you have come. It&rsquo;s how far you are willing to go.</p>
+                <p>I am still learning. Still building. Still evolving.</p>
+                <p>And if there is one thing this journey has taught me, it is this:</p>
+                <p>Don&rsquo;t just dream of being part of something extraordinary. Have the courage to build a life that becomes extraordinary.</p>
+                <p>This isn&rsquo;t the story of someone who has arrived.</p>
+                <p>This is the story of someone who has only just begun.</p>
+                <p class="spotlight-signature">&mdash; Emil Benz Mathew</p>
               </article>
             </div>
           </div>
@@ -1468,6 +1437,6 @@
     </div>
 
     <audio id="whoami-piano-audio" src="Whoami_audio.mp3" loop preload="auto"></audio>
-    <script src="app.js?v=101"></script>
+    <script src="app.js?v=102"></script>
   </body>
 </html>
