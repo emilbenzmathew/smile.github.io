@@ -5,6 +5,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const portalSweep = document.getElementById("portal-sweep");
   const cardBackVeil = document.getElementById("card-back-veil");
   const themeMorphWave = document.getElementById("theme-morph-wave");
+  const themeSwitchStage = document.getElementById("theme-switch-stage");
+  const themeSwitchBadge = document.getElementById("theme-switch-badge");
 
   // Transition Overlays
   const shutterStage = document.getElementById("shutter-transition-stage");
@@ -1156,8 +1158,24 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 1050);
   }
 
+  function updateJourneyReadingRail() {
+    if (currentView !== "journey" || !VIEWS.journey) return;
+    const rail = VIEWS.journey.querySelector(".jrn-reading-rail");
+    const story = VIEWS.journey.querySelector(".jrn-story-stage");
+    if (!rail || !story) return;
+    const rect = story.getBoundingClientRect();
+    const vh = window.innerHeight || 800;
+    const total = Math.max(1, rect.height - vh * 0.4);
+    const done = Math.max(0, Math.min(total, vh * 0.5 - rect.top));
+    rail.style.setProperty("--jrn-progress", `${((done / total) * 100).toFixed(1)}%`);
+  }
+
   function handleWindowScroll() {
     markActivelyScrolling();
+    if (currentView === "journey") {
+      updateJourneyReadingRail();
+      return;
+    }
     if (currentView !== "explore") return;
 
     const currentY = window.scrollY || window.pageYOffset || 0;
@@ -1362,7 +1380,10 @@ document.addEventListener("DOMContentLoaded", () => {
     } else if (targetId === "whoami") {
       setTimeout(startWhoamiInspiringBeatFx, 70);
     } else if (targetId === "journey") {
-      setTimeout(startJourneyMovieFx, 70);
+      setTimeout(() => {
+        startJourneyMovieFx();
+        updateJourneyReadingRail();
+      }, 70);
     } else if (targetId === "spotlight") {
       const cardOneImg = document.querySelector('.photo-card[data-slot="0"] .achievement-img');
       if (cardOneImg && spotlightFeaturePhoto && cardOneImg.src) {
@@ -1583,6 +1604,18 @@ document.addEventListener("DOMContentLoaded", () => {
     themeToggleBtn.addEventListener("click", () => {
       const switchingToSolaris = !body.classList.contains("solaris-theme");
       body.classList.toggle("solaris-theme", switchingToSolaris);
+
+      if (themeSwitchStage) {
+        themeSwitchStage.classList.remove("is-to-aquatic", "is-to-cosmic");
+        if (themeSwitchBadge) {
+          themeSwitchBadge.textContent = switchingToSolaris ? "AQUATIC OCEAN" : "COSMIC COMETS";
+        }
+        void themeSwitchStage.offsetWidth;
+        themeSwitchStage.classList.add(switchingToSolaris ? "is-to-aquatic" : "is-to-cosmic");
+        setTimeout(() => {
+          themeSwitchStage.classList.remove("is-to-aquatic", "is-to-cosmic");
+        }, 980);
+      }
 
       if (themeMorphWave) {
         themeMorphWave.classList.toggle("to-cosmic", !switchingToSolaris);
