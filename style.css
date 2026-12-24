@@ -1,5 +1,5 @@
 /* ==========================================================================
-   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW (v106)
+   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW (v107)
    Theme 1: Cosmic Cyan (Default)
    Theme 2: Aquatic Acoustic Ocean (Moon Toggle)
    ========================================================================== */
@@ -140,7 +140,7 @@ body {
 }
 
 /* ==========================================================================
-   DIRECTIONAL THEME SWITCH TRANSITION (COSMIC <-> AQUATIC OCEAN)
+   DIRECTIONAL THEME SWITCH VISUAL TRANSITION (NO TEXT / NO BADGE)
    ========================================================================== */
 .theme-switch-stage {
   position: fixed;
@@ -164,74 +164,52 @@ body {
 
 .theme-switch-streak {
   position: absolute;
-  width: 170%;
-  height: 110px;
+  width: 175%;
+  height: 120px;
   opacity: 0;
-  filter: blur(10px);
+  filter: blur(12px);
 }
 
 .theme-switch-beam {
   position: absolute;
-  width: 140%;
+  width: 145%;
   height: 2.5px;
   background: var(--theme-beam);
   box-shadow: 0 0 24px var(--accent-primary);
   opacity: 0;
 }
 
-.theme-switch-badge {
-  position: relative;
-  z-index: 2;
-  padding: 0.48rem 1.2rem;
-  border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  color: #ffffff;
-  background: rgba(6, 12, 26, 0.92);
-  border: 1px solid var(--border-strong);
-  box-shadow: 0 0 28px rgba(56, 189, 248, 0.42);
-  opacity: 0;
-  transform: scale(0.84);
-}
-
-body.solaris-theme .theme-switch-badge {
-  background: rgba(4, 22, 34, 0.94);
-  box-shadow: 0 0 28px rgba(45, 212, 191, 0.45);
-}
-
 .theme-switch-stage.is-to-aquatic {
-  animation: themeStagePulse 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: themeStagePulse 0.92s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .theme-switch-stage.is-to-aquatic .theme-switch-backdrop {
-  background: linear-gradient(180deg, rgba(4, 34, 48, 0.78), rgba(2, 14, 24, 0.92));
-  animation: tideCurtainDrop 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  background: linear-gradient(180deg, rgba(4, 34, 48, 0.72), rgba(2, 14, 24, 0.88));
+  animation: tideCurtainDrop 0.92s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .theme-switch-stage.is-to-aquatic .theme-switch-streak {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(45, 212, 191, 0.45),
-    rgba(56, 189, 248, 0.35),
+    rgba(45, 212, 191, 0.48),
+    rgba(56, 189, 248, 0.36),
     transparent
   );
-  animation: tideWaveSweep 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: tideWaveSweep 0.92s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .theme-switch-stage.is-to-cosmic {
-  animation: themeStagePulse 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: themeStagePulse 0.92s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .theme-switch-stage.is-to-cosmic .theme-switch-backdrop {
   background: radial-gradient(
     circle at 50% 50%,
-    rgba(56, 189, 248, 0.24),
-    rgba(3, 6, 16, 0.94) 76%
+    rgba(56, 189, 248, 0.22),
+    rgba(3, 6, 16, 0.92) 76%
   );
-  animation: cometBackdropFlash 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: cometBackdropFlash 0.92s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .theme-switch-stage.is-to-cosmic .theme-switch-streak {
@@ -240,21 +218,16 @@ body.solaris-theme .theme-switch-badge {
     90deg,
     transparent,
     rgba(255, 255, 255, 0.65),
-    rgba(56, 189, 248, 0.55),
-    rgba(129, 140, 248, 0.35),
+    rgba(56, 189, 248, 0.52),
+    rgba(129, 140, 248, 0.34),
     transparent
   );
-  animation: cometDiagonalSlash 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: cometDiagonalSlash 0.92s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .theme-switch-stage.is-to-cosmic .theme-switch-beam,
 .theme-switch-stage.is-to-aquatic .theme-switch-beam {
-  animation: themeBeamSnap 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.theme-switch-stage.is-to-cosmic .theme-switch-badge,
-.theme-switch-stage.is-to-aquatic .theme-switch-badge {
-  animation: themeBadgePop 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: themeBeamSnap 0.92s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 #live-bg {
@@ -3405,13 +3378,6 @@ body.solaris-theme .social-card:hover { box-shadow: 0 14px 30px -10px rgba(20, 1
   0% { opacity: 0; transform: scaleX(0.1); }
   45% { opacity: 1; transform: scaleX(1); }
   100% { opacity: 0; transform: scaleX(0.4); }
-}
-
-@keyframes themeBadgePop {
-  0% { opacity: 0; transform: scale(0.82) translateY(8px); }
-  38% { opacity: 1; transform: scale(1) translateY(0); }
-  78% { opacity: 1; transform: scale(1) translateY(0); }
-  100% { opacity: 0; transform: scale(1.05) translateY(-6px); }
 }
 
 @keyframes jrnStageFade {
