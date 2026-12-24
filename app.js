@@ -6,7 +6,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const cardBackVeil = document.getElementById("card-back-veil");
   const themeMorphWave = document.getElementById("theme-morph-wave");
   const themeSwitchStage = document.getElementById("theme-switch-stage");
-  const themeSwitchBadge = document.getElementById("theme-switch-badge");
 
   // Transition Overlays
   const shutterStage = document.getElementById("shutter-transition-stage");
@@ -1607,14 +1606,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (themeSwitchStage) {
         themeSwitchStage.classList.remove("is-to-aquatic", "is-to-cosmic");
-        if (themeSwitchBadge) {
-          themeSwitchBadge.textContent = switchingToSolaris ? "AQUATIC OCEAN" : "COSMIC COMETS";
-        }
         void themeSwitchStage.offsetWidth;
         themeSwitchStage.classList.add(switchingToSolaris ? "is-to-aquatic" : "is-to-cosmic");
         setTimeout(() => {
           themeSwitchStage.classList.remove("is-to-aquatic", "is-to-cosmic");
-        }, 980);
+        }, 950);
       }
 
       if (themeMorphWave) {
