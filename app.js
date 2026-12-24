@@ -8,6 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Transition Overlays
   const shutterStage = document.getElementById("shutter-transition-stage");
+  const journeyStage = document.getElementById("journey-transition-stage");
   const whoamiUnveilStage = document.getElementById("whoami-unveil-stage");
   const flightStage = document.getElementById("flight-transition-stage");
   const flightDestTag = document.getElementById("flight-dest-tag");
@@ -95,10 +96,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const jrnMovieCanvas = document.getElementById("jrn-movie-canvas");
   const jrnMovieCtx = jrnMovieCanvas ? jrnMovieCanvas.getContext("2d") : null;
   let jrnMovieAnimId = null;
-
-  const achFloatCanvas = document.getElementById("ach-float-canvas");
-  const achFloatCtx = achFloatCanvas ? achFloatCanvas.getContext("2d") : null;
-  let achFloatAnimId = null;
 
   let spotDots = [];
   let spotAnimId = null;
@@ -255,9 +252,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function unlockIfPending() {
       if (shouldPlay && !isFadingOut && audioEl && audioEl.paused) {
-        audioEl.play().then(() => {
-          if (shouldPlay && !isFadingOut) animateFade(audioEl.volume, targetVolume, fadeInMs);
-        }).catch(() => {});
+        audioEl
+          .play()
+          .then(() => {
+            if (shouldPlay && !isFadingOut) animateFade(audioEl.volume, targetVolume, fadeInMs);
+          })
+          .catch(() => {});
       }
     }
 
@@ -692,7 +692,6 @@ document.addEventListener("DOMContentLoaded", () => {
       initCosmicScene();
       if (currentView === "whoami") startWhoamiInspiringBeatFx();
       if (currentView === "journey") startJourneyMovieFx();
-      if (currentView === "achievements") startAchievementsFloatFx();
       if (currentView === "spotlight" || currentView === "retailking") startSpotlightDotsFx();
       if (currentView === "explore") updateExploreHorizonScroll(false);
     });
@@ -1019,78 +1018,6 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ========================================================================
-  // 2C. ACHIEVEMENTS — FLOATING MILESTONES CONTROLS & LIVE CANVAS
-  // ========================================================================
-  const achRiverViewport = document.getElementById("ach-river-viewport");
-  const achRiverToggle = document.getElementById("ach-river-toggle");
-
-  if (achRiverToggle && achRiverViewport) {
-    achRiverToggle.addEventListener("click", () => {
-      const paused = achRiverViewport.classList.toggle("is-paused");
-      achRiverToggle.textContent = paused ? "Resume Float" : "Pause Float";
-    });
-  }
-
-  document.querySelectorAll(".ach-float-frame").forEach((frame) => {
-    frame.addEventListener("click", () => {
-      const img = frame.querySelector("img");
-      if (!img || !img.src || img.style.display === "none" || !lightbox || !lightboxImg) return;
-      lightboxImg.src = img.src;
-      if (lightboxCaption) lightboxCaption.textContent = frame.dataset.caption || "";
-      lightbox.hidden = false;
-    });
-  });
-
-  function stopAchievementsFloatFx() {
-    if (achFloatAnimId) {
-      cancelAnimationFrame(achFloatAnimId);
-      achFloatAnimId = null;
-    }
-  }
-
-  function startAchievementsFloatFx() {
-    stopAchievementsFloatFx();
-    const panel = VIEWS.achievements;
-    if (!achFloatCanvas || !achFloatCtx || !panel) return;
-
-    const rect = panel.getBoundingClientRect();
-    achFloatCanvas.width = Math.max(260, Math.floor(rect.width));
-    achFloatCanvas.height = Math.max(360, Math.floor(rect.height));
-
-    const rings = Array.from({ length: 12 }, (_, i) => ({
-      x: Math.random() * achFloatCanvas.width,
-      y: Math.random() * achFloatCanvas.height,
-      r: 10 + (i % 4) * 9,
-      vx: (Math.random() - 0.5) * 0.25,
-      vy: (Math.random() - 0.5) * 0.25,
-      phase: i * 0.7,
-    }));
-
-    function tick() {
-      if (currentView !== "achievements") return;
-      achFloatCtx.clearRect(0, 0, achFloatCanvas.width, achFloatCanvas.height);
-      const isAquatic = body.classList.contains("solaris-theme");
-      const rgb = isAquatic ? "45, 212, 191" : "56, 189, 248";
-
-      rings.forEach((rg) => {
-        rg.x += rg.vx;
-        rg.y += rg.vy;
-        rg.phase += 0.015;
-        if (rg.x < 0 || rg.x > achFloatCanvas.width) rg.vx *= -1;
-        if (rg.y < 0 || rg.y > achFloatCanvas.height) rg.vy *= -1;
-        const alpha = 0.09 + 0.08 * Math.sin(rg.phase);
-        achFloatCtx.strokeStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
-        achFloatCtx.lineWidth = 1;
-        achFloatCtx.beginPath();
-        achFloatCtx.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2);
-        achFloatCtx.stroke();
-      });
-      achFloatAnimId = requestAnimationFrame(tick);
-    }
-    achFloatAnimId = requestAnimationFrame(tick);
-  }
-
-  // ========================================================================
   // 3. SPOTLIGHT & RETAIL KING LOCAL DOTS CANVAS
   // ========================================================================
   function stopSpotlightDotsFx() {
@@ -1316,6 +1243,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function resetAllOverlays() {
     if (shutterStage) shutterStage.classList.remove("is-shuttering");
+    if (journeyStage) journeyStage.classList.remove("is-journeying");
     if (whoamiUnveilStage) whoamiUnveilStage.classList.remove("is-unveiling");
     if (flightStage) flightStage.classList.remove("is-flying");
     if (spotlightCelebStage) spotlightCelebStage.classList.remove("is-celebrating");
@@ -1390,7 +1318,6 @@ document.addEventListener("DOMContentLoaded", () => {
     stopSpotlightDotsFx();
     stopWhoamiInspiringBeatFx();
     stopJourneyMovieFx();
-    stopAchievementsFloatFx();
     teardownExploreHorizonScroll();
 
     // Audio routing: Journey.mp3 on Journey, Whoami_audio.mp3 on Who am I?
@@ -1415,7 +1342,7 @@ document.addEventListener("DOMContentLoaded", () => {
     Object.entries(VIEWS).forEach(([key, panel]) => {
       if (!panel) return;
       const isTarget = key === targetId;
-      panel.classList.remove("active", "enter-from-shutter", "enter-from-whoami", "enter-from-back");
+      panel.classList.remove("active", "enter-from-shutter", "enter-from-journey", "enter-from-whoami", "enter-from-back");
       panel.setAttribute("aria-hidden", String(!isTarget));
 
       if (isTarget) {
@@ -1436,8 +1363,6 @@ document.addEventListener("DOMContentLoaded", () => {
       setTimeout(startWhoamiInspiringBeatFx, 70);
     } else if (targetId === "journey") {
       setTimeout(startJourneyMovieFx, 70);
-    } else if (targetId === "achievements") {
-      setTimeout(startAchievementsFloatFx, 60);
     } else if (targetId === "spotlight") {
       const cardOneImg = document.querySelector('.photo-card[data-slot="0"] .achievement-img');
       if (cardOneImg && spotlightFeaturePhoto && cardOneImg.src) {
@@ -1482,6 +1407,14 @@ document.addEventListener("DOMContentLoaded", () => {
       if (cardContainer) { void cardContainer.offsetWidth; cardContainer.classList.add("is-card-rewinding"); }
       transitionTimers.push(setTimeout(() => activateView(targetId, "enter-from-back"), 210));
       transitionTimers.push(setTimeout(resetAllOverlays, 760));
+      return;
+    }
+
+    if (transition === "journey") {
+      warpBoost = 4.5;
+      if (journeyStage) { void journeyStage.offsetWidth; journeyStage.classList.add("is-journeying"); }
+      transitionTimers.push(setTimeout(() => activateView(targetId, "enter-from-journey"), 540));
+      transitionTimers.push(setTimeout(resetAllOverlays, 1220));
       return;
     }
 
@@ -1532,7 +1465,9 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", () => {
       const target = btn.getAttribute("data-nav-target");
       if (!target) return;
-      navigateTo(target, { transition: target === "whoami" ? "whoami" : "standard", pushHistory: true });
+      const transition =
+        target === "whoami" ? "whoami" : target === "journey" ? "journey" : "standard";
+      navigateTo(target, { transition, pushHistory: true });
     });
   });
 
@@ -1666,7 +1601,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (currentView === "whoami") startWhoamiInspiringBeatFx();
       else if (currentView === "journey") startJourneyMovieFx();
-      else if (currentView === "achievements") startAchievementsFloatFx();
       else if (currentView === "spotlight" || currentView === "retailking") startSpotlightDotsFx();
     });
   }
