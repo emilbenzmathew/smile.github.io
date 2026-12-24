@@ -12,7 +12,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=103" type="text/css" />
+    <link rel="stylesheet" href="style.css?v=104" type="text/css" />
   </head>
   <body style="background-color:#03050c;color:#ffffff;">
     <!-- Deep-Space, Aquatic & Nebula Live Background -->
@@ -37,6 +37,20 @@
       <div class="shutter-depth-badge">
         <span class="shutter-badge-spark">&#10022;</span>
         <span>EXPLORING THE JOURNEY</span>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         TRANSITION OVERLAY 1B: JOURNEY CINEMA REEL TRANSITION
+         ==================================================================== -->
+    <div class="journey-transition-stage" id="journey-transition-stage" aria-hidden="true">
+      <div class="jrn-trans-backdrop"></div>
+      <div class="jrn-trans-beam"></div>
+      <div class="jrn-trans-strip jrn-trans-strip--top"></div>
+      <div class="jrn-trans-strip jrn-trans-strip--bottom"></div>
+      <div class="jrn-trans-badge">
+        <span class="jrn-trans-dot"></span>
+        <span>ENTERING THE JOURNEY</span>
       </div>
     </div>
 
@@ -695,80 +709,76 @@
           </div>
 
           <!-- ==============================================================
-               VIEW 4: ACHIEVEMENTS (FLOATING MILESTONES + LIVE FX OVERLAY)
+               VIEW 4: ACHIEVEMENTS (MEDIA SPOTLIGHT + RETAIL KING ONLY)
                ============================================================== -->
           <div class="view-panel achievements-view" id="achievements-view" data-view="achievements" aria-hidden="true">
-            <canvas id="ach-float-canvas" class="ach-float-canvas" aria-hidden="true"></canvas>
-            <div class="ach-cinema-overlay" aria-hidden="true"></div>
+            <div class="section-header reveal-item" style="--ri: 0">
+              <span class="section-kicker">RECOGNITION &amp; MILESTONES</span>
+              <h2>Achievements</h2>
+              <p class="section-subtitle">
+                Defining moments from my entrepreneurial journey.
+              </p>
+            </div>
 
-            <div class="ach-cinema-wrap">
-              <div class="ach-cinema-head">
-                <span class="section-kicker">FLOATING MILESTONES</span>
-                <h2>Achievements</h2>
-                <p>Moments that drifted from quiet effort to unforgettable stages.</p>
-              </div>
-
-              <div class="ach-river-viewport" id="ach-river-viewport">
-                <div class="ach-river-track">
-                  <figure class="ach-float-frame" data-caption="At 20, I Made My First Mark in the Media">
-                    <img src="achievement-1.jpg" alt="Media Interview" onerror="this.style.display='none';" />
-                    <figcaption><strong>Media Spotlight</strong><span>Age 20</span></figcaption>
-                  </figure>
-                  <figure class="ach-float-frame" data-caption="THE RETAIL KING — Signature@12">
-                    <img src="retail-king-stage.jpg" alt="Retail King Stage" onerror="this.style.display='none';" />
-                    <figcaption><strong>Retail King</strong><span>Signature@12</span></figcaption>
-                  </figure>
-                  <figure class="ach-float-frame" data-caption="Star 1000 Milestone">
-                    <img src="star-1000-milestone.jpg" alt="Star 1000" onerror="this.style.display='none';" />
-                    <figcaption><strong>Star 1000</strong><span>Milestone</span></figcaption>
-                  </figure>
-                  <figure class="ach-float-frame" data-caption="Ruby Executive Recognition">
-                    <img src="journey-ruby.jpg" alt="Ruby Executive" onerror="this.style.display='none';" />
-                    <figcaption><strong>Ruby Executive</strong><span>Leadership</span></figcaption>
-                  </figure>
-                  <figure class="ach-float-frame" data-caption="At 20, I Made My First Mark in the Media" aria-hidden="true">
-                    <img src="achievement-1.jpg" alt="" onerror="this.style.display='none';" />
-                    <figcaption><strong>Media Spotlight</strong><span>Age 20</span></figcaption>
-                  </figure>
-                  <figure class="ach-float-frame" data-caption="THE RETAIL KING — Signature@12" aria-hidden="true">
-                    <img src="retail-king-stage.jpg" alt="" onerror="this.style.display='none';" />
-                    <figcaption><strong>Retail King</strong><span>Signature@12</span></figcaption>
-                  </figure>
-                  <figure class="ach-float-frame" data-caption="Star 1000 Milestone" aria-hidden="true">
-                    <img src="star-1000-milestone.jpg" alt="" onerror="this.style.display='none';" />
-                    <figcaption><strong>Star 1000</strong><span>Milestone</span></figcaption>
-                  </figure>
+            <div class="achievements-single-stage reveal-item" style="--ri: 1" id="achievements-cards-container">
+              <figure class="photo-card photo-card--featured photo-card--live-shine" data-slot="0">
+                <div class="photo-frame spotlight-image-trigger" data-open-spotlight title="Open Media Spotlight">
+                  <img
+                    src="achievement-1.jpg"
+                    alt="At 20, I Made My First Mark in the Media"
+                    class="achievement-img"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  />
+                  <div class="photo-placeholder">
+                    <span class="placeholder-code">achievement-1.jpg</span>
+                    <span class="placeholder-title">Media Spotlight</span>
+                  </div>
+                  <span class="photo-badge">Media interview</span>
                 </div>
-              </div>
+                <figcaption class="photo-caption">
+                  <h3>At 20, I Made My First Mark in the Media</h3>
+                  <p>Some dreams begin quietly, but their impact speaks loudly.</p>
+                  <div class="card-action-row">
+                    <button type="button" class="story-trigger-chip" data-open-spotlight>
+                      Read Spotlight &rarr;
+                    </button>
+                  </div>
+                </figcaption>
+              </figure>
 
-              <div class="ach-river-controls">
-                <button type="button" class="ach-ghost-btn" id="ach-river-toggle">Pause Float</button>
-              </div>
-
-              <div class="ach-drift-notes">
-                <div class="ach-drift-line">&ldquo;Behind every photograph is a decision that refused to stay ordinary.&rdquo;</div>
-                <div class="ach-drift-line">&ldquo;No experience at start &mdash; only consistency, learning, and courage.&rdquo;</div>
-                <div class="ach-drift-line">&ldquo;Every stage is a reminder to lift others as you climb.&rdquo;</div>
-              </div>
-
-              <article class="ach-story-card">
-                <p>
-                  From my first media interview at 20 to standing on the <strong>Signature@12</strong> stage as
-                  <strong>THE RETAIL KING</strong>, each recognition holds a chapter of discipline and growth.
-                </p>
-                <div class="ach-story-actions">
-                  <button type="button" class="story-trigger-chip" data-open-spotlight>Read Media Spotlight &rarr;</button>
-                  <button type="button" class="story-trigger-chip" data-open-retailking>Read Retail King Story &rarr;</button>
+              <figure class="photo-card photo-card--featured photo-card--live-shine" data-slot="1">
+                <div class="photo-frame retail-king-trigger" data-open-retailking title="Open Retail King Story">
+                  <img
+                    src="1000152832.jpg"
+                    alt="THE RETAIL KING — Signature@12"
+                    class="achievement-img"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  />
+                  <div class="photo-placeholder">
+                    <span class="placeholder-code">1000152832.jpg</span>
+                    <span class="placeholder-title">The Retail King</span>
+                  </div>
+                  <span class="photo-badge">Signature@12</span>
                 </div>
-              </article>
+                <figcaption class="photo-caption">
+                  <h3>THE RETAIL KING</h3>
+                  <p>A Title Earned Through Courage, Consistency &amp; The Power of Learning.</p>
+                  <div class="card-action-row">
+                    <button type="button" class="story-trigger-chip" data-open-retailking>
+                      Read Story &rarr;
+                    </button>
+                  </div>
+                </figcaption>
+              </figure>
             </div>
           </div>
 
           <!-- ==============================================================
-               VIEW 4B: JOURNEY — CINEMATIC MOVIE FLOAT STAGE (NO EXTRA BARS)
+               VIEW 4B: JOURNEY — CINEMATIC MOVIE FLOAT STAGE + LIVE FX
                ============================================================== -->
           <div class="view-panel journey-view journey-movie-stage" id="journey-view" data-view="journey" aria-hidden="true">
             <canvas id="jrn-movie-canvas" class="jrn-live-canvas" aria-hidden="true"></canvas>
+            <div class="jrn-ambient-waves" aria-hidden="true"></div>
             <div class="jrn-prism-overlay" aria-hidden="true"></div>
 
             <div class="journey-inner jrn-movie-inner">
@@ -777,7 +787,6 @@
                 <h2>The Journey Behind the Recognition</h2>
               </div>
 
-              <!-- Full-width floating photo river -->
               <div class="jrn-movie-river" id="jrn-movie-river" aria-label="Floating Journey Photos">
                 <div class="jrn-movie-track">
                   <figure class="jrn-movie-frame" data-caption="Retail King Stage">
@@ -801,7 +810,6 @@
                   <figure class="jrn-movie-frame" data-caption="Ruby Executive Recognition">
                     <img src="journey-ruby.jpg" alt="Ruby Executive" onerror="this.style.display='none';" />
                   </figure>
-                  <!-- Seamless loop duplicate -->
                   <figure class="jrn-movie-frame" data-caption="Retail King Stage" aria-hidden="true">
                     <img src="retail-king-stage.jpg" alt="" onerror="this.style.display='none';" />
                   </figure>
@@ -826,7 +834,6 @@
                 </div>
               </div>
 
-              <!-- Center animated story (no scroll reveal / no swipe-down transition) -->
               <article class="jrn-movie-story">
                 <p class="jrn-line-glow">Every recognition has a story. Mine is no different.</p>
                 <p>What happens when a young mind dares to dream beyond the boundaries of an ordinary life?</p>
@@ -1404,6 +1411,6 @@
 
     <audio id="whoami-piano-audio" src="Whoami_audio.mp3" loop preload="auto"></audio>
     <audio id="journey-audio" src="Journey.mp3" loop preload="auto"></audio>
-    <script src="app.js?v=103"></script>
+    <script src="app.js?v=104"></script>
   </body>
 </html>
