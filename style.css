@@ -1,5 +1,5 @@
 /* ==========================================================================
-   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW (v107)
+   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW (v108)
    Theme 1: Cosmic Cyan (Default)
    Theme 2: Aquatic Acoustic Ocean (Moon Toggle)
    ========================================================================== */
@@ -107,127 +107,23 @@ body {
   overflow-x: hidden;
 }
 
-.theme-morph-wave {
-  position: fixed;
-  top: 24px;
-  right: 24px;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 9998;
-  opacity: 0;
-  transform: scale(0.2);
-  background: radial-gradient(
-    circle,
-    rgba(45, 212, 191, 0.55) 0%,
-    rgba(56, 189, 248, 0.34) 45%,
-    transparent 74%
-  );
-}
-
-.theme-morph-wave.to-cosmic {
-  background: radial-gradient(
-    circle,
-    rgba(56, 189, 248, 0.55) 0%,
-    rgba(129, 140, 248, 0.32) 45%,
-    transparent 74%
-  );
-}
-
-.theme-morph-wave.is-morphing {
-  animation: themeMorphRipple 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
 /* ==========================================================================
-   DIRECTIONAL THEME SWITCH VISUAL TRANSITION (NO TEXT / NO BADGE)
+   STANDARD SOFT THEME FADE VEIL (NO TEXT / NO BADGE)
    ========================================================================== */
-.theme-switch-stage {
+.theme-fade-veil {
   position: fixed;
   inset: 0;
   z-index: 9997;
   pointer-events: none;
   opacity: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
+  background: var(--bg-page);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  transition: background-color 0.35s ease;
 }
 
-.theme-switch-backdrop {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-
-.theme-switch-streak {
-  position: absolute;
-  width: 175%;
-  height: 120px;
-  opacity: 0;
-  filter: blur(12px);
-}
-
-.theme-switch-beam {
-  position: absolute;
-  width: 145%;
-  height: 2.5px;
-  background: var(--theme-beam);
-  box-shadow: 0 0 24px var(--accent-primary);
-  opacity: 0;
-}
-
-.theme-switch-stage.is-to-aquatic {
-  animation: themeStagePulse 0.92s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.theme-switch-stage.is-to-aquatic .theme-switch-backdrop {
-  background: linear-gradient(180deg, rgba(4, 34, 48, 0.72), rgba(2, 14, 24, 0.88));
-  animation: tideCurtainDrop 0.92s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.theme-switch-stage.is-to-aquatic .theme-switch-streak {
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(45, 212, 191, 0.48),
-    rgba(56, 189, 248, 0.36),
-    transparent
-  );
-  animation: tideWaveSweep 0.92s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.theme-switch-stage.is-to-cosmic {
-  animation: themeStagePulse 0.92s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.theme-switch-stage.is-to-cosmic .theme-switch-backdrop {
-  background: radial-gradient(
-    circle at 50% 50%,
-    rgba(56, 189, 248, 0.22),
-    rgba(3, 6, 16, 0.92) 76%
-  );
-  animation: cometBackdropFlash 0.92s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.theme-switch-stage.is-to-cosmic .theme-switch-streak {
-  transform: rotate(-26deg);
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.65),
-    rgba(56, 189, 248, 0.52),
-    rgba(129, 140, 248, 0.34),
-    transparent
-  );
-  animation: cometDiagonalSlash 0.92s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.theme-switch-stage.is-to-cosmic .theme-switch-beam,
-.theme-switch-stage.is-to-aquatic .theme-switch-beam {
-  animation: themeBeamSnap 0.92s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.theme-fade-veil.is-fading {
+  animation: themeStandardFade 0.52s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
 #live-bg {
@@ -3343,41 +3239,10 @@ body.solaris-theme .social-card:hover { box-shadow: 0 14px 30px -10px rgba(20, 1
 /* ==========================================================================
    KEYFRAME ANIMATIONS
    ========================================================================== */
-@keyframes themeStagePulse {
+@keyframes themeStandardFade {
   0% { opacity: 0; }
-  20% { opacity: 1; }
-  78% { opacity: 1; }
+  42% { opacity: 0.72; }
   100% { opacity: 0; }
-}
-
-@keyframes tideCurtainDrop {
-  0% { opacity: 0; transform: translateY(-35%); }
-  45% { opacity: 1; transform: translateY(0%); }
-  100% { opacity: 0; transform: translateY(15%); }
-}
-
-@keyframes tideWaveSweep {
-  0% { opacity: 0; transform: translate(-45%, -26px); }
-  50% { opacity: 0.95; transform: translate(0%, 0px); }
-  100% { opacity: 0; transform: translate(45%, 24px); }
-}
-
-@keyframes cometBackdropFlash {
-  0% { opacity: 0; transform: scale(1.06); }
-  40% { opacity: 1; transform: scale(1); }
-  100% { opacity: 0; transform: scale(0.98); }
-}
-
-@keyframes cometDiagonalSlash {
-  0% { opacity: 0; transform: translate(-65%, -45%) rotate(-26deg) scaleX(0.3); }
-  45% { opacity: 1; transform: translate(0%, 0%) rotate(-26deg) scaleX(1.05); }
-  100% { opacity: 0; transform: translate(65%, 45%) rotate(-26deg) scaleX(1.2); }
-}
-
-@keyframes themeBeamSnap {
-  0% { opacity: 0; transform: scaleX(0.1); }
-  45% { opacity: 1; transform: scaleX(1); }
-  100% { opacity: 0; transform: scaleX(0.4); }
 }
 
 @keyframes jrnStageFade {
@@ -3466,12 +3331,6 @@ body.solaris-theme .social-card:hover { box-shadow: 0 14px 30px -10px rgba(20, 1
 @keyframes kmAuroraSweepLoop {
   0%, 32% { transform: translateX(-140%); }
   68%, 100% { transform: translateX(140%); }
-}
-
-@keyframes themeMorphRipple {
-  0% { opacity: 0.9; transform: scale(0.4); }
-  55% { opacity: 0.45; transform: scale(45); }
-  100% { opacity: 0; transform: scale(72); }
 }
 
 @keyframes orbitBorderRotate {
