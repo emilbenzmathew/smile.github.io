@@ -9,10 +9,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=110" type="text/css" />
+    <link rel="stylesheet" href="style.css?v=111" type="text/css" />
   </head>
   <body style="background-color:#03050c;color:#ffffff;">
     <!-- Deep-Space, Aquatic & Nebula Live Background -->
@@ -289,11 +289,12 @@
         <!-- Multi-Page Stage -->
         <section id="tabs" aria-live="polite">
           <!-- ==============================================================
-               VIEW 1: HOME
+               VIEW 1: HOME (RARE PHOTO + PRELUDE + EDITORIAL NAME TRANSITION)
                ============================================================== -->
           <div class="view-panel home-view active" id="home-view" data-view="home">
-            <div class="profile-avatar-stage reveal-item" style="--ri: 0" id="avatar-stage">
+            <div class="profile-avatar-stage avatar-stage--rare reveal-item" style="--ri: 0" id="avatar-stage">
               <div class="avatar-halo" aria-hidden="true"></div>
+              <div class="avatar-prism-ring" aria-hidden="true"></div>
               <label class="avatar-circle" title="Emil Benz Mathew">
                 <input type="file" accept="image/*" id="profile-file-input" hidden />
                 <img
@@ -317,10 +318,10 @@
 
             <div class="identity-sequence reveal-item" style="--ri: 1" id="identity-sequence">
               <div class="prelude-stage" aria-live="polite">
-                <span class="prelude-phrase" id="prelude-phrase">It's me, your</span>
+                <span class="prelude-phrase prelude-phrase--rare" id="prelude-phrase">It's me, your</span>
               </div>
 
-              <div class="hero-heading" id="hero-heading">
+              <div class="hero-heading hero-heading--editorial" id="hero-heading">
                 <h1 aria-label="EMIL BENZ MATHEW">
                   <span class="first-name"
                     ><span class="char" style="--i: 0">E</span
@@ -385,7 +386,7 @@
           </div>
 
           <!-- ==============================================================
-               VIEW 2: EXPLORE ("To know more?" — ACHIEVEMENTS + JOURNEY)
+               VIEW 2: EXPLORE (THAILAND & MALAYSIA -> JOURNEY -> ACHIEVEMENTS)
                ============================================================== -->
           <div class="view-panel explore-view" id="explore-view" data-view="explore" aria-hidden="true">
             <div class="section-header reveal-item" style="--ri: 0">
@@ -434,6 +435,7 @@
               </button>
             </div>
 
+            <!-- 1. Thailand & Malaysia -->
             <div class="explore-section-block reveal-item" style="--ri: 3">
               <div class="explore-block-head">
                 <span class="explore-block-kicker">GLOBAL FOOTPRINT</span>
@@ -495,7 +497,33 @@
               </div>
             </div>
 
+            <!-- 2. Journey -->
             <div class="explore-section-block reveal-item" style="--ri: 4">
+              <div class="explore-block-head">
+                <span class="explore-block-kicker">STORY REEL</span>
+                <h3>Journey</h3>
+              </div>
+
+              <div class="explore-teaser-card explore-beam-card" data-explore-scroll>
+                <div class="explore-teaser-text">
+                  <h3>The Journey Behind the Recognition</h3>
+                  <p>
+                    Floating stage moments, milestones, mentors, and the full story behind every recognition.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  class="orbit-light-btn"
+                  data-nav-target="journey"
+                >
+                  <span class="orbit-btn-label">Open Journey</span>
+                  <span class="orbit-btn-arrow" aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 3. Achievements -->
+            <div class="explore-section-block reveal-item" style="--ri: 5">
               <div class="explore-block-head">
                 <span class="explore-block-kicker">RECOGNITION</span>
                 <h3>Achievements</h3>
@@ -551,30 +579,6 @@
                     </div>
                   </figcaption>
                 </figure>
-              </div>
-            </div>
-
-            <div class="explore-section-block reveal-item" style="--ri: 5">
-              <div class="explore-block-head">
-                <span class="explore-block-kicker">STORY REEL</span>
-                <h3>Journey</h3>
-              </div>
-
-              <div class="explore-teaser-card explore-beam-card" data-explore-scroll>
-                <div class="explore-teaser-text">
-                  <h3>The Journey Behind the Recognition</h3>
-                  <p>
-                    Floating stage moments, milestones, mentors, and the full story behind every recognition.
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  class="orbit-light-btn"
-                  data-nav-target="journey"
-                >
-                  <span class="orbit-btn-label">Open Journey</span>
-                  <span class="orbit-btn-arrow" aria-hidden="true">&rarr;</span>
-                </button>
               </div>
             </div>
 
@@ -804,10 +808,11 @@
           </div>
 
           <!-- ==============================================================
-               VIEW 4B: JOURNEY — CINEMATIC MOVIE FLOAT STAGE + LIVE FX
+               VIEW 4B: JOURNEY — POPPER RAIN + SMART CHAPTER READER
                ============================================================== -->
           <div class="view-panel journey-view journey-movie-stage" id="journey-view" data-view="journey" aria-hidden="true">
             <canvas id="jrn-movie-canvas" class="jrn-live-canvas" aria-hidden="true"></canvas>
+            <canvas id="jrn-popper-canvas" class="jrn-popper-canvas" aria-hidden="true"></canvas>
             <div class="jrn-ambient-waves" aria-hidden="true"></div>
             <div class="jrn-prism-overlay" aria-hidden="true"></div>
 
@@ -864,25 +869,35 @@
                 </div>
               </div>
 
+              <!-- Smart Reader Controls (Solves Long-Text Drop-Off) -->
+              <div class="jrn-reader-toolbar" role="group" aria-label="Story Reading Mode">
+                <button type="button" class="jrn-mode-btn is-active" data-jrn-mode="highlights">
+                  Key Highlights
+                </button>
+                <button type="button" class="jrn-mode-btn" data-jrn-mode="full">
+                  Full Story
+                </button>
+              </div>
+
               <div class="jrn-story-stage">
                 <div class="jrn-reading-rail" aria-hidden="true"></div>
                 <div class="jrn-story-sheen" aria-hidden="true"></div>
-                <article class="jrn-movie-story">
-                  <p class="jrn-line-glow">Every recognition has a story. Mine is no different.</p>
+                <article class="jrn-movie-story jrn-mode-highlights" id="jrn-story-article">
+                  <p class="jrn-line-glow" data-jrn-key="1">Every recognition has a story. Mine is no different.</p>
                   <p>What happens when a young mind dares to dream beyond the boundaries of an ordinary life?</p>
                   <p>Does success begin with an opportunity, or does it begin with the courage to believe that you are capable of creating one?</p>
                   <p>For me, it began with a decision.</p>
                   <p>A decision to explore a different path. To step beyond familiarity. To challenge the limits people often place on age, experience and possibility.</p>
                   <p>I didn&rsquo;t have every answer when I started. I didn&rsquo;t know exactly where the journey would lead me. But I knew one thing &mdash; I wasn&rsquo;t willing to settle for a life that never tested my potential.</p>
                   <p>And that decision changed the direction of my story.</p>
-                  <p><strong>Beyond the Awards, There Is a Journey.</strong></p>
+                  <p data-jrn-key="1"><strong>Beyond the Awards, There Is a Journey.</strong></p>
                   <p>Over time, what started as an ambition gradually became a journey of learning, leadership and personal transformation.</p>
                   <p>There were rooms I once could only imagine entering, stages I never expected to stand on, and recognitions I once saw as distant dreams.</p>
-                  <p>From achieving milestones like Star 1000 and Ruby Executive to being recognised with the title of Retail King, every moment became a reminder of how far a single decision can take you.</p>
+                  <p data-jrn-key="1">From achieving milestones like Star 1000 and Ruby Executive to being recognised with the title of Retail King, every moment became a reminder of how far a single decision can take you.</p>
                   <p>But here&rsquo;s something I have come to understand:</p>
                   <p>An award can recognise an achievement, but it can never fully explain the journey behind it.</p>
                   <p>Behind every photograph is a moment.<br />Behind every moment is an experience.<br />Behind every experience is a lesson.<br />And behind every achievement is a version of yourself that refused to stop growing.</p>
-                  <p><strong>The People Who Made the Journey Meaningful.</strong></p>
+                  <p data-jrn-key="1"><strong>The People Who Made the Journey Meaningful.</strong></p>
                   <p>No meaningful journey is built entirely alone.</p>
                   <p>Some people teach you through their words. Some inspire you through their actions. And some change the way you see your own potential simply by believing in you.</p>
                   <p>The mentors, leaders, friends and people I have met along this journey have contributed something far greater than memories.</p>
@@ -895,7 +910,7 @@
                   <p>I began to realise that success isn&rsquo;t simply about being seen.</p>
                   <p>It&rsquo;s about having something meaningful to stand for.</p>
                   <p>It&rsquo;s not about how many people recognise your name, but about what your name eventually comes to represent.</p>
-                  <p><strong>And This Is Only the Beginning.</strong></p>
+                  <p data-jrn-key="1"><strong>And This Is Only the Beginning.</strong></p>
                   <p>Today, when I look back at these photographs, I don&rsquo;t just see trophies, certificates, celebrations or special occasions.</p>
                   <p>I see the courage to begin.<br />I see the willingness to learn.<br />I see the people who stood beside me.<br />I see the experiences that shaped me.<br />And most importantly, I see how much more there is left to become.</p>
                   <p>I am grateful for every milestone, but I am even more excited about the milestones that are yet to come.</p>
@@ -905,8 +920,8 @@
                   <p>And if there is one thing this journey has taught me, it is this:</p>
                   <p>Don&rsquo;t just dream of being part of something extraordinary. Have the courage to build a life that becomes extraordinary.</p>
                   <p>This isn&rsquo;t the story of someone who has arrived.</p>
-                  <p>This is the story of someone who has only just begun.</p>
-                  <p class="spotlight-signature">&mdash; Emil Benz Mathew</p>
+                  <p class="jrn-line-glow" data-jrn-key="1">This is the story of someone who has only just begun.</p>
+                  <p class="spotlight-signature" data-jrn-key="1">&mdash; Emil Benz Mathew</p>
                 </article>
               </div>
             </div>
@@ -1445,6 +1460,6 @@
 
     <audio id="whoami-piano-audio" src="Whoami_audio.mp3" loop preload="auto"></audio>
     <audio id="journey-audio" src="Journey.mp3" loop preload="auto"></audio>
-    <script src="app.js?v=110"></script>
+    <script src="app.js?v=111"></script>
   </body>
 </html>
