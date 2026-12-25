@@ -9,10 +9,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=108" type="text/css" />
+    <link rel="stylesheet" href="style.css?v=109" type="text/css" />
   </head>
   <body style="background-color:#03050c;color:#ffffff;">
     <!-- Deep-Space, Aquatic & Nebula Live Background -->
@@ -107,7 +107,7 @@
     </div>
 
     <!-- ====================================================================
-         MINIMAL CLASSIC MENU DRAWER (NO COUNTS, NO SWIPE)
+         MINIMAL CLASSIC MENU DRAWER (WHO AM I? & ACHIEVEMENTS HIGHLIGHTED)
          ==================================================================== -->
     <div class="nav-drawer-backdrop" id="nav-drawer-backdrop" hidden></div>
     <aside class="nav-drawer" id="nav-drawer" aria-hidden="true" aria-label="Menu">
@@ -135,7 +135,7 @@
           <span class="nav-chevron" aria-hidden="true">&rsaquo;</span>
         </button>
 
-        <button type="button" class="nav-drawer-item" data-nav-target="whoami" style="--m: 1" role="menuitem">
+        <button type="button" class="nav-drawer-item nav-drawer-item--spotlight" data-nav-target="whoami" style="--m: 1" role="menuitem">
           <span class="nav-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="8" r="4" />
@@ -143,10 +143,11 @@
             </svg>
           </span>
           <span class="nav-label">Who am I?</span>
+          <span class="nav-spotlight-pulse" aria-hidden="true"></span>
           <span class="nav-chevron" aria-hidden="true">&rsaquo;</span>
         </button>
 
-        <button type="button" class="nav-drawer-item" data-nav-target="achievements" style="--m: 2" role="menuitem">
+        <button type="button" class="nav-drawer-item nav-drawer-item--spotlight" data-nav-target="achievements" style="--m: 2" role="menuitem">
           <span class="nav-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M8 21h8" />
@@ -157,6 +158,7 @@
             </svg>
           </span>
           <span class="nav-label">Achievements</span>
+          <span class="nav-spotlight-pulse" aria-hidden="true"></span>
           <span class="nav-chevron" aria-hidden="true">&rsaquo;</span>
         </button>
 
@@ -225,15 +227,21 @@
             <div class="header-left-group">
               <button
                 type="button"
-                class="hamburger-btn"
+                class="hamburger-btn hamburger-btn--featured"
                 id="hamburger-btn"
                 aria-label="Open Menu"
                 aria-expanded="false"
                 aria-controls="nav-drawer"
               >
-                <span class="ham-line ham-line--1"></span>
-                <span class="ham-line ham-line--2"></span>
-                <span class="ham-line ham-line--3"></span>
+                <span class="hamburger-bars" aria-hidden="true">
+                  <span class="ham-line ham-line--1"></span>
+                  <span class="ham-line ham-line--2"></span>
+                  <span class="ham-line ham-line--3"></span>
+                </span>
+                <span class="hamburger-chip">
+                  <span class="menu-pulse-dot" aria-hidden="true"></span>
+                  <span>MENU</span>
+                </span>
               </button>
 
               <!-- Smart Previous-Page Classy Back Button -->
@@ -379,7 +387,7 @@
           </div>
 
           <!-- ==============================================================
-               VIEW 2: EXPLORE ("To know more?" — NEW HORIZON-BEAM SCROLL FX)
+               VIEW 2: EXPLORE ("To know more?" — STYLISH ACHIEVEMENTS SHOWCASE)
                ============================================================== -->
           <div class="view-panel explore-view" id="explore-view" data-view="explore" aria-hidden="true">
             <div class="section-header reveal-item" style="--ri: 0">
@@ -489,10 +497,16 @@
               </div>
             </div>
 
-            <div class="explore-section-block reveal-item" style="--ri: 4">
-              <div class="explore-block-head">
-                <span class="explore-block-kicker">RECOGNITION</span>
-                <h3>Achievements</h3>
+            <div class="explore-section-block explore-achievements-showcase reveal-item" style="--ri: 4">
+              <div class="explore-ach-spotlight-bar">
+                <div class="explore-block-head">
+                  <span class="explore-block-kicker">HALL OF HONOUR &bull; RECOGNITION</span>
+                  <h3>Achievements</h3>
+                </div>
+                <button type="button" class="orbit-light-btn" data-nav-target="achievements">
+                  <span class="orbit-btn-label">All Achievements</span>
+                  <span class="orbit-btn-arrow" aria-hidden="true">&rarr;</span>
+                </button>
               </div>
 
               <div class="explore-achievements-wrap" id="explore-achievements-container">
@@ -1415,6 +1429,6 @@
 
     <audio id="whoami-piano-audio" src="Whoami_audio.mp3" loop preload="auto"></audio>
     <audio id="journey-audio" src="Journey.mp3" loop preload="auto"></audio>
-    <script src="app.js?v=108"></script>
+    <script src="app.js?v=109"></script>
   </body>
 </html>
