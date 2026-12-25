@@ -1,5 +1,5 @@
 /* ==========================================================================
-   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW (v113)
+   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW (v114)
    Theme 1: Cosmic Cyan (Default)
    Theme 2: Aquatic Acoustic Ocean (Moon Toggle)
    ========================================================================== */
@@ -42,7 +42,7 @@
   --font-display: "Outfit", "Space Grotesk", system-ui, -apple-system, sans-serif;
   --font-grotesk: "Outfit", "Space Grotesk", system-ui, -apple-system, sans-serif;
   --font-cta: "Plus Jakarta Sans", "Outfit", system-ui, sans-serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Outfit", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -124,6 +124,90 @@ body {
 
 .theme-fade-veil.is-fading {
   animation: themeStandardFade 0.52s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* ==========================================================================
+   LIMITED-TIME CHRISTMAS SANTA WISH (AUTO-EXPIRES)
+   ========================================================================== */
+.xmas-wish-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 10002;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.xmas-wish-stage[hidden] { display: none; }
+
+.xmas-backdrop {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(22, 48, 86, 0.72),
+    rgba(3, 7, 18, 0.92) 78%
+  );
+  backdrop-filter: blur(8px);
+}
+
+.xmas-sleigh-track {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  animation: xmasSleighGlide 4.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.xmas-cloud {
+  position: absolute;
+  bottom: 42%;
+  width: 240px;
+  height: 44px;
+  border-radius: 999px;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.42), transparent 72%);
+  filter: blur(10px);
+}
+
+.xmas-sleigh-craft svg {
+  filter: drop-shadow(0 12px 26px rgba(248, 113, 113, 0.35))
+    drop-shadow(0 0 18px rgba(186, 230, 253, 0.35));
+}
+
+.xmas-card {
+  padding: 0.95rem 1.7rem;
+  border-radius: 20px;
+  background: rgba(9, 17, 34, 0.9);
+  border: 1px solid rgba(254, 202, 202, 0.42);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.xmas-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.22em;
+  color: #fca5a5;
+}
+
+.xmas-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.xmas-sub {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #bae6fd;
 }
 
 #live-bg {
@@ -2149,7 +2233,7 @@ body.solaris-theme .explore-teaser-card {
 }
 
 /* ==========================================================================
-   VIEW 3: WHO AM I? — ZOOMED-OUT B&W PORTRAIT + INSPIRING BEAT-SYNCED FX
+   VIEW 3: WHO AM I? — CLEARER ZOOMED-OUT B&W PORTRAIT + BEAT-SYNCED FX
    ========================================================================== */
 .whoami-view {
   text-align: left;
@@ -2171,11 +2255,11 @@ body.solaris-theme .whoami-view { background: #020e17; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 36%;
-  filter: grayscale(100%) contrast(1.12) brightness(0.95);
-  opacity: 0.62;
-  transform-origin: center 42%;
-  transform: scale(0.84);
+  object-position: center 34%;
+  filter: grayscale(100%) contrast(1.18) brightness(1.02);
+  opacity: 0.78;
+  transform-origin: center 40%;
+  transform: scale(0.76);
   animation: portraitZoomedOutBreathe 24s ease-in-out infinite alternate;
 }
 
@@ -2184,34 +2268,34 @@ body.solaris-theme .whoami-view { background: #020e17; }
   inset: 0;
   background:
     radial-gradient(
-      ellipse 84% 68% at 50% 48%,
-      rgba(4, 8, 18, 0.08) 0%,
-      rgba(4, 8, 18, 0.48) 72%,
-      rgba(3, 6, 15, 0.88) 100%
+      ellipse 88% 74% at 50% 48%,
+      rgba(4, 8, 18, 0.02) 0%,
+      rgba(4, 8, 18, 0.34) 76%,
+      rgba(3, 6, 15, 0.78) 100%
     ),
     linear-gradient(
       180deg,
-      rgba(4, 8, 18, 0.78) 0%,
-      rgba(4, 8, 18, 0.22) 28%,
-      rgba(4, 8, 18, 0.26) 72%,
-      rgba(4, 8, 18, 0.85) 100%
+      rgba(4, 8, 18, 0.66) 0%,
+      rgba(4, 8, 18, 0.12) 26%,
+      rgba(4, 8, 18, 0.16) 76%,
+      rgba(4, 8, 18, 0.76) 100%
     );
 }
 
 body.solaris-theme .whoami-portrait-vignette {
   background:
     radial-gradient(
-      ellipse 84% 68% at 50% 48%,
-      rgba(3, 20, 30, 0.1) 0%,
-      rgba(2, 14, 22, 0.5) 72%,
-      rgba(2, 10, 17, 0.9) 100%
+      ellipse 88% 74% at 50% 48%,
+      rgba(3, 20, 30, 0.04) 0%,
+      rgba(2, 14, 22, 0.36) 76%,
+      rgba(2, 10, 17, 0.8) 100%
     ),
     linear-gradient(
       180deg,
-      rgba(2, 14, 23, 0.8) 0%,
-      rgba(2, 14, 23, 0.24) 28%,
-      rgba(2, 14, 23, 0.28) 72%,
-      rgba(2, 14, 23, 0.86) 100%
+      rgba(2, 14, 23, 0.68) 0%,
+      rgba(2, 14, 23, 0.14) 26%,
+      rgba(2, 14, 23, 0.18) 76%,
+      rgba(2, 14, 23, 0.78) 100%
     );
 }
 
@@ -3347,6 +3431,13 @@ body.solaris-theme .social-card:hover { box-shadow: 0 14px 30px -10px rgba(20, 1
 /* ==========================================================================
    KEYFRAME ANIMATIONS
    ========================================================================== */
+@keyframes xmasSleighGlide {
+  0% { opacity: 0; transform: translateX(-48vw) translateY(10px) scale(0.92); }
+  18% { opacity: 1; transform: translateX(0) translateY(0) scale(1); }
+  80% { opacity: 1; transform: translateX(0) translateY(-4px) scale(1); }
+  100% { opacity: 0; transform: translateX(48vw) translateY(-10px) scale(0.95); }
+}
+
 @keyframes avatarRareEntrance {
   0% { opacity: 0; transform: scale(0.76) translateY(18px) rotate(-6deg); }
   65% { opacity: 1; transform: scale(1.04) translateY(-2px) rotate(1deg); }
@@ -3445,8 +3536,8 @@ body.solaris-theme .social-card:hover { box-shadow: 0 14px 30px -10px rgba(20, 1
 }
 
 @keyframes portraitZoomedOutBreathe {
-  0% { transform: scale(0.84) translateY(0px); }
-  100% { transform: scale(0.87) translateY(-4px); }
+  0% { transform: scale(0.76) translateY(0px); }
+  100% { transform: scale(0.8) translateY(-4px); }
 }
 
 @keyframes knowmoreArrowGlide {
