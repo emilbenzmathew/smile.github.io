@@ -12,7 +12,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=114" type="text/css" />
+    <link rel="stylesheet" href="style.css?v=115" type="text/css" />
   </head>
   <body style="background-color:#03050c;color:#ffffff;">
     <!-- Deep-Space, Aquatic & Nebula Live Background -->
@@ -25,26 +25,30 @@
     <div class="theme-fade-veil" id="theme-fade-veil" aria-hidden="true"></div>
 
     <!-- ====================================================================
-         LIMITED-TIME CHRISTMAS SANTA WISH (AUTO-EXPIRES)
+         LIMITED-TIME CHRISTMAS SKY CRACKERS & SANTA SLEIGH (AUTO-EXPIRES)
          ==================================================================== -->
+    <canvas id="xmas-fireworks-canvas" class="xmas-fireworks-canvas" hidden aria-hidden="true"></canvas>
     <div class="xmas-wish-stage" id="xmas-wish-stage" hidden aria-hidden="true">
       <div class="xmas-backdrop"></div>
       <div class="xmas-sleigh-track">
         <div class="xmas-cloud"></div>
         <div class="xmas-sleigh-craft">
-          <svg viewBox="0 0 180 72" width="170" height="68" fill="none" aria-hidden="true">
-            <path d="M16 48h92c14 0 24-8 28-20l8-6" stroke="#e0f2fe" stroke-width="3" stroke-linecap="round" />
-            <path d="M24 28h74c6 0 10 4 10 10v10H34c-10 0-16-7-10-20Z" fill="#dc2626" stroke="#fecaca" stroke-width="1.5" />
-            <circle cx="52" cy="22" r="7" fill="#fde68a" />
-            <path d="M44 20c3-8 13-8 16 0H44Z" fill="#ffffff" />
-            <path d="M126 36h18l8-4" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="round" />
-            <circle cx="156" cy="31" r="4" fill="#ef4444" />
+          <svg viewBox="0 0 220 82" width="210" height="78" fill="none" aria-hidden="true">
+            <path d="M14 58h104c16 0 28-9 34-23l10-8" stroke="#e0f2fe" stroke-width="3.2" stroke-linecap="round" />
+            <path d="M24 34h86c7 0 12 5 12 12v12H36c-12 0-19-8-12-24Z" fill="#dc2626" stroke="#fecaca" stroke-width="1.6" />
+            <path d="M40 30c4-11 18-11 22 0H40Z" fill="#ffffff" />
+            <circle cx="51" cy="27" r="7.5" fill="#fde68a" />
+            <circle cx="84" cy="30" r="6" fill="#f8fafc" />
+            <path d="M138 44h26l12-6" stroke="#f8fafc" stroke-width="2.6" stroke-linecap="round" />
+            <circle cx="182" cy="36" r="6" fill="#b45309" />
+            <circle cx="189" cy="34" r="3.5" fill="#ef4444" />
+            <path d="M180 31l4-8M185 31l6-6" stroke="#fde68a" stroke-width="2" stroke-linecap="round" />
           </svg>
         </div>
         <div class="xmas-card">
-          <span class="xmas-kicker">SANTA CLAUS GREETING</span>
+          <span class="xmas-kicker">CHRISTMAS SKY CELEBRATION</span>
           <strong class="xmas-title">Merry Christmas &amp; Happy Christmas</strong>
-          <span class="xmas-sub">Emil Benz Mathew</span>
+          <span class="xmas-sub">Emil Benz Mathew &bull; Expires Tonight 12:00 AM IST</span>
         </div>
       </div>
     </div>
@@ -223,6 +227,13 @@
           <span class="nav-label">Connect Me</span>
           <span class="nav-chevron" aria-hidden="true">&rsaquo;</span>
         </button>
+      </div>
+
+      <!-- Auth0 Session Controls Inside Drawer -->
+      <div class="nav-drawer-auth" id="auth0-panel">
+        <span class="auth0-user-badge" id="auth0-user-label" hidden></span>
+        <button type="button" class="auth0-btn" id="auth0-login-btn">Auth0 Sign In</button>
+        <button type="button" class="auth0-btn auth0-btn--ghost" id="auth0-logout-btn" hidden>Sign Out</button>
       </div>
 
       <div class="nav-drawer-footer">
@@ -412,32 +423,17 @@
             </div>
 
             <div class="explore-stats-grid explore-beam-card reveal-item" style="--ri: 1" data-explore-scroll>
-              <div class="explore-stat-card">
-                <span class="explore-stat-num">19</span>
-                <span class="explore-stat-lbl">Started Early</span>
-              </div>
-              <div class="explore-stat-card">
-                <span class="explore-stat-num">&#8377;8L+</span>
-                <span class="explore-stat-lbl">Business Profit</span>
-              </div>
-              <div class="explore-stat-card">
-                <span class="explore-stat-num">2</span>
-                <span class="explore-stat-lbl">Countries Visited</span>
-              </div>
-              <div class="explore-stat-card">
-                <span class="explore-stat-num">Age 20</span>
-                <span class="explore-stat-lbl">Media Spotlight</span>
-              </div>
+              <div class="explore-stat-card"><span class="explore-stat-num">19</span><span class="explore-stat-lbl">Started Early</span></div>
+              <div class="explore-stat-card"><span class="explore-stat-num">&#8377;8L+</span><span class="explore-stat-lbl">Business Profit</span></div>
+              <div class="explore-stat-card"><span class="explore-stat-num">2</span><span class="explore-stat-lbl">Countries Visited</span></div>
+              <div class="explore-stat-card"><span class="explore-stat-num">Age 20</span><span class="explore-stat-lbl">Media Spotlight</span></div>
             </div>
 
             <div class="explore-teaser-card explore-beam-card reveal-item" style="--ri: 2" data-explore-scroll>
               <div class="explore-teaser-text">
                 <span class="explore-block-kicker">THE STORY BEHIND THE NAME</span>
                 <h3>From zero experience at 19 to &#8377;8 lakh profit at 20.</h3>
-                <p>
-                  B.Com student from Changanassery, Kottayam—how a single opportunity,
-                  discipline, and courage reshaped my life and others&rsquo; too.
-                </p>
+                <p>B.Com student from Changanassery, Kottayam—how a single opportunity, discipline, and courage reshaped my life and others&rsquo; too.</p>
               </div>
               <button type="button" class="orbit-light-btn" data-nav-target="whoami">
                 <span class="orbit-btn-label">Read Full Story</span>
@@ -446,353 +442,95 @@
             </div>
 
             <div class="explore-section-block reveal-item" style="--ri: 3">
-              <div class="explore-block-head">
-                <span class="explore-block-kicker">GLOBAL FOOTPRINT</span>
-                <h3>International Trips</h3>
-              </div>
-
+              <div class="explore-block-head"><span class="explore-block-kicker">GLOBAL FOOTPRINT</span><h3>International Trips</h3></div>
               <div class="country-stack-wrap">
                 <button type="button" class="country-trigger-card explore-beam-card" data-open-country="thailand" data-explore-scroll>
-                  <span class="flag-stage" aria-hidden="true">
-                    <span class="flag-pole"></span>
-                    <svg class="flag-svg flag-waving" viewBox="0 0 64 42" width="42" height="28">
-                      <rect x="0" y="0" width="64" height="7" fill="#ED1C24" />
-                      <rect x="0" y="7" width="64" height="7" fill="#FFFFFF" />
-                      <rect x="0" y="14" width="64" height="14" fill="#241D4F" />
-                      <rect x="0" y="28" width="64" height="7" fill="#FFFFFF" />
-                      <rect x="0" y="35" width="64" height="7" fill="#ED1C24" />
-                    </svg>
-                  </span>
-                  <span class="country-card-meta">
-                    <span class="country-card-title">Thailand</span>
-                    <span class="country-hook-line">At the age of 19, I sealed my first passport</span>
-                  </span>
+                  <span class="flag-stage" aria-hidden="true"><span class="flag-pole"></span><svg class="flag-svg flag-waving" viewBox="0 0 64 42" width="42" height="28"><rect x="0" y="0" width="64" height="7" fill="#ED1C24" /><rect x="0" y="7" width="64" height="7" fill="#FFFFFF" /><rect x="0" y="14" width="64" height="14" fill="#241D4F" /><rect x="0" y="28" width="64" height="7" fill="#FFFFFF" /><rect x="0" y="35" width="64" height="7" fill="#ED1C24" /></svg></span>
+                  <span class="country-card-meta"><span class="country-card-title">Thailand</span><span class="country-hook-line">At the age of 19, I sealed my first passport</span></span>
                   <span class="country-open-pill">Fly &rarr;</span>
                 </button>
-
                 <button type="button" class="country-trigger-card explore-beam-card" data-open-country="malaysia" data-explore-scroll>
-                  <span class="flag-stage" aria-hidden="true">
-                    <span class="flag-pole"></span>
-                    <svg class="flag-svg flag-waving" viewBox="0 0 64 42" width="42" height="28">
-                      <rect x="0" y="0" width="64" height="3" fill="#DC2626" />
-                      <rect x="0" y="3" width="64" height="3" fill="#FFFFFF" />
-                      <rect x="0" y="6" width="64" height="3" fill="#DC2626" />
-                      <rect x="0" y="9" width="64" height="3" fill="#FFFFFF" />
-                      <rect x="0" y="12" width="64" height="3" fill="#DC2626" />
-                      <rect x="0" y="15" width="64" height="3" fill="#FFFFFF" />
-                      <rect x="0" y="18" width="64" height="3" fill="#DC2626" />
-                      <rect x="0" y="21" width="64" height="3" fill="#FFFFFF" />
-                      <rect x="0" y="24" width="64" height="3" fill="#DC2626" />
-                      <rect x="0" y="27" width="64" height="3" fill="#FFFFFF" />
-                      <rect x="0" y="30" width="64" height="3" fill="#DC2626" />
-                      <rect x="0" y="33" width="64" height="3" fill="#FFFFFF" />
-                      <rect x="0" y="36" width="64" height="3" fill="#DC2626" />
-                      <rect x="0" y="39" width="64" height="3" fill="#FFFFFF" />
-                      <rect x="0" y="0" width="32" height="24" fill="#1E3A8A" />
-                      <circle cx="13.5" cy="12" r="7.5" fill="#FACC15" />
-                      <circle cx="16.2" cy="12" r="6" fill="#1E3A8A" />
-                      <polygon
-                        points="22.5,8.2 23.6,10.5 26.1,10.8 24.3,12.5 24.7,15 22.5,13.8 20.3,15 20.7,12.5 18.9,10.8 21.4,10.5"
-                        fill="#FACC15"
-                      />
-                    </svg>
-                  </span>
-                  <span class="country-card-meta">
-                    <span class="country-card-title">Malaysia</span>
-                    <span class="country-hook-line">At the age of 20, I sealed my second passport seal in Malaysia</span>
-                  </span>
+                  <span class="flag-stage" aria-hidden="true"><span class="flag-pole"></span><svg class="flag-svg flag-waving" viewBox="0 0 64 42" width="42" height="28"><rect x="0" y="0" width="64" height="3" fill="#DC2626" /><rect x="0" y="3" width="64" height="3" fill="#FFFFFF" /><rect x="0" y="6" width="64" height="3" fill="#DC2626" /><rect x="0" y="9" width="64" height="3" fill="#FFFFFF" /><rect x="0" y="12" width="64" height="3" fill="#DC2626" /><rect x="0" y="15" width="64" height="3" fill="#FFFFFF" /><rect x="0" y="18" width="64" height="3" fill="#DC2626" /><rect x="0" y="21" width="64" height="3" fill="#FFFFFF" /><rect x="0" y="24" width="64" height="3" fill="#DC2626" /><rect x="0" y="27" width="64" height="3" fill="#FFFFFF" /><rect x="0" y="30" width="64" height="3" fill="#DC2626" /><rect x="0" y="33" width="64" height="3" fill="#FFFFFF" /><rect x="0" y="36" width="64" height="3" fill="#DC2626" /><rect x="0" y="39" width="64" height="3" fill="#FFFFFF" /><rect x="0" y="0" width="32" height="24" fill="#1E3A8A" /><circle cx="13.5" cy="12" r="7.5" fill="#FACC15" /><circle cx="16.2" cy="12" r="6" fill="#1E3A8A" /><polygon points="22.5,8.2 23.6,10.5 26.1,10.8 24.3,12.5 24.7,15 22.5,13.8 20.3,15 20.7,12.5 18.9,10.8 21.4,10.5" fill="#FACC15" /></svg></span>
+                  <span class="country-card-meta"><span class="country-card-title">Malaysia</span><span class="country-hook-line">At the age of 20, I sealed my second passport seal in Malaysia</span></span>
                   <span class="country-open-pill">Fly &rarr;</span>
                 </button>
               </div>
             </div>
 
             <div class="explore-section-block reveal-item" style="--ri: 4">
-              <div class="explore-block-head">
-                <span class="explore-block-kicker">STORY REEL</span>
-                <h3>Journey</h3>
-              </div>
-
+              <div class="explore-block-head"><span class="explore-block-kicker">STORY REEL</span><h3>Journey</h3></div>
               <div class="explore-teaser-card explore-beam-card" data-explore-scroll>
-                <div class="explore-teaser-text">
-                  <h3>The Journey Behind the Recognition</h3>
-                  <p>
-                    Floating stage moments, milestones, mentors, and the full story behind every recognition.
-                  </p>
-                </div>
-                <button type="button" class="orbit-light-btn" data-nav-target="journey">
-                  <span class="orbit-btn-label">Open Journey</span>
-                  <span class="orbit-btn-arrow" aria-hidden="true">&rarr;</span>
-                </button>
+                <div class="explore-teaser-text"><h3>The Journey Behind the Recognition</h3><p>Floating stage moments, milestones, mentors, and the full story behind every recognition.</p></div>
+                <button type="button" class="orbit-light-btn" data-nav-target="journey"><span class="orbit-btn-label">Open Journey</span><span class="orbit-btn-arrow" aria-hidden="true">&rarr;</span></button>
               </div>
             </div>
 
             <div class="explore-section-block reveal-item" style="--ri: 5">
-              <div class="explore-block-head">
-                <span class="explore-block-kicker">RECOGNITION</span>
-                <h3>Achievements</h3>
-              </div>
-
+              <div class="explore-block-head"><span class="explore-block-kicker">RECOGNITION</span><h3>Achievements</h3></div>
               <div class="explore-achievements-wrap" id="explore-achievements-container">
                 <figure class="photo-card photo-card--featured photo-card--live-shine explore-beam-card" data-explore-scroll>
                   <div class="photo-frame spotlight-image-trigger" data-open-spotlight title="Open Media Spotlight">
-                    <img
-                      src="achievement-1.jpg"
-                      alt="At 20, I Made My First Mark in the Media"
-                      class="achievement-img"
-                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                    />
-                    <div class="photo-placeholder">
-                      <span class="placeholder-code">achievement-1.jpg</span>
-                      <span class="placeholder-title">Media Spotlight</span>
-                    </div>
+                    <img src="achievement-1.jpg" alt="At 20, I Made My First Mark in the Media" class="achievement-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                    <div class="photo-placeholder"><span class="placeholder-code">achievement-1.jpg</span><span class="placeholder-title">Media Spotlight</span></div>
                     <span class="photo-badge">Media interview</span>
                   </div>
-                  <figcaption class="photo-caption">
-                    <h3>At 20, I Made My First Mark in the Media</h3>
-                    <p>Some dreams begin quietly, but their impact speaks loudly.</p>
-                    <div class="card-action-row">
-                      <button type="button" class="story-trigger-chip" data-open-spotlight>
-                        Read Spotlight &rarr;
-                      </button>
-                    </div>
-                  </figcaption>
+                  <figcaption class="photo-caption"><h3>At 20, I Made My First Mark in the Media</h3><p>Some dreams begin quietly, but their impact speaks loudly.</p><div class="card-action-row"><button type="button" class="story-trigger-chip" data-open-spotlight>Read Spotlight &rarr;</button></div></figcaption>
                 </figure>
-
                 <figure class="photo-card photo-card--featured photo-card--live-shine explore-beam-card" data-explore-scroll>
                   <div class="photo-frame retail-king-trigger" data-open-retailking title="Open Retail King Story">
-                    <img
-                      src="1000152832.jpg"
-                      alt="THE RETAIL KING — Signature@12"
-                      class="achievement-img"
-                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                    />
-                    <div class="photo-placeholder">
-                      <span class="placeholder-code">1000152832.jpg</span>
-                      <span class="placeholder-title">The Retail King</span>
-                    </div>
+                    <img src="1000152832.jpg" alt="THE RETAIL KING — Signature@12" class="achievement-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                    <div class="photo-placeholder"><span class="placeholder-code">1000152832.jpg</span><span class="placeholder-title">The Retail King</span></div>
                     <span class="photo-badge">Signature@12</span>
                   </div>
-                  <figcaption class="photo-caption">
-                    <h3>THE RETAIL KING</h3>
-                    <p>A Title Earned Through Courage, Consistency &amp; The Power of Learning.</p>
-                    <div class="card-action-row">
-                      <button type="button" class="story-trigger-chip" data-open-retailking>
-                        Read Story &rarr;
-                      </button>
-                    </div>
-                  </figcaption>
+                  <figcaption class="photo-caption"><h3>THE RETAIL KING</h3><p>A Title Earned Through Courage, Consistency &amp; The Power of Learning.</p><div class="card-action-row"><button type="button" class="story-trigger-chip" data-open-retailking>Read Story &rarr;</button></div></figcaption>
                 </figure>
               </div>
             </div>
 
             <div class="explore-section-block reveal-item" style="--ri: 6">
-              <div class="explore-block-head">
-                <span class="explore-block-kicker">CORE FOCUS</span>
-                <h3>What Drives Me</h3>
-              </div>
-
+              <div class="explore-block-head"><span class="explore-block-kicker">CORE FOCUS</span><h3>What Drives Me</h3></div>
               <div class="explore-pillars-grid">
-                <div class="explore-pillar-card explore-beam-card" data-explore-scroll>
-                  <span class="pillar-num">01</span>
-                  <h4>Entrepreneurship</h4>
-                  <p>
-                    Building scalable ventures from the ground up, mentoring emerging
-                    leaders, and turning consistent daily action into measurable growth.
-                  </p>
-                </div>
-                <div class="explore-pillar-card explore-beam-card" data-explore-scroll>
-                  <span class="pillar-num">02</span>
-                  <h4>Authorship</h4>
-                  <p>
-                    Author of three children&rsquo;s books&mdash;crafting imaginative
-                    stories that spark curiosity, nurture young minds, and inspire bold
-                    thinking from an early age.
-                  </p>
-                </div>
+                <div class="explore-pillar-card explore-beam-card" data-explore-scroll><span class="pillar-num">01</span><h4>Entrepreneurship</h4><p>Building scalable ventures from the ground up, mentoring emerging leaders, and turning consistent daily action into measurable growth.</p></div>
+                <div class="explore-pillar-card explore-beam-card" data-explore-scroll><span class="pillar-num">02</span><h4>Authorship</h4><p>Author of three children&rsquo;s books&mdash;crafting imaginative stories that spark curiosity, nurture young minds, and inspire bold thinking from an early age.</p></div>
               </div>
             </div>
 
             <div class="explore-connect-strip explore-beam-card reveal-item" style="--ri: 7" data-explore-scroll>
-              <div>
-                <h4>Ready to connect or collaborate?</h4>
-                <p>Reach out directly on Instagram, WhatsApp, or LinkedIn.</p>
-              </div>
-              <button type="button" class="connect-white-btn" data-nav-target="connect">
-                <span>Connect Me</span>
-                <span aria-hidden="true">&rarr;</span>
-              </button>
+              <div><h4>Ready to connect or collaborate?</h4><p>Reach out directly on Instagram, WhatsApp, or LinkedIn.</p></div>
+              <button type="button" class="connect-white-btn" data-nav-target="connect"><span>Connect Me</span><span aria-hidden="true">&rarr;</span></button>
             </div>
           </div>
 
           <!-- VIEW 3: WHO AM I? -->
           <div class="view-panel whoami-view" id="whoami-view" data-view="whoami" aria-hidden="true">
             <div class="whoami-portrait-backdrop" aria-hidden="true">
-              <img
-                src="whoami.jpg"
-                alt=""
-                class="whoami-portrait-img"
-                onerror="if(!this.dataset.f1){this.dataset.f1='1';this.src='whoami-bg.jpg';}else if(!this.dataset.f2){this.dataset.f2='1';this.src='408139.jpg';}else if(!this.dataset.f3){this.dataset.f3='1';this.src='whoami.png';}else{this.style.display='none';}"
-              />
+              <img src="whoami.jpg" alt="" class="whoami-portrait-img" onerror="if(!this.dataset.f1){this.dataset.f1='1';this.src='whoami-bg.jpg';}else if(!this.dataset.f2){this.dataset.f2='1';this.src='408139.jpg';}else if(!this.dataset.f3){this.dataset.f3='1';this.src='whoami.png';}else{this.style.display='none';}" />
               <div class="whoami-portrait-vignette"></div>
             </div>
-
             <canvas id="whoami-galaxy-canvas" class="whoami-fx-canvas" aria-hidden="true"></canvas>
-
             <div class="whoami-content">
-              <div class="whoami-head reveal-item" style="--ri: 0">
-                <span class="whoami-kicker">
-                  <span class="whoami-theme-dot" aria-hidden="true"></span>
-                  WHO AM I?
-                </span>
-                <h2 class="whoami-main-title">The Story Behind the Name.</h2>
-                <div class="whoami-title-accent" aria-hidden="true"></div>
-              </div>
-
-              <div class="whoami-metrics reveal-item" style="--ri: 1">
-                <div class="whoami-metric-card">
-                  <span class="metric-val">19 &rarr; 20</span>
-                  <span class="metric-lbl">1 Year &bull; &#8377;8L Profit</span>
-                </div>
-                <div class="whoami-metric-card whoami-metric-card--accent">
-                  <span class="metric-val">&#8377;8 Lakhs</span>
-                  <span class="metric-lbl">Profit in 1 Year</span>
-                </div>
-                <div class="whoami-metric-card">
-                  <span class="metric-val">2 Countries</span>
-                  <span class="metric-lbl">Thailand &amp; Malaysia</span>
-                </div>
-              </div>
-
+              <div class="whoami-head reveal-item" style="--ri: 0"><span class="whoami-kicker"><span class="whoami-theme-dot" aria-hidden="true"></span>WHO AM I?</span><h2 class="whoami-main-title">The Story Behind the Name.</h2><div class="whoami-title-accent" aria-hidden="true"></div></div>
+              <div class="whoami-metrics reveal-item" style="--ri: 1"><div class="whoami-metric-card"><span class="metric-val">19 &rarr; 20</span><span class="metric-lbl">1 Year &bull; &#8377;8L Profit</span></div><div class="whoami-metric-card whoami-metric-card--accent"><span class="metric-val">&#8377;8 Lakhs</span><span class="metric-lbl">Profit in 1 Year</span></div><div class="whoami-metric-card"><span class="metric-val">2 Countries</span><span class="metric-lbl">Thailand &amp; Malaysia</span></div></div>
               <article class="whoami-story-card reveal-item" style="--ri: 2">
-                <p class="whoami-lead">
-                  I&rsquo;m Emil Benz Mathew&mdash;a B.Com student from
-                  Changanassery, Kottayam, Kerala.
-                </p>
-                <p>
-                  Have you ever wondered what happens when someone with zero
-                  experience refuses to wait for the &ldquo;right time&rdquo;?
-                  Before I stepped into business, I had no background in
-                  entrepreneurship. I didn&rsquo;t know sales. I didn&rsquo;t
-                  even know how to start a confident conversation with a stranger.
-                  I started with nothing more than curiosity and a quiet hunger
-                  for more.
-                </p>
-                <p>
-                  Then came the turning point at <strong>19</strong>: a friend
-                  handed me a business opportunity. One door opened, and I
-                  decided to walk through it&mdash;learning every lesson on the
-                  ground, turning awkward first attempts into skill, and showing
-                  up even on days when nothing seemed obvious.
-                </p>
-                <p class="whoami-highlight-block">
-                  Now I&rsquo;m <strong>20</strong>. In just one year of completing
-                  my business journey, I generated
-                  <strong>&#8377;8 lakh in profit</strong>, stepped onto
-                  international soil in <strong>Thailand</strong> and
-                  <strong>Malaysia</strong>, and watched my family look at my
-                  journey with genuine pride.
-                </p>
-                <p>
-                  Yet what moves me the most isn&rsquo;t a number or a stamp on
-                  a passport&mdash;it&rsquo;s the fact that because I chose to
-                  begin, <strong>so many people around me are now creating their
-                  own income</strong>. When your growth becomes a bridge for
-                  others&rsquo; livelihood, ambition takes on a deeper meaning.
-                </p>
-                <p>
-                  Balancing college life in Changanassery with real-world
-                  building taught me discipline without excuses. You don&rsquo;t
-                  need to know everything on day one&mdash;you just need the
-                  courage to begin, the patience to learn, and the heart to lift
-                  others as you climb.
-                </p>
-                <p class="whoami-closing">
-                  I&rsquo;m Emil Benz Mathew&mdash;still a student, still a
-                  builder, and just getting started.
-                </p>
+                <p class="whoami-lead">I&rsquo;m Emil Benz Mathew&mdash;a B.Com student from Changanassery, Kottayam, Kerala.</p>
+                <p>Have you ever wondered what happens when someone with zero experience refuses to wait for the &ldquo;right time&rdquo;? Before I stepped into business, I had no background in entrepreneurship. I didn&rsquo;t know sales. I didn&rsquo;t even know how to start a confident conversation with a stranger. I started with nothing more than curiosity and a quiet hunger for more.</p>
+                <p>Then came the turning point at <strong>19</strong>: a friend handed me a business opportunity. One door opened, and I decided to walk through it&mdash;learning every lesson on the ground, turning awkward first attempts into skill, and showing up even on days when nothing seemed obvious.</p>
+                <p class="whoami-highlight-block">Now I&rsquo;m <strong>20</strong>. In just one year of completing my business journey, I generated <strong>&#8377;8 lakh in profit</strong>, stepped onto international soil in <strong>Thailand</strong> and <strong>Malaysia</strong>, and watched my family look at my journey with genuine pride.</p>
+                <p>Yet what moves me the most isn&rsquo;t a number or a stamp on a passport&mdash;it&rsquo;s the fact that because I chose to begin, <strong>so many people around me are now creating their own income</strong>. When your growth becomes a bridge for others&rsquo; livelihood, ambition takes on a deeper meaning.</p>
+                <p>Balancing college life in Changanassery with real-world building taught me discipline without excuses. You don&rsquo;t need to know everything on day one&mdash;you just need the courage to begin, the patience to learn, and the heart to lift others as you climb.</p>
+                <p class="whoami-closing">I&rsquo;m Emil Benz Mathew&mdash;still a student, still a builder, and just getting started.</p>
               </article>
-
-              <div class="whoami-mantra reveal-item" style="--ri: 3">
-                <span>Start Untrained.</span>
-                <span class="mantra-dot">&bull;</span>
-                <span>Learn Relentlessly.</span>
-                <span class="mantra-dot">&bull;</span>
-                <span>Lift Others.</span>
-              </div>
-
-              <div class="whoami-quick-links reveal-item" style="--ri: 4">
-                <button type="button" class="orbit-light-btn" data-nav-target="achievements">
-                  <span class="orbit-btn-label">Achievements</span>
-                  <span class="orbit-btn-arrow" aria-hidden="true">&rarr;</span>
-                </button>
-                <button type="button" class="orbit-light-btn orbit-light-btn--alt" data-nav-target="countries">
-                  <span class="orbit-btn-label">Countries Visit</span>
-                  <span class="orbit-btn-arrow" aria-hidden="true">&rarr;</span>
-                </button>
-              </div>
+              <div class="whoami-mantra reveal-item" style="--ri: 3"><span>Start Untrained.</span><span class="mantra-dot">&bull;</span><span>Learn Relentlessly.</span><span class="mantra-dot">&bull;</span><span>Lift Others.</span></div>
+              <div class="whoami-quick-links reveal-item" style="--ri: 4"><button type="button" class="orbit-light-btn" data-nav-target="achievements"><span class="orbit-btn-label">Achievements</span><span class="orbit-btn-arrow">&rarr;</span></button><button type="button" class="orbit-light-btn orbit-light-btn--alt" data-nav-target="countries"><span class="orbit-btn-label">Countries Visit</span><span class="orbit-btn-arrow">&rarr;</span></button></div>
             </div>
           </div>
 
           <!-- VIEW 4: ACHIEVEMENTS -->
           <div class="view-panel achievements-view" id="achievements-view" data-view="achievements" aria-hidden="true">
-            <div class="section-header reveal-item" style="--ri: 0">
-              <span class="section-kicker">RECOGNITION &amp; MILESTONES</span>
-              <h2>Achievements</h2>
-              <p class="section-subtitle">
-                Defining moments from my entrepreneurial journey.
-              </p>
-            </div>
-
+            <div class="section-header reveal-item" style="--ri: 0"><span class="section-kicker">RECOGNITION &amp; MILESTONES</span><h2>Achievements</h2><p class="section-subtitle">Defining moments from my entrepreneurial journey.</p></div>
             <div class="achievements-single-stage reveal-item" style="--ri: 1" id="achievements-cards-container">
-              <figure class="photo-card photo-card--featured photo-card--live-shine" data-slot="0">
-                <div class="photo-frame spotlight-image-trigger" data-open-spotlight title="Open Media Spotlight">
-                  <img
-                    src="achievement-1.jpg"
-                    alt="At 20, I Made My First Mark in the Media"
-                    class="achievement-img"
-                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                  />
-                  <div class="photo-placeholder">
-                    <span class="placeholder-code">achievement-1.jpg</span>
-                    <span class="placeholder-title">Media Spotlight</span>
-                  </div>
-                  <span class="photo-badge">Media interview</span>
-                </div>
-                <figcaption class="photo-caption">
-                  <h3>At 20, I Made My First Mark in the Media</h3>
-                  <p>Some dreams begin quietly, but their impact speaks loudly.</p>
-                  <div class="card-action-row">
-                    <button type="button" class="story-trigger-chip" data-open-spotlight>
-                      Read Spotlight &rarr;
-                    </button>
-                  </div>
-                </figcaption>
-              </figure>
-
-              <figure class="photo-card photo-card--featured photo-card--live-shine" data-slot="1">
-                <div class="photo-frame retail-king-trigger" data-open-retailking title="Open Retail King Story">
-                  <img
-                    src="1000152832.jpg"
-                    alt="THE RETAIL KING — Signature@12"
-                    class="achievement-img"
-                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                  />
-                  <div class="photo-placeholder">
-                    <span class="placeholder-code">1000152832.jpg</span>
-                    <span class="placeholder-title">The Retail King</span>
-                  </div>
-                  <span class="photo-badge">Signature@12</span>
-                </div>
-                <figcaption class="photo-caption">
-                  <h3>THE RETAIL KING</h3>
-                  <p>A Title Earned Through Courage, Consistency &amp; The Power of Learning.</p>
-                  <div class="card-action-row">
-                    <button type="button" class="story-trigger-chip" data-open-retailking>
-                      Read Story &rarr;
-                    </button>
-                  </div>
-                </figcaption>
-              </figure>
+              <figure class="photo-card photo-card--featured photo-card--live-shine" data-slot="0"><div class="photo-frame spotlight-image-trigger" data-open-spotlight title="Open Media Spotlight"><img src="achievement-1.jpg" alt="At 20, I Made My First Mark in the Media" class="achievement-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><div class="photo-placeholder"><span class="placeholder-code">achievement-1.jpg</span><span class="placeholder-title">Media Spotlight</span></div><span class="photo-badge">Media interview</span></div><figcaption class="photo-caption"><h3>At 20, I Made My First Mark in the Media</h3><p>Some dreams begin quietly, but their impact speaks loudly.</p><div class="card-action-row"><button type="button" class="story-trigger-chip" data-open-spotlight>Read Spotlight &rarr;</button></div></figcaption></figure>
+              <figure class="photo-card photo-card--featured photo-card--live-shine" data-slot="1"><div class="photo-frame retail-king-trigger" data-open-retailking title="Open Retail King Story"><img src="1000152832.jpg" alt="THE RETAIL KING — Signature@12" class="achievement-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><div class="photo-placeholder"><span class="placeholder-code">1000152832.jpg</span><span class="placeholder-title">The Retail King</span></div><span class="photo-badge">Signature@12</span></div><figcaption class="photo-caption"><h3>THE RETAIL KING</h3><p>A Title Earned Through Courage, Consistency &amp; The Power of Learning.</p><div class="card-action-row"><button type="button" class="story-trigger-chip" data-open-retailking>Read Story &rarr;</button></div></figcaption></figure>
             </div>
           </div>
 
@@ -802,14 +540,8 @@
             <canvas id="jrn-popper-canvas" class="jrn-popper-canvas" aria-hidden="true"></canvas>
             <div class="jrn-ambient-waves" aria-hidden="true"></div>
             <div class="jrn-prism-overlay" aria-hidden="true"></div>
-
             <div class="journey-inner jrn-movie-inner">
-              <div class="jrn-movie-header">
-                <h2>The Journey Behind the Recognition</h2>
-                <p class="jrn-subtitle">Stories, stages, and milestones behind every frame.</p>
-                <div class="jrn-title-beam" aria-hidden="true"></div>
-              </div>
-
+              <div class="jrn-movie-header"><h2>The Journey Behind the Recognition</h2><p class="jrn-subtitle">Stories, stages, and milestones behind every frame.</p><div class="jrn-title-beam" aria-hidden="true"></div></div>
               <div class="jrn-movie-river" id="jrn-movie-river" aria-label="Floating Journey Photos">
                 <div class="jrn-movie-track">
                   <figure class="jrn-movie-frame" data-caption="Retail King Stage"><img src="retail-king-stage.jpg" alt="Retail King Stage" onerror="this.style.display='none';" /></figure>
@@ -828,7 +560,6 @@
                   <figure class="jrn-movie-frame" data-caption="Ruby Executive Recognition" aria-hidden="true"><img src="journey-ruby.jpg" alt="" onerror="this.style.display='none';" /></figure>
                 </div>
               </div>
-
               <div class="jrn-story-stage">
                 <div class="jrn-reading-rail" aria-hidden="true"></div>
                 <div class="jrn-story-sheen" aria-hidden="true"></div>
@@ -836,41 +567,13 @@
                   <p class="jrn-line-glow">Every recognition has a story. Mine is no different.</p>
                   <p>What happens when a young mind dares to dream beyond the boundaries of an ordinary life?</p>
                   <p>Does success begin with an opportunity, or does it begin with the courage to believe that you are capable of creating one?</p>
-                  <p>For me, it began with a decision.</p>
-                  <p>A decision to explore a different path. To step beyond familiarity. To challenge the limits people often place on age, experience and possibility.</p>
-                  <p>I didn&rsquo;t have every answer when I started. I didn&rsquo;t know exactly where the journey would lead me. But I knew one thing &mdash; I wasn&rsquo;t willing to settle for a life that never tested my potential.</p>
-                  <p>And that decision changed the direction of my story.</p>
+                  <p>For me, it began with a decision. A decision to explore a different path. To step beyond familiarity. To challenge the limits people often place on age, experience and possibility.</p>
                   <p><strong>Beyond the Awards, There Is a Journey.</strong></p>
-                  <p>Over time, what started as an ambition gradually became a journey of learning, leadership and personal transformation.</p>
-                  <p>There were rooms I once could only imagine entering, stages I never expected to stand on, and recognitions I once saw as distant dreams.</p>
                   <p>From achieving milestones like Star 1000 and Ruby Executive to being recognised with the title of Retail King, every moment became a reminder of how far a single decision can take you.</p>
-                  <p>But here&rsquo;s something I have come to understand:</p>
-                  <p>An award can recognise an achievement, but it can never fully explain the journey behind it.</p>
-                  <p>Behind every photograph is a moment.<br />Behind every moment is an experience.<br />Behind every experience is a lesson.<br />And behind every achievement is a version of yourself that refused to stop growing.</p>
                   <p><strong>The People Who Made the Journey Meaningful.</strong></p>
-                  <p>No meaningful journey is built entirely alone.</p>
-                  <p>Some people teach you through their words. Some inspire you through their actions. And some change the way you see your own potential simply by believing in you.</p>
-                  <p>The mentors, leaders, friends and people I have met along this journey have contributed something far greater than memories.</p>
-                  <p>They have given me perspectives, challenged my thinking and reminded me that leadership isn&rsquo;t just about reaching a position.</p>
-                  <p>It&rsquo;s about becoming someone who can help others discover their own potential.</p>
-                  <p>Because what is the value of reaching the top if you have no one to inspire along the way?</p>
-                  <p><strong>The World Beyond My Comfort Zone.</strong></p>
-                  <p>Every new platform brought a new perspective. Every recognition introduced a new responsibility. Every conversation opened another door to learning.</p>
-                  <p>From business platforms and award ceremonies to media interactions and conversations with inspiring personalities, each experience added another dimension to my journey.</p>
-                  <p>I began to realise that success isn&rsquo;t simply about being seen.</p>
-                  <p>It&rsquo;s about having something meaningful to stand for.</p>
-                  <p>It&rsquo;s not about how many people recognise your name, but about what your name eventually comes to represent.</p>
+                  <p>The mentors, leaders, friends and people I have met along this journey have given me perspectives, challenged my thinking and reminded me that leadership isn&rsquo;t just about reaching a position.</p>
                   <p><strong>And This Is Only the Beginning.</strong></p>
-                  <p>Today, when I look back at these photographs, I don&rsquo;t just see trophies, certificates, celebrations or special occasions.</p>
-                  <p>I see the courage to begin.<br />I see the willingness to learn.<br />I see the people who stood beside me.<br />I see the experiences that shaped me.<br />And most importantly, I see how much more there is left to become.</p>
-                  <p>I am grateful for every milestone, but I am even more excited about the milestones that are yet to come.</p>
-                  <p>Because I have never believed that a person&rsquo;s potential should be measured by their current achievements.</p>
-                  <p>The real question isn&rsquo;t how far you have come. It&rsquo;s how far you are willing to go.</p>
-                  <p>I am still learning. Still building. Still evolving.</p>
-                  <p>And if there is one thing this journey has taught me, it is this:</p>
-                  <p>Don&rsquo;t just dream of being part of something extraordinary. Have the courage to build a life that becomes extraordinary.</p>
-                  <p>This isn&rsquo;t the story of someone who has arrived.</p>
-                  <p>This is the story of someone who has only just begun.</p>
+                  <p>This isn&rsquo;t the story of someone who has arrived. This is the story of someone who has only just begun.</p>
                   <p class="spotlight-signature">&mdash; Emil Benz Mathew</p>
                 </article>
               </div>
@@ -881,24 +584,12 @@
           <div class="view-panel spotlight-view" id="spotlight-view" data-view="spotlight" aria-hidden="true">
             <canvas id="spotlight-fx-canvas" class="spotlight-fx-canvas" aria-hidden="true"></canvas>
             <div class="spotlight-inner">
-              <div class="country-drawer-head reveal-item" style="--ri: 0">
-                <div class="country-drawer-badge"><span class="spotlight-live-dot" aria-hidden="true"></span><span>MEDIA INTERVIEW &bull; AGE 20</span></div>
-              </div>
-              <div class="spotlight-hero-stage reveal-item" style="--ri: 1">
-                <div class="spotlight-orbit-halo" aria-hidden="true"></div>
-                <div class="spotlight-hero-photo-box">
-                  <img src="achievement-1.jpg" alt="At 20, I Made My First Mark in the Media" id="spotlight-feature-photo" onerror="this.style.display='none';" />
-                  <span class="spotlight-photo-tag">FIRST MEDIA INTERVIEW</span>
-                </div>
-              </div>
+              <div class="country-drawer-head reveal-item" style="--ri: 0"><div class="country-drawer-badge"><span class="spotlight-live-dot" aria-hidden="true"></span><span>MEDIA INTERVIEW &bull; AGE 20</span></div></div>
+              <div class="spotlight-hero-stage reveal-item" style="--ri: 1"><div class="spotlight-orbit-halo" aria-hidden="true"></div><div class="spotlight-hero-photo-box"><img src="achievement-1.jpg" alt="At 20, I Made My First Mark in the Media" id="spotlight-feature-photo" onerror="this.style.display='none';" /><span class="spotlight-photo-tag">FIRST MEDIA INTERVIEW</span></div></div>
               <h3 class="spotlight-uniform-title reveal-item" style="--ri: 2">A Dream That Found Its Spotlight</h3>
               <div class="spotlight-story-paper reveal-item" style="--ri: 3">
                 <p>Some dreams begin quietly, but their impact speaks loudly.</p>
-                <p>At an age when many are still searching for direction, I chose to create my own path. With a vision bigger than my circumstances and a belief stronger than my fears, I began building my entrepreneurial journey.</p>
-                <p>At just 20 years old, I achieved a special milestone &mdash; my first-ever media interview.</p>
-                <p>It wasn&rsquo;t just a moment of recognition; it was a reminder that age is never a limitation when ambition meets action.</p>
-                <p>I&rsquo;m not here just to chase success. I&rsquo;m here to build a story that inspires others to believe in their own possibilities.</p>
-                <p>Because great journeys don&rsquo;t begin with recognition. They begin with the courage to start.</p>
+                <p>At an age when many are still searching for direction, I chose to create my own path. At just 20 years old, I achieved a special milestone &mdash; my first-ever media interview.</p>
                 <p class="spotlight-signature">&mdash; Emil Benz Mathew</p>
               </div>
             </div>
@@ -908,16 +599,8 @@
           <div class="view-panel spotlight-view retail-king-view" id="retail-king-view" data-view="retailking" aria-hidden="true">
             <canvas id="retailking-fx-canvas" class="spotlight-fx-canvas" aria-hidden="true"></canvas>
             <div class="spotlight-inner">
-              <div class="country-drawer-head reveal-item" style="--ri: 0">
-                <div class="country-drawer-badge"><span class="spotlight-live-dot" aria-hidden="true"></span><span>SIGNATURE@12 &bull; AGE 20</span></div>
-              </div>
-              <div class="spotlight-hero-stage reveal-item" style="--ri: 1">
-                <div class="spotlight-orbit-halo" aria-hidden="true"></div>
-                <div class="spotlight-hero-photo-box">
-                  <img src="1000152832.jpg" alt="THE RETAIL KING — Signature@12" id="retailking-feature-photo" onerror="this.style.display='none';" />
-                  <span class="spotlight-photo-tag">THE RETAIL KING</span>
-                </div>
-              </div>
+              <div class="country-drawer-head reveal-item" style="--ri: 0"><div class="country-drawer-badge"><span class="spotlight-live-dot" aria-hidden="true"></span><span>SIGNATURE@12 &bull; AGE 20</span></div></div>
+              <div class="spotlight-hero-stage reveal-item" style="--ri: 1"><div class="spotlight-orbit-halo" aria-hidden="true"></div><div class="spotlight-hero-photo-box"><img src="1000152832.jpg" alt="THE RETAIL KING — Signature@12" id="retailking-feature-photo" onerror="this.style.display='none';" /><span class="spotlight-photo-tag">THE RETAIL KING</span></div></div>
               <h3 class="spotlight-uniform-title reveal-item" style="--ri: 2">THE RETAIL KING</h3>
               <div class="spotlight-story-paper reveal-item" style="--ri: 3">
                 <p>A Title Earned Through Courage, Consistency &amp; The Power of Learning.</p>
@@ -929,22 +612,10 @@
 
           <!-- VIEW 6: COUNTRIES VISIT -->
           <div class="view-panel countries-view" id="countries-view" data-view="countries" aria-hidden="true">
-            <div class="section-header reveal-item" style="--ri: 0">
-              <span class="section-kicker">GLOBAL FOOTPRINT &amp; PASSPORT SEALS</span>
-              <h2>Countries Visit</h2>
-              <p class="section-subtitle">Every passport seal marks a new horizon beyond familiar borders.</p>
-            </div>
+            <div class="section-header reveal-item" style="--ri: 0"><span class="section-kicker">GLOBAL FOOTPRINT &amp; PASSPORT SEALS</span><h2>Countries Visit</h2><p class="section-subtitle">Every passport seal marks a new horizon beyond familiar borders.</p></div>
             <div class="country-stack-wrap">
-              <button type="button" class="country-trigger-card reveal-item" style="--ri: 1" data-open-country="thailand">
-                <span class="flag-stage" aria-hidden="true"><span class="flag-pole"></span><svg class="flag-svg flag-waving" viewBox="0 0 64 42" width="42" height="28"><rect x="0" y="0" width="64" height="7" fill="#ED1C24" /><rect x="0" y="7" width="64" height="7" fill="#FFFFFF" /><rect x="0" y="14" width="64" height="14" fill="#241D4F" /><rect x="0" y="28" width="64" height="7" fill="#FFFFFF" /><rect x="0" y="35" width="64" height="7" fill="#ED1C24" /></svg></span>
-                <span class="country-card-meta"><span class="country-card-title">Thailand</span><span class="country-hook-line">At the age of 19, I sealed my first passport</span></span>
-                <span class="country-open-pill">Fly &rarr;</span>
-              </button>
-              <button type="button" class="country-trigger-card reveal-item" style="--ri: 2" data-open-country="malaysia">
-                <span class="flag-stage" aria-hidden="true"><span class="flag-pole"></span><svg class="flag-svg flag-waving" viewBox="0 0 64 42" width="42" height="28"><rect x="0" y="0" width="64" height="3" fill="#DC2626" /><rect x="0" y="3" width="64" height="3" fill="#FFFFFF" /><rect x="0" y="6" width="64" height="3" fill="#DC2626" /><rect x="0" y="9" width="64" height="3" fill="#FFFFFF" /><rect x="0" y="12" width="64" height="3" fill="#DC2626" /><rect x="0" y="15" width="64" height="3" fill="#FFFFFF" /><rect x="0" y="18" width="64" height="3" fill="#DC2626" /><rect x="0" y="21" width="64" height="3" fill="#FFFFFF" /><rect x="0" y="24" width="64" height="3" fill="#DC2626" /><rect x="0" y="27" width="64" height="3" fill="#FFFFFF" /><rect x="0" y="30" width="64" height="3" fill="#DC2626" /><rect x="0" y="33" width="64" height="3" fill="#FFFFFF" /><rect x="0" y="36" width="64" height="3" fill="#DC2626" /><rect x="0" y="39" width="64" height="3" fill="#FFFFFF" /><rect x="0" y="0" width="32" height="24" fill="#1E3A8A" /><circle cx="13.5" cy="12" r="7.5" fill="#FACC15" /><circle cx="16.2" cy="12" r="6" fill="#1E3A8A" /><polygon points="22.5,8.2 23.6,10.5 26.1,10.8 24.3,12.5 24.7,15 22.5,13.8 20.3,15 20.7,12.5 18.9,10.8 21.4,10.5" fill="#FACC15" /></svg></span>
-                <span class="country-card-meta"><span class="country-card-title">Malaysia</span><span class="country-hook-line">At the age of 20, I sealed my second passport seal in Malaysia</span></span>
-                <span class="country-open-pill">Fly &rarr;</span>
-              </button>
+              <button type="button" class="country-trigger-card reveal-item" style="--ri: 1" data-open-country="thailand"><span class="flag-stage" aria-hidden="true"><span class="flag-pole"></span><svg class="flag-svg flag-waving" viewBox="0 0 64 42" width="42" height="28"><rect x="0" y="0" width="64" height="7" fill="#ED1C24" /><rect x="0" y="7" width="64" height="7" fill="#FFFFFF" /><rect x="0" y="14" width="64" height="14" fill="#241D4F" /><rect x="0" y="28" width="64" height="7" fill="#FFFFFF" /><rect x="0" y="35" width="64" height="7" fill="#ED1C24" /></svg></span><span class="country-card-meta"><span class="country-card-title">Thailand</span><span class="country-hook-line">At the age of 19, I sealed my first passport</span></span><span class="country-open-pill">Fly &rarr;</span></button>
+              <button type="button" class="country-trigger-card reveal-item" style="--ri: 2" data-open-country="malaysia"><span class="flag-stage" aria-hidden="true"><span class="flag-pole"></span><svg class="flag-svg flag-waving" viewBox="0 0 64 42" width="42" height="28"><rect x="0" y="0" width="64" height="3" fill="#DC2626" /><rect x="0" y="3" width="64" height="3" fill="#FFFFFF" /><rect x="0" y="6" width="64" height="3" fill="#DC2626" /><rect x="0" y="9" width="64" height="3" fill="#FFFFFF" /><rect x="0" y="12" width="64" height="3" fill="#DC2626" /><rect x="0" y="15" width="64" height="3" fill="#FFFFFF" /><rect x="0" y="18" width="64" height="3" fill="#DC2626" /><rect x="0" y="21" width="64" height="3" fill="#FFFFFF" /><rect x="0" y="24" width="64" height="3" fill="#DC2626" /><rect x="0" y="27" width="64" height="3" fill="#FFFFFF" /><rect x="0" y="30" width="64" height="3" fill="#DC2626" /><rect x="0" y="33" width="64" height="3" fill="#FFFFFF" /><rect x="0" y="36" width="64" height="3" fill="#DC2626" /><rect x="0" y="39" width="64" height="3" fill="#FFFFFF" /><rect x="0" y="0" width="32" height="24" fill="#1E3A8A" /><circle cx="13.5" cy="12" r="7.5" fill="#FACC15" /><circle cx="16.2" cy="12" r="6" fill="#1E3A8A" /><polygon points="22.5,8.2 23.6,10.5 26.1,10.8 24.3,12.5 24.7,15 22.5,13.8 20.3,15 20.7,12.5 18.9,10.8 21.4,10.5" fill="#FACC15" /></svg></span><span class="country-card-meta"><span class="country-card-title">Malaysia</span><span class="country-hook-line">At the age of 20, I sealed my second passport seal in Malaysia</span></span><span class="country-open-pill">Fly &rarr;</span></button>
             </div>
           </div>
 
@@ -956,8 +627,8 @@
               <p class="country-story-copy typewriter-copy reveal-item" style="--ri: 2" data-full-text="For years, my world was measured in short trips to familiar, nearby places. Then came 19: my very first passport in hand, and the very first stamp that broke the ceiling—Thailand."></p>
               <div class="country-media-grid country-media-grid--three reveal-item" style="--ri: 3">
                 <figure class="country-media-item"><div class="country-media-frame"><img src="IMG-20261025-WA0009.jpg" alt="Thailand flag" class="achievement-img" onerror="this.style.display='none';" /></div><figcaption>Thailand Flag</figcaption></figure>
-                <figure class="country-media-item"><div class="country-media-frame"><img src="IMG-20261025-WA0003.jpg" alt="Open Horizon" class="achievement-img" onerror="this.style.display='none';" /></div><figcaption>Wider Horizons</figcaption></figure>
-                <figure class="country-media-item"><div class="country-media-frame"><img src="IMG-20261025-WA0002.jpg" alt="New World Energy" class="achievement-img" onerror="this.style.display='none';" /></div><figcaption>Beyond Familiar Borders</figcaption></figure>
+                <figure class="country-media-item"><div class="country-media-frame"><img src="IMG-20261025-WA0003.jpg" alt="Shoreline" class="achievement-img" onerror="this.style.display='none';" /></div><figcaption>Wider Horizons</figcaption></figure>
+                <figure class="country-media-item"><div class="country-media-frame"><img src="IMG-20261025-WA0002.jpg" alt="Culture" class="achievement-img" onerror="this.style.display='none';" /></div><figcaption>Beyond Familiar Borders</figcaption></figure>
               </div>
             </div>
           </div>
@@ -980,11 +651,7 @@
 
           <!-- VIEW 9: CONNECT ME -->
           <div class="view-panel connect-view" id="connect-view" data-view="connect" aria-hidden="true">
-            <div class="section-header reveal-item" style="--ri: 0">
-              <span class="section-kicker">DIRECT CHANNELS &amp; NETWORK</span>
-              <h2>Connect Me</h2>
-              <p class="section-subtitle">Let&rsquo;s collaborate, build ventures, or connect directly across platforms.</p>
-            </div>
+            <div class="section-header reveal-item" style="--ri: 0"><span class="section-kicker">DIRECT CHANNELS &amp; NETWORK</span><h2>Connect Me</h2><p class="section-subtitle">Let&rsquo;s collaborate, build ventures, or connect directly across platforms.</p></div>
             <div class="social-grid social-grid--three connect-buttons-grid">
               <a href="https://www.instagram.com/emil_benz_mathew?evlk=eXJhb2tvbTVzdTJ0" target="_blank" rel="noopener noreferrer" class="social-card reveal-item" style="--ri: 1"><span>Instagram</span><small>@emil_benz_mathew</small></a>
               <a href="https://wa.me/917012586026" target="_blank" rel="noopener noreferrer" class="social-card reveal-item" style="--ri: 2"><span>WhatsApp</span><small>+91 70125 86026</small></a>
@@ -993,9 +660,7 @@
           </div>
         </section>
 
-        <footer class="site-copyright-footer">
-          <span>Copyright &copy; Emil Benz Mathew</span>
-        </footer>
+        <footer class="site-copyright-footer"><span>Copyright &copy; Emil Benz Mathew</span></footer>
       </div>
     </main>
 
@@ -1010,6 +675,7 @@
 
     <audio id="whoami-piano-audio" src="Whoami_audio.mp3" loop preload="auto"></audio>
     <audio id="journey-audio" src="Journey.mp3" loop preload="auto"></audio>
-    <script src="app.js?v=114"></script>
+    <script src="https://cdn.auth0.com/js/auth0-spa-js/2.1/auth0-spa-js.production.js"></script>
+    <script src="app.js?v=115"></script>
   </body>
 </html>
