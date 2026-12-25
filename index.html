@@ -12,7 +12,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=109" type="text/css" />
+    <link rel="stylesheet" href="style.css?v=110" type="text/css" />
   </head>
   <body style="background-color:#03050c;color:#ffffff;">
     <!-- Deep-Space, Aquatic & Nebula Live Background -->
@@ -107,7 +107,7 @@
     </div>
 
     <!-- ====================================================================
-         MINIMAL CLASSIC MENU DRAWER (WHO AM I? & ACHIEVEMENTS HIGHLIGHTED)
+         MINIMAL CLASSIC MENU DRAWER (WHO AM I? & JOURNEY TEXT FX ONLY)
          ==================================================================== -->
     <div class="nav-drawer-backdrop" id="nav-drawer-backdrop" hidden></div>
     <aside class="nav-drawer" id="nav-drawer" aria-hidden="true" aria-label="Menu">
@@ -124,7 +124,7 @@
       </div>
 
       <div class="nav-drawer-links" role="menu">
-        <button type="button" class="nav-drawer-item active" data-nav-target="home" style="--m: 0" role="menuitem">
+        <button type="button" class="nav-drawer-item" data-nav-target="home" style="--m: 0" role="menuitem">
           <span class="nav-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M3 10.5 12 3l9 7.5" />
@@ -142,12 +142,11 @@
               <path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6" />
             </svg>
           </span>
-          <span class="nav-label">Who am I?</span>
-          <span class="nav-spotlight-pulse" aria-hidden="true"></span>
+          <span class="nav-label nav-label--fx">Who am I?</span>
           <span class="nav-chevron" aria-hidden="true">&rsaquo;</span>
         </button>
 
-        <button type="button" class="nav-drawer-item nav-drawer-item--spotlight" data-nav-target="achievements" style="--m: 2" role="menuitem">
+        <button type="button" class="nav-drawer-item" data-nav-target="achievements" style="--m: 2" role="menuitem">
           <span class="nav-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M8 21h8" />
@@ -158,11 +157,10 @@
             </svg>
           </span>
           <span class="nav-label">Achievements</span>
-          <span class="nav-spotlight-pulse" aria-hidden="true"></span>
           <span class="nav-chevron" aria-hidden="true">&rsaquo;</span>
         </button>
 
-        <button type="button" class="nav-drawer-item" data-nav-target="journey" style="--m: 3" role="menuitem">
+        <button type="button" class="nav-drawer-item nav-drawer-item--spotlight" data-nav-target="journey" style="--m: 3" role="menuitem">
           <span class="nav-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="4" width="18" height="14" rx="2" />
@@ -172,7 +170,7 @@
               <path d="m21 15-5-5-6 6" />
             </svg>
           </span>
-          <span class="nav-label">Journey</span>
+          <span class="nav-label nav-label--fx">Journey</span>
           <span class="nav-chevron" aria-hidden="true">&rsaquo;</span>
         </button>
 
@@ -387,7 +385,7 @@
           </div>
 
           <!-- ==============================================================
-               VIEW 2: EXPLORE ("To know more?" — STYLISH ACHIEVEMENTS SHOWCASE)
+               VIEW 2: EXPLORE ("To know more?" — ACHIEVEMENTS + JOURNEY)
                ============================================================== -->
           <div class="view-panel explore-view" id="explore-view" data-view="explore" aria-hidden="true">
             <div class="section-header reveal-item" style="--ri: 0">
@@ -497,16 +495,10 @@
               </div>
             </div>
 
-            <div class="explore-section-block explore-achievements-showcase reveal-item" style="--ri: 4">
-              <div class="explore-ach-spotlight-bar">
-                <div class="explore-block-head">
-                  <span class="explore-block-kicker">HALL OF HONOUR &bull; RECOGNITION</span>
-                  <h3>Achievements</h3>
-                </div>
-                <button type="button" class="orbit-light-btn" data-nav-target="achievements">
-                  <span class="orbit-btn-label">All Achievements</span>
-                  <span class="orbit-btn-arrow" aria-hidden="true">&rarr;</span>
-                </button>
+            <div class="explore-section-block reveal-item" style="--ri: 4">
+              <div class="explore-block-head">
+                <span class="explore-block-kicker">RECOGNITION</span>
+                <h3>Achievements</h3>
               </div>
 
               <div class="explore-achievements-wrap" id="explore-achievements-container">
@@ -564,6 +556,30 @@
 
             <div class="explore-section-block reveal-item" style="--ri: 5">
               <div class="explore-block-head">
+                <span class="explore-block-kicker">STORY REEL</span>
+                <h3>Journey</h3>
+              </div>
+
+              <div class="explore-teaser-card explore-beam-card" data-explore-scroll>
+                <div class="explore-teaser-text">
+                  <h3>The Journey Behind the Recognition</h3>
+                  <p>
+                    Floating stage moments, milestones, mentors, and the full story behind every recognition.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  class="orbit-light-btn"
+                  data-nav-target="journey"
+                >
+                  <span class="orbit-btn-label">Open Journey</span>
+                  <span class="orbit-btn-arrow" aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="explore-section-block reveal-item" style="--ri: 6">
+              <div class="explore-block-head">
                 <span class="explore-block-kicker">CORE FOCUS</span>
                 <h3>What Drives Me</h3>
               </div>
@@ -589,7 +605,7 @@
               </div>
             </div>
 
-            <div class="explore-connect-strip explore-beam-card reveal-item" style="--ri: 6" data-explore-scroll>
+            <div class="explore-connect-strip explore-beam-card reveal-item" style="--ri: 7" data-explore-scroll>
               <div>
                 <h4>Ready to connect or collaborate?</h4>
                 <p>Reach out directly on Instagram, WhatsApp, or LinkedIn.</p>
@@ -1429,6 +1445,6 @@
 
     <audio id="whoami-piano-audio" src="Whoami_audio.mp3" loop preload="auto"></audio>
     <audio id="journey-audio" src="Journey.mp3" loop preload="auto"></audio>
-    <script src="app.js?v=109"></script>
+    <script src="app.js?v=110"></script>
   </body>
 </html>
