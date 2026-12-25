@@ -1,5 +1,5 @@
 /* ==========================================================================
-   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW (v110)
+   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW (v111)
    Theme 1: Cosmic Cyan (Default)
    Theme 2: Aquatic Acoustic Ocean (Moon Toggle)
    ========================================================================== */
@@ -40,7 +40,7 @@
     0 0 0 1px var(--border-subtle);
 
   --font-display: "Outfit", "Space Grotesk", system-ui, -apple-system, sans-serif;
-  --font-grotesk: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-grotesk: "Cinzel", "Space Grotesk", system-ui, -apple-system, sans-serif;
   --font-cta: "Plus Jakarta Sans", "Outfit", system-ui, sans-serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
@@ -63,7 +63,7 @@ body.solaris-theme {
   --accent-primary: #2dd4bf;
   --accent-ice: #ccfbf1;
   --accent-secondary: #38bdf8;
-  --verified-blue: #14b8a6;
+  --verified-blue: #0ea5e9;
 
   --theme-beam: linear-gradient(
     90deg,
@@ -728,7 +728,7 @@ body.solaris-theme .spotlight-burst-label {
 .spotlight-celeb-stage.is-celebrating .spotlight-burst-label { animation: spotlightLabelPop 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
 
 /* ==========================================================================
-   MINIMAL CLASSIC MENU DRAWER + TEXT-ONLY FX ON WHO AM I? & JOURNEY
+   MINIMAL CLASSIC MENU DRAWER + SLOW COLOR-FLOW FX ON WHO AM I? & JOURNEY
    ========================================================================== */
 .nav-drawer-backdrop {
   position: fixed;
@@ -911,7 +911,7 @@ body.solaris-theme .nav-drawer {
   transition-delay: calc(0.06s + var(--m, 0) * 0.045s);
 }
 
-/* Text-only creative loop FX for Who am I? & Journey */
+/* Slow color-flow text FX only (NO float) for Who am I? & Journey */
 .nav-drawer-item--spotlight .nav-icon {
   color: var(--accent-primary);
   border-color: var(--border-subtle);
@@ -933,12 +933,11 @@ body.solaris-theme .nav-drawer {
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: drawerTextFlow 4.2s ease-in-out infinite,
-    drawerTextFloat 3.4s ease-in-out infinite;
+  animation: drawerTextFlowSlow 9.5s ease-in-out infinite;
 }
 
 .nav-drawer-item[data-nav-target="journey"] .nav-label--fx {
-  animation-delay: -2.1s, -1.7s;
+  animation-delay: -4.75s;
 }
 
 .nav-icon {
@@ -1515,7 +1514,7 @@ body.solaris-theme .orbit-light-btn:hover {
 }
 
 /* ==========================================================================
-   VIEW 1: HOME
+   VIEW 1: HOME (RARE PHOTO + PRELUDE + EDITORIAL NAME TRANSITION)
    ========================================================================== */
 .profile-avatar-stage {
   position: relative;
@@ -1525,6 +1524,31 @@ body.solaris-theme .orbit-light-btn:hover {
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.avatar-stage--rare {
+  animation: avatarRareEntrance 1.05s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.avatar-prism-ring {
+  position: absolute;
+  inset: -11px;
+  border-radius: 50%;
+  border: 1.5px solid transparent;
+  background: conic-gradient(
+    from 0deg,
+    transparent,
+    var(--accent-primary),
+    transparent 55%,
+    var(--accent-secondary),
+    transparent
+  ) border-box;
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.72;
+  animation: spinHalo 12s linear infinite;
+  pointer-events: none;
 }
 
 .avatar-halo {
@@ -1643,7 +1667,9 @@ body.solaris-theme .orbit-light-btn:hover {
   color: var(--accent-primary);
 }
 
-.home-view.active .prelude-phrase { animation: preludeFadeIn 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both; }
+.home-view.active .prelude-phrase--rare {
+  animation: preludeRareReveal 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+}
 
 .hero-heading {
   position: relative;
@@ -1652,16 +1678,16 @@ body.solaris-theme .orbit-light-btn:hover {
 
 .hero-heading h1 {
   font-family: var(--font-grotesk);
-  font-size: clamp(1.38rem, 5.3vw, 2.8rem);
+  font-size: clamp(1.24rem, 4.9vw, 2.58rem);
   font-weight: 700;
-  letter-spacing: 0.07em;
-  line-height: 1.18;
+  letter-spacing: 0.11em;
+  line-height: 1.22;
   white-space: nowrap;
 }
 
 .hero-heading .word-space {
   display: inline-block;
-  width: 0.32em;
+  width: 0.34em;
 }
 
 .hero-heading .char {
@@ -1680,9 +1706,9 @@ body.solaris-theme .orbit-light-btn:hover {
   -webkit-text-fill-color: transparent;
 }
 
-.home-view.active .hero-heading .char {
-  animation: slowNameUnfold 0.9s cubic-bezier(0.16, 1, 0.3, 1) calc(0.32s + var(--i) * 0.048s) both,
-    nameLiveShimmerLoop 8s ease-in-out calc(1.6s + var(--i) * 0.08s) infinite;
+.home-view.active .hero-heading--editorial .char {
+  animation: editorialNameGlide 1.15s cubic-bezier(0.16, 1, 0.3, 1) calc(1.0s + var(--i) * 0.055s) both,
+    nameLiveShimmerLoop 8.5s ease-in-out calc(2.4s + var(--i) * 0.08s) infinite;
 }
 
 .heading-beam {
@@ -1696,8 +1722,8 @@ body.solaris-theme .orbit-light-btn:hover {
 }
 
 .home-view.active .heading-beam {
-  animation: beamSlowSweep 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.85s both,
-    beamLivePulse 5s ease-in-out 2s infinite alternate;
+  animation: beamSlowSweep 1.05s cubic-bezier(0.22, 1, 0.36, 1) 1.55s both,
+    beamLivePulse 5s ease-in-out 2.6s infinite alternate;
 }
 
 .roles-wrapper {
@@ -2652,7 +2678,7 @@ body.solaris-theme .photo-card--live-shine::after {
 }
 
 /* ==========================================================================
-   VIEW 4B: JOURNEY — CINEMATIC MOVIE FLOAT STAGE + AMBIENT OVERLAYS
+   VIEW 4B: JOURNEY — POPPER RAIN + SMART CHAPTER READER
    ========================================================================== */
 .journey-movie-stage {
   text-align: center;
@@ -2670,14 +2696,17 @@ body.solaris-theme .journey-movie-stage {
     linear-gradient(180deg, rgba(3, 18, 28, 0.97), rgba(6, 32, 46, 0.94));
 }
 
-.jrn-live-canvas {
+.jrn-live-canvas,
+.jrn-popper-canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: 1;
 }
+
+.jrn-live-canvas { z-index: 1; }
+.jrn-popper-canvas { z-index: 4; }
 
 .jrn-ambient-waves {
   position: absolute;
@@ -2714,11 +2743,11 @@ body.solaris-theme .jrn-prism-overlay {
 
 .jrn-movie-inner {
   position: relative;
-  z-index: 3;
+  z-index: 5;
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.35rem;
 }
 
 .jrn-movie-header h2 {
@@ -2784,6 +2813,36 @@ body.solaris-theme .jrn-prism-overlay {
   object-fit: cover;
   object-position: center 20%;
   display: block;
+}
+
+.jrn-reader-toolbar {
+  display: inline-flex;
+  align-self: center;
+  gap: 0.45rem;
+  padding: 0.35rem;
+  border-radius: 999px;
+  background: rgba(7, 14, 30, 0.82);
+  border: 1px solid var(--border-subtle);
+}
+
+.jrn-mode-btn {
+  padding: 0.46rem 1.05rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.jrn-mode-btn.is-active {
+  background: var(--bg-elevated-hover);
+  border-color: var(--border-strong);
+  color: #ffffff;
 }
 
 .jrn-story-stage {
@@ -2853,6 +2912,10 @@ body.solaris-theme .jrn-movie-story {
   color: var(--text-secondary);
   opacity: 1;
   transform: none;
+}
+
+.jrn-movie-story.jrn-mode-highlights p:not([data-jrn-key="1"]) {
+  display: none;
 }
 
 .jrn-movie-story p strong {
@@ -3327,14 +3390,26 @@ body.solaris-theme .social-card:hover { box-shadow: 0 14px 30px -10px rgba(20, 1
 /* ==========================================================================
    KEYFRAME ANIMATIONS
    ========================================================================== */
-@keyframes drawerTextFlow {
-  0%, 100% { background-position: 220% 0; }
-  50% { background-position: -220% 0; }
+@keyframes avatarRareEntrance {
+  0% { opacity: 0; transform: scale(0.76) translateY(18px) rotate(-6deg); }
+  65% { opacity: 1; transform: scale(1.04) translateY(-2px) rotate(1deg); }
+  100% { opacity: 1; transform: scale(1) translateY(0) rotate(0deg); }
 }
 
-@keyframes drawerTextFloat {
-  0%, 100% { transform: translateX(0px); }
-  50% { transform: translateX(3px); }
+@keyframes preludeRareReveal {
+  0% { opacity: 0; letter-spacing: 0.34em; transform: translateY(10px); }
+  65% { opacity: 1; letter-spacing: 0.16em; transform: translateY(0); }
+  100% { opacity: 1; letter-spacing: 0.16em; transform: translateY(0); }
+}
+
+@keyframes editorialNameGlide {
+  0% { opacity: 0; transform: translateY(22px) scale(0.94); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes drawerTextFlowSlow {
+  0%, 100% { background-position: 220% 0; }
+  50% { background-position: -220% 0; }
 }
 
 @keyframes menuTriggerGlow {
@@ -3628,17 +3703,6 @@ body.solaris-theme .social-card:hover { box-shadow: 0 14px 30px -10px rgba(20, 1
   100% { opacity: 0; transform: translateY(-8px) scale(1.04); }
 }
 
-@keyframes preludeFadeIn {
-  0% { opacity: 0; transform: translateY(10px) scale(0.96); }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-@keyframes slowNameUnfold {
-  0% { opacity: 0; transform: translateY(20px) scale(0.88); }
-  65% { opacity: 1; transform: translateY(-2px) scale(1.02); }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
-}
-
 @keyframes spotlightOrbitSpin {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
@@ -3814,8 +3878,8 @@ body.solaris-theme .social-card:hover { box-shadow: 0 14px 30px -10px rgba(20, 1
   .profile-avatar-stage { width: 98px; height: 98px; }
 
   .hero-heading h1 {
-    font-size: clamp(1.24rem, 5.4vw, 1.85rem);
-    letter-spacing: 0.06em;
+    font-size: clamp(1.12rem, 5.1vw, 1.72rem);
+    letter-spacing: 0.08em;
   }
 
   .role-capsule--duo { padding: 0.68rem 1.35rem; }
