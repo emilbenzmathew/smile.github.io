@@ -97,6 +97,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const jrnMovieCtx = jrnMovieCanvas ? jrnMovieCanvas.getContext("2d") : null;
   let jrnMovieAnimId = null;
 
+  const jrnPopperCanvas = document.getElementById("jrn-popper-canvas");
+  const jrnPopperCtx = jrnPopperCanvas ? jrnPopperCanvas.getContext("2d") : null;
+  let jrnPopperAnimId = null;
+
+  // Journey Reader Controls
+  const jrnStoryArticle = document.getElementById("jrn-story-article");
+  const jrnModeButtons = Array.from(document.querySelectorAll("[data-jrn-mode]"));
+
   let spotDots = [];
   let spotAnimId = null;
 
@@ -691,7 +699,10 @@ document.addEventListener("DOMContentLoaded", () => {
       resizeCanvas();
       initCosmicScene();
       if (currentView === "whoami") startWhoamiInspiringBeatFx();
-      if (currentView === "journey") startJourneyMovieFx();
+      if (currentView === "journey") {
+        startJourneyMovieFx();
+        startJourneyPopperRain();
+      }
       if (currentView === "spotlight" || currentView === "retailking") startSpotlightDotsFx();
       if (currentView === "explore") updateExploreHorizonScroll(false);
     });
@@ -944,17 +955,21 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ========================================================================
-  // 2B. JOURNEY MOVIE FLOAT STAGE — LIVE CANVAS & LIGHTBOX
+  // 2B. JOURNEY MOVIE FLOAT STAGE — LIVE CANVAS, POPPER RAIN & SMART READER
   // ========================================================================
   function stopJourneyMovieFx() {
     if (jrnMovieAnimId) {
       cancelAnimationFrame(jrnMovieAnimId);
       jrnMovieAnimId = null;
     }
+    if (jrnPopperAnimId) {
+      cancelAnimationFrame(jrnPopperAnimId);
+      jrnPopperAnimId = null;
+    }
   }
 
   function startJourneyMovieFx() {
-    stopJourneyMovieFx();
+    if (jrnMovieAnimId) cancelAnimationFrame(jrnMovieAnimId);
     const panel = VIEWS.journey;
     if (!jrnMovieCanvas || !jrnMovieCtx || !panel) return;
 
@@ -1006,6 +1021,88 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     jrnMovieAnimId = requestAnimationFrame(drawMovieFx);
   }
+
+  function startJourneyPopperRain() {
+    if (jrnPopperAnimId) cancelAnimationFrame(jrnPopperAnimId);
+    const panel = VIEWS.journey;
+    if (!jrnPopperCanvas || !jrnPopperCtx || !panel) return;
+
+    const rect = panel.getBoundingClientRect();
+    const w = Math.max(260, Math.floor(rect.width));
+    const h = Math.max(420, Math.floor(rect.height));
+    jrnPopperCanvas.width = w;
+    jrnPopperCanvas.height = h;
+
+    const isAquatic = body.classList.contains("solaris-theme");
+    const palette = isAquatic
+      ? ["#2dd4bf", "#38bdf8", "#ccfbf1", "#5eead4", "#7dd3fc"]
+      : ["#38bdf8", "#818cf8", "#ffffff", "#e0f2fe", "#60a5fa"];
+
+    const pieces = Array.from({ length: 44 }, () => ({
+      x: Math.random() * w,
+      y: -20 - Math.random() * 280,
+      w: 5 + Math.random() * 6,
+      h: 3 + Math.random() * 4,
+      vy: 1.45 + Math.random() * 2.1,
+      vx: (Math.random() - 0.5) * 1.1,
+      rot: Math.random() * Math.PI * 2,
+      vRot: (Math.random() - 0.5) * 0.14,
+      swayPhase: Math.random() * Math.PI * 2,
+      color: palette[Math.floor(Math.random() * palette.length)],
+      alpha: 0.72 + Math.random() * 0.25,
+    }));
+
+    const startTime = performance.now();
+    const durationMs = 4600;
+
+    function drawPoppers(now) {
+      if (currentView !== "journey") return;
+      const elapsed = now - startTime;
+      jrnPopperCtx.clearRect(0, 0, jrnPopperCanvas.width, jrnPopperCanvas.height);
+
+      const globalFade = elapsed > durationMs - 900
+        ? Math.max(0, (durationMs - elapsed) / 900)
+        : 1;
+
+      let anyActive = false;
+      for (let i = 0; i < pieces.length; i++) {
+        const p = pieces[i];
+        p.swayPhase += 0.06;
+        p.x += p.vx + Math.sin(p.swayPhase) * 0.55;
+        p.y += p.vy;
+        p.rot += p.vRot;
+
+        if (p.y < jrnPopperCanvas.height + 24) anyActive = true;
+
+        jrnPopperCtx.save();
+        jrnPopperCtx.globalAlpha = p.alpha * globalFade;
+        jrnPopperCtx.translate(p.x, p.y);
+        jrnPopperCtx.rotate(p.rot);
+        jrnPopperCtx.fillStyle = p.color;
+        jrnPopperCtx.fillRect(-p.w * 0.5, -p.h * 0.5, p.w, p.h);
+        jrnPopperCtx.restore();
+      }
+
+      if (elapsed < durationMs && anyActive) {
+        jrnPopperAnimId = requestAnimationFrame(drawPoppers);
+      } else {
+        jrnPopperCtx.clearRect(0, 0, jrnPopperCanvas.width, jrnPopperCanvas.height);
+        jrnPopperAnimId = null;
+      }
+    }
+    jrnPopperAnimId = requestAnimationFrame(drawPoppers);
+  }
+
+  jrnModeButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const mode = btn.getAttribute("data-jrn-mode");
+      if (!mode || !jrnStoryArticle) return;
+      jrnModeButtons.forEach((b) => b.classList.toggle("is-active", b === btn));
+      jrnStoryArticle.classList.toggle("jrn-mode-highlights", mode === "highlights");
+      jrnStoryArticle.classList.toggle("jrn-mode-full", mode === "full");
+      updateJourneyReadingRail();
+    });
+  });
 
   document.querySelectorAll(".jrn-movie-frame").forEach((frame) => {
     frame.addEventListener("click", () => {
@@ -1380,6 +1477,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } else if (targetId === "journey") {
       setTimeout(() => {
         startJourneyMovieFx();
+        startJourneyPopperRain();
         updateJourneyReadingRail();
       }, 70);
     } else if (targetId === "spotlight") {
@@ -1622,8 +1720,10 @@ document.addEventListener("DOMContentLoaded", () => {
         } catch (e) {}
 
         if (currentView === "whoami") startWhoamiInspiringBeatFx();
-        else if (currentView === "journey") startJourneyMovieFx();
-        else if (currentView === "spotlight" || currentView === "retailking") startSpotlightDotsFx();
+        else if (currentView === "journey") {
+          startJourneyMovieFx();
+          startJourneyPopperRain();
+        } else if (currentView === "spotlight" || currentView === "retailking") startSpotlightDotsFx();
       }, 190);
 
       setTimeout(() => {
