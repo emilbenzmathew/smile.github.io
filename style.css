@@ -1,5 +1,5 @@
 /* ==========================================================================
-   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW (v111)
+   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW (v112)
    Theme 1: Cosmic Cyan (Default)
    Theme 2: Aquatic Acoustic Ocean (Moon Toggle)
    ========================================================================== */
@@ -40,7 +40,7 @@
     0 0 0 1px var(--border-subtle);
 
   --font-display: "Outfit", "Space Grotesk", system-ui, -apple-system, sans-serif;
-  --font-grotesk: "Cinzel", "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-grotesk: "Outfit", "Space Grotesk", system-ui, -apple-system, sans-serif;
   --font-cta: "Plus Jakarta Sans", "Outfit", system-ui, sans-serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
@@ -911,7 +911,6 @@ body.solaris-theme .nav-drawer {
   transition-delay: calc(0.06s + var(--m, 0) * 0.045s);
 }
 
-/* Slow color-flow text FX only (NO float) for Who am I? & Journey */
 .nav-drawer-item--spotlight .nav-icon {
   color: var(--accent-primary);
   border-color: var(--border-subtle);
@@ -1514,7 +1513,7 @@ body.solaris-theme .orbit-light-btn:hover {
 }
 
 /* ==========================================================================
-   VIEW 1: HOME (RARE PHOTO + PRELUDE + EDITORIAL NAME TRANSITION)
+   VIEW 1: HOME (RARE PHOTO ENTRANCE WITHOUT EXTRA RING + STYLISH NAME)
    ========================================================================== */
 .profile-avatar-stage {
   position: relative;
@@ -1528,27 +1527,6 @@ body.solaris-theme .orbit-light-btn:hover {
 
 .avatar-stage--rare {
   animation: avatarRareEntrance 1.05s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.avatar-prism-ring {
-  position: absolute;
-  inset: -11px;
-  border-radius: 50%;
-  border: 1.5px solid transparent;
-  background: conic-gradient(
-    from 0deg,
-    transparent,
-    var(--accent-primary),
-    transparent 55%,
-    var(--accent-secondary),
-    transparent
-  ) border-box;
-  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0.72;
-  animation: spinHalo 12s linear infinite;
-  pointer-events: none;
 }
 
 .avatar-halo {
@@ -1678,16 +1656,16 @@ body.solaris-theme .orbit-light-btn:hover {
 
 .hero-heading h1 {
   font-family: var(--font-grotesk);
-  font-size: clamp(1.24rem, 4.9vw, 2.58rem);
-  font-weight: 700;
-  letter-spacing: 0.11em;
-  line-height: 1.22;
+  font-size: clamp(1.38rem, 5.3vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.18;
   white-space: nowrap;
 }
 
 .hero-heading .word-space {
   display: inline-block;
-  width: 0.34em;
+  width: 0.32em;
 }
 
 .hero-heading .char {
@@ -1706,9 +1684,9 @@ body.solaris-theme .orbit-light-btn:hover {
   -webkit-text-fill-color: transparent;
 }
 
-.home-view.active .hero-heading--editorial .char {
-  animation: editorialNameGlide 1.15s cubic-bezier(0.16, 1, 0.3, 1) calc(1.0s + var(--i) * 0.055s) both,
-    nameLiveShimmerLoop 8.5s ease-in-out calc(2.4s + var(--i) * 0.08s) infinite;
+.home-view.active .hero-heading .char {
+  animation: slowNameUnfold 0.95s cubic-bezier(0.16, 1, 0.3, 1) calc(0.95s + var(--i) * 0.05s) both,
+    nameLiveShimmerLoop 8s ease-in-out calc(2.2s + var(--i) * 0.08s) infinite;
 }
 
 .heading-beam {
@@ -1722,8 +1700,8 @@ body.solaris-theme .orbit-light-btn:hover {
 }
 
 .home-view.active .heading-beam {
-  animation: beamSlowSweep 1.05s cubic-bezier(0.22, 1, 0.36, 1) 1.55s both,
-    beamLivePulse 5s ease-in-out 2.6s infinite alternate;
+  animation: beamSlowSweep 1.05s cubic-bezier(0.22, 1, 0.36, 1) 1.5s both,
+    beamLivePulse 5s ease-in-out 2.5s infinite alternate;
 }
 
 .roles-wrapper {
@@ -2678,7 +2656,7 @@ body.solaris-theme .photo-card--live-shine::after {
 }
 
 /* ==========================================================================
-   VIEW 4B: JOURNEY — POPPER RAIN + SMART CHAPTER READER
+   VIEW 4B: JOURNEY — CONTINUOUS POPPER LOOP + CLASSIC STORY
    ========================================================================== */
 .journey-movie-stage {
   text-align: center;
@@ -2747,7 +2725,7 @@ body.solaris-theme .jrn-prism-overlay {
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 1.35rem;
+  gap: 1.5rem;
 }
 
 .jrn-movie-header h2 {
@@ -2813,36 +2791,6 @@ body.solaris-theme .jrn-prism-overlay {
   object-fit: cover;
   object-position: center 20%;
   display: block;
-}
-
-.jrn-reader-toolbar {
-  display: inline-flex;
-  align-self: center;
-  gap: 0.45rem;
-  padding: 0.35rem;
-  border-radius: 999px;
-  background: rgba(7, 14, 30, 0.82);
-  border: 1px solid var(--border-subtle);
-}
-
-.jrn-mode-btn {
-  padding: 0.46rem 1.05rem;
-  border-radius: 999px;
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--text-secondary);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  cursor: pointer;
-  transition: all 0.22s ease;
-}
-
-.jrn-mode-btn.is-active {
-  background: var(--bg-elevated-hover);
-  border-color: var(--border-strong);
-  color: #ffffff;
 }
 
 .jrn-story-stage {
@@ -2912,10 +2860,6 @@ body.solaris-theme .jrn-movie-story {
   color: var(--text-secondary);
   opacity: 1;
   transform: none;
-}
-
-.jrn-movie-story.jrn-mode-highlights p:not([data-jrn-key="1"]) {
-  display: none;
 }
 
 .jrn-movie-story p strong {
@@ -3402,11 +3346,6 @@ body.solaris-theme .social-card:hover { box-shadow: 0 14px 30px -10px rgba(20, 1
   100% { opacity: 1; letter-spacing: 0.16em; transform: translateY(0); }
 }
 
-@keyframes editorialNameGlide {
-  0% { opacity: 0; transform: translateY(22px) scale(0.94); }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
-}
-
 @keyframes drawerTextFlowSlow {
   0%, 100% { background-position: 220% 0; }
   50% { background-position: -220% 0; }
@@ -3703,6 +3642,17 @@ body.solaris-theme .social-card:hover { box-shadow: 0 14px 30px -10px rgba(20, 1
   100% { opacity: 0; transform: translateY(-8px) scale(1.04); }
 }
 
+@keyframes preludeFadeIn {
+  0% { opacity: 0; transform: translateY(10px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes slowNameUnfold {
+  0% { opacity: 0; transform: translateY(20px) scale(0.88); }
+  65% { opacity: 1; transform: translateY(-2px) scale(1.02); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
 @keyframes spotlightOrbitSpin {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
@@ -3878,8 +3828,8 @@ body.solaris-theme .social-card:hover { box-shadow: 0 14px 30px -10px rgba(20, 1
   .profile-avatar-stage { width: 98px; height: 98px; }
 
   .hero-heading h1 {
-    font-size: clamp(1.12rem, 5.1vw, 1.72rem);
-    letter-spacing: 0.08em;
+    font-size: clamp(1.24rem, 5.4vw, 1.85rem);
+    letter-spacing: 0.06em;
   }
 
   .role-capsule--duo { padding: 0.68rem 1.35rem; }
