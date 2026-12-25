@@ -101,10 +101,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const jrnPopperCtx = jrnPopperCanvas ? jrnPopperCanvas.getContext("2d") : null;
   let jrnPopperAnimId = null;
 
-  // Journey Reader Controls
-  const jrnStoryArticle = document.getElementById("jrn-story-article");
-  const jrnModeButtons = Array.from(document.querySelectorAll("[data-jrn-mode]"));
-
   let spotDots = [];
   let spotAnimId = null;
 
@@ -133,7 +129,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (scrollIdleTimer) clearTimeout(scrollIdleTimer);
     scrollIdleTimer = setTimeout(() => {
       isActivelyScrolling = false;
-    }, 180);
+    }, 140);
   }
 
   let exploreScrollCards = [];
@@ -701,7 +697,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (currentView === "whoami") startWhoamiInspiringBeatFx();
       if (currentView === "journey") {
         startJourneyMovieFx();
-        startJourneyPopperRain();
+        startJourneyPopperLoop();
       }
       if (currentView === "spotlight" || currentView === "retailking") startSpotlightDotsFx();
       if (currentView === "explore") updateExploreHorizonScroll(false);
@@ -736,15 +732,18 @@ document.addEventListener("DOMContentLoaded", () => {
   );
 
   function renderCosmicBackground(dtScale) {
-    if (!canvas || !ctx || isActivelyScrolling) return;
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (!canvas || !ctx) return;
 
     if (
       body.classList.contains("no-cosmic-comets") ||
       body.classList.contains("whoami-clean-outer") ||
       body.classList.contains("journey-clean-outer")
-    ) return;
+    ) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      return;
+    }
 
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
     const isAquatic = body.classList.contains("solaris-theme");
 
     if (isAquatic) {
@@ -955,7 +954,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ========================================================================
-  // 2B. JOURNEY MOVIE FLOAT STAGE — LIVE CANVAS, POPPER RAIN & SMART READER
+  // 2B. JOURNEY MOVIE FLOAT STAGE — LIVE CANVAS & CONTINUOUS POPPER LOOP
   // ========================================================================
   function stopJourneyMovieFx() {
     if (jrnMovieAnimId) {
@@ -980,8 +979,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const orbs = Array.from({ length: 18 }, (_, i) => ({
       x: Math.random() * jrnMovieCanvas.width,
       y: Math.random() * jrnMovieCanvas.height,
-      vx: (Math.random() - 0.5) * 0.32,
-      vy: (Math.random() - 0.5) * 0.32,
+      vx: (Math.random() - 0.5) * 0.28,
+      vy: (Math.random() - 0.5) * 0.28,
       r: 1.5 + (i % 3) * 0.9,
     }));
 
@@ -1022,7 +1021,7 @@ document.addEventListener("DOMContentLoaded", () => {
     jrnMovieAnimId = requestAnimationFrame(drawMovieFx);
   }
 
-  function startJourneyPopperRain() {
+  function startJourneyPopperLoop() {
     if (jrnPopperAnimId) cancelAnimationFrame(jrnPopperAnimId);
     const panel = VIEWS.journey;
     if (!jrnPopperCanvas || !jrnPopperCtx || !panel) return;
@@ -1038,44 +1037,40 @@ document.addEventListener("DOMContentLoaded", () => {
       ? ["#2dd4bf", "#38bdf8", "#ccfbf1", "#5eead4", "#7dd3fc"]
       : ["#38bdf8", "#818cf8", "#ffffff", "#e0f2fe", "#60a5fa"];
 
-    const pieces = Array.from({ length: 44 }, () => ({
+    const pieces = Array.from({ length: 42 }, () => ({
       x: Math.random() * w,
-      y: -20 - Math.random() * 280,
-      w: 5 + Math.random() * 6,
-      h: 3 + Math.random() * 4,
-      vy: 1.45 + Math.random() * 2.1,
-      vx: (Math.random() - 0.5) * 1.1,
+      y: Math.random() * h,
+      w: 5 + Math.random() * 5.5,
+      h: 3 + Math.random() * 3.5,
+      vy: 0.95 + Math.random() * 1.15,
+      vx: (Math.random() - 0.5) * 0.75,
       rot: Math.random() * Math.PI * 2,
-      vRot: (Math.random() - 0.5) * 0.14,
+      vRot: (Math.random() - 0.5) * 0.085,
       swayPhase: Math.random() * Math.PI * 2,
       color: palette[Math.floor(Math.random() * palette.length)],
-      alpha: 0.72 + Math.random() * 0.25,
+      alpha: 0.65 + Math.random() * 0.25,
     }));
 
-    const startTime = performance.now();
-    const durationMs = 4600;
-
-    function drawPoppers(now) {
+    function drawPoppers() {
       if (currentView !== "journey") return;
-      const elapsed = now - startTime;
       jrnPopperCtx.clearRect(0, 0, jrnPopperCanvas.width, jrnPopperCanvas.height);
 
-      const globalFade = elapsed > durationMs - 900
-        ? Math.max(0, (durationMs - elapsed) / 900)
-        : 1;
-
-      let anyActive = false;
       for (let i = 0; i < pieces.length; i++) {
         const p = pieces[i];
-        p.swayPhase += 0.06;
-        p.x += p.vx + Math.sin(p.swayPhase) * 0.55;
+        p.swayPhase += 0.04;
+        p.x += p.vx + Math.sin(p.swayPhase) * 0.45;
         p.y += p.vy;
         p.rot += p.vRot;
 
-        if (p.y < jrnPopperCanvas.height + 24) anyActive = true;
+        if (p.y > jrnPopperCanvas.height + 24) {
+          p.y = -20 - Math.random() * 60;
+          p.x = Math.random() * jrnPopperCanvas.width;
+        }
+        if (p.x < -20) p.x = jrnPopperCanvas.width + 16;
+        if (p.x > jrnPopperCanvas.width + 20) p.x = -16;
 
         jrnPopperCtx.save();
-        jrnPopperCtx.globalAlpha = p.alpha * globalFade;
+        jrnPopperCtx.globalAlpha = p.alpha;
         jrnPopperCtx.translate(p.x, p.y);
         jrnPopperCtx.rotate(p.rot);
         jrnPopperCtx.fillStyle = p.color;
@@ -1083,26 +1078,10 @@ document.addEventListener("DOMContentLoaded", () => {
         jrnPopperCtx.restore();
       }
 
-      if (elapsed < durationMs && anyActive) {
-        jrnPopperAnimId = requestAnimationFrame(drawPoppers);
-      } else {
-        jrnPopperCtx.clearRect(0, 0, jrnPopperCanvas.width, jrnPopperCanvas.height);
-        jrnPopperAnimId = null;
-      }
+      jrnPopperAnimId = requestAnimationFrame(drawPoppers);
     }
     jrnPopperAnimId = requestAnimationFrame(drawPoppers);
   }
-
-  jrnModeButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const mode = btn.getAttribute("data-jrn-mode");
-      if (!mode || !jrnStoryArticle) return;
-      jrnModeButtons.forEach((b) => b.classList.toggle("is-active", b === btn));
-      jrnStoryArticle.classList.toggle("jrn-mode-highlights", mode === "highlights");
-      jrnStoryArticle.classList.toggle("jrn-mode-full", mode === "full");
-      updateJourneyReadingRail();
-    });
-  });
 
   document.querySelectorAll(".jrn-movie-frame").forEach((frame) => {
     frame.addEventListener("click", () => {
@@ -1477,7 +1456,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } else if (targetId === "journey") {
       setTimeout(() => {
         startJourneyMovieFx();
-        startJourneyPopperRain();
+        startJourneyPopperLoop();
         updateJourneyReadingRail();
       }, 70);
     } else if (targetId === "spotlight") {
@@ -1722,7 +1701,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (currentView === "whoami") startWhoamiInspiringBeatFx();
         else if (currentView === "journey") {
           startJourneyMovieFx();
-          startJourneyPopperRain();
+          startJourneyPopperLoop();
         } else if (currentView === "spotlight" || currentView === "retailking") startSpotlightDotsFx();
       }, 190);
 
