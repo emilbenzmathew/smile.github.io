@@ -1,5 +1,5 @@
 /* ==========================================================================
-   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW (v109)
+   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW (v110)
    Theme 1: Cosmic Cyan (Default)
    Theme 2: Aquatic Acoustic Ocean (Moon Toggle)
    ========================================================================== */
@@ -728,7 +728,7 @@ body.solaris-theme .spotlight-burst-label {
 .spotlight-celeb-stage.is-celebrating .spotlight-burst-label { animation: spotlightLabelPop 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
 
 /* ==========================================================================
-   MINIMAL CLASSIC MENU DRAWER + SPOTLIGHT ON WHO AM I? & ACHIEVEMENTS
+   MINIMAL CLASSIC MENU DRAWER + TEXT-ONLY FX ON WHO AM I? & JOURNEY
    ========================================================================== */
 .nav-drawer-backdrop {
   position: fixed;
@@ -899,7 +899,6 @@ body.solaris-theme .nav-drawer {
   font-weight: 600;
   text-align: left;
   cursor: pointer;
-  overflow: hidden;
   opacity: 0;
   transform: translateX(-10px);
   transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease,
@@ -912,42 +911,34 @@ body.solaris-theme .nav-drawer {
   transition-delay: calc(0.06s + var(--m, 0) * 0.045s);
 }
 
-.nav-drawer-item--spotlight {
-  border-color: var(--border-strong);
-  background: linear-gradient(
-    115deg,
-    rgba(56, 189, 248, 0.16),
-    rgba(129, 140, 248, 0.12)
-  );
-  color: var(--text-primary);
-  box-shadow: 0 8px 24px -10px rgba(56, 189, 248, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.16);
-  animation: drawerSpotlightBreathe 3.2s ease-in-out infinite alternate;
-}
-
-body.solaris-theme .nav-drawer-item--spotlight {
-  background: linear-gradient(
-    115deg,
-    rgba(45, 212, 191, 0.18),
-    rgba(56, 189, 248, 0.12)
-  );
-  box-shadow: 0 8px 24px -10px rgba(20, 184, 166, 0.38),
-    inset 0 1px 0 rgba(204, 251, 241, 0.18);
-}
-
+/* Text-only creative loop FX for Who am I? & Journey */
 .nav-drawer-item--spotlight .nav-icon {
   color: var(--accent-primary);
-  border-color: var(--border-strong);
-  box-shadow: 0 0 14px rgba(56, 189, 248, 0.32);
+  border-color: var(--border-subtle);
 }
 
-.nav-spotlight-pulse {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent-primary);
-  box-shadow: 0 0 12px var(--accent-primary);
-  animation: pulseDot 1.8s ease-in-out infinite;
+.nav-label--fx {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  background: linear-gradient(
+    115deg,
+    var(--text-primary) 0%,
+    var(--accent-primary) 32%,
+    #ffffff 50%,
+    var(--accent-secondary) 68%,
+    var(--accent-ice) 100%
+  );
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: drawerTextFlow 4.2s ease-in-out infinite,
+    drawerTextFloat 3.4s ease-in-out infinite;
+}
+
+.nav-drawer-item[data-nav-target="journey"] .nav-label--fx {
+  animation-delay: -2.1s, -1.7s;
 }
 
 .nav-icon {
@@ -1913,7 +1904,7 @@ body.solaris-theme .knowmore-aurora-btn:hover {
 }
 
 /* ==========================================================================
-   VIEW 2: EXPLORE PAGE & STYLISH ACHIEVEMENTS SHOWCASE
+   VIEW 2: EXPLORE PAGE
    ========================================================================== */
 .explore-view { gap: 1.55rem; }
 .explore-view .section-header { margin-bottom: 0; }
@@ -2049,38 +2040,6 @@ body.solaris-theme .explore-teaser-card {
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
-}
-
-.explore-achievements-showcase {
-  padding: 1.3rem 1.2rem 1.35rem;
-  border-radius: 22px;
-  border: 1px solid var(--border-strong);
-  background: linear-gradient(
-    160deg,
-    rgba(56, 189, 248, 0.11),
-    rgba(129, 140, 248, 0.08) 55%,
-    rgba(11, 17, 32, 0.55) 100%
-  );
-  box-shadow: 0 20px 44px -18px rgba(56, 189, 248, 0.26),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14);
-}
-
-body.solaris-theme .explore-achievements-showcase {
-  background: linear-gradient(
-    160deg,
-    rgba(45, 212, 191, 0.12),
-    rgba(56, 189, 248, 0.08) 55%,
-    rgba(6, 26, 38, 0.62) 100%
-  );
-}
-
-.explore-ach-spotlight-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.85rem;
-  padding-bottom: 0.45rem;
-  border-bottom: 1px solid var(--border-subtle);
 }
 
 .explore-block-head {
@@ -3368,6 +3327,16 @@ body.solaris-theme .social-card:hover { box-shadow: 0 14px 30px -10px rgba(20, 1
 /* ==========================================================================
    KEYFRAME ANIMATIONS
    ========================================================================== */
+@keyframes drawerTextFlow {
+  0%, 100% { background-position: 220% 0; }
+  50% { background-position: -220% 0; }
+}
+
+@keyframes drawerTextFloat {
+  0%, 100% { transform: translateX(0px); }
+  50% { transform: translateX(3px); }
+}
+
 @keyframes menuTriggerGlow {
   0% {
     border-color: rgba(56, 189, 248, 0.45);
@@ -3376,17 +3345,6 @@ body.solaris-theme .social-card:hover { box-shadow: 0 14px 30px -10px rgba(20, 1
   100% {
     border-color: var(--accent-primary);
     box-shadow: 0 0 26px rgba(56, 189, 248, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.24);
-  }
-}
-
-@keyframes drawerSpotlightBreathe {
-  0% {
-    border-color: rgba(56, 189, 248, 0.48);
-    box-shadow: 0 8px 20px -12px rgba(56, 189, 248, 0.26);
-  }
-  100% {
-    border-color: var(--accent-primary);
-    box-shadow: 0 10px 28px -8px rgba(56, 189, 248, 0.48);
   }
 }
 
@@ -3834,8 +3792,7 @@ body.solaris-theme .social-card:hover { box-shadow: 0 14px 30px -10px rgba(20, 1
   .explore-stats-grid { grid-template-columns: repeat(2, 1fr); }
 
   .explore-teaser-card,
-  .explore-connect-strip,
-  .explore-ach-spotlight-bar {
+  .explore-connect-strip {
     flex-direction: column;
     align-items: flex-start;
   }
