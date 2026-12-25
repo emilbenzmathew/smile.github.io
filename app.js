@@ -5,6 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const portalSweep = document.getElementById("portal-sweep");
   const cardBackVeil = document.getElementById("card-back-veil");
   const themeFadeVeil = document.getElementById("theme-fade-veil");
+  const xmasWishStage = document.getElementById("xmas-wish-stage");
 
   // Transition Overlays
   const shutterStage = document.getElementById("shutter-transition-stage");
@@ -153,6 +154,50 @@ document.addEventListener("DOMContentLoaded", () => {
     specX: 50,
     specY: 18,
   };
+
+  // ========================================================================
+  // 00. AUTO-EXPIRING CHRISTMAS SANTA WISH (DEC 26, 2026 12:00 PM IST)
+  // ========================================================================
+  const XMAS_EXPIRY_MS = Date.parse("2026-12-26T12:00:00+05:30");
+  let xmasExpiryTimer = null;
+
+  function hideXmasWish() {
+    if (!xmasWishStage) return;
+    xmasWishStage.hidden = true;
+    xmasWishStage.setAttribute("aria-hidden", "true");
+  }
+
+  function initAutoExpiringXmasWish() {
+    if (!xmasWishStage) return;
+    const now = Date.now();
+    if (Number.isNaN(XMAS_EXPIRY_MS) || now >= XMAS_EXPIRY_MS) {
+      hideXmasWish();
+      return;
+    }
+
+    let alreadyShown = false;
+    try {
+      alreadyShown = sessionStorage.getItem("ebm-xmas-shown-v114") === "1";
+    } catch (e) {}
+
+    if (alreadyShown) {
+      hideXmasWish();
+    } else {
+      xmasWishStage.hidden = false;
+      xmasWishStage.setAttribute("aria-hidden", "false");
+      try {
+        sessionStorage.setItem("ebm-xmas-shown-v114", "1");
+      } catch (e) {}
+      setTimeout(hideXmasWish, 4300);
+    }
+
+    const remaining = XMAS_EXPIRY_MS - now;
+    if (remaining > 0 && remaining <= 2147483647) {
+      xmasExpiryTimer = setTimeout(hideXmasWish, remaining);
+    }
+  }
+
+  initAutoExpiringXmasWish();
 
   // ========================================================================
   // 0A. DEDICATED JOURNEY AUDIO (Journey.mp3) — AUTO PLAY & FADE OUT
