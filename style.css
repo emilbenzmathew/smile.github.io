@@ -1,5 +1,5 @@
 /* ==========================================================================
-   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW (v113.2)
+   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW (v113.3)
    Theme 1: Cosmic Cyan (Default)
    Theme 2: Aquatic Acoustic Ocean (Moon Toggle)
    ========================================================================== */
@@ -1430,7 +1430,7 @@ body.solaris-theme .theme-toggle {
 }
 
 /* ==========================================================================
-   GPU-SAFE ORBITING BORDER LIGHT BUTTONS (CENTERED + DIRECTIONAL MOTION)
+   GPU-SAFE ORBITING BORDER LIGHT BUTTONS (CENTERED + OPPOSITE WHITE LIGHT)
    ========================================================================== */
 .orbit-light-btn {
   --orbit-angle: 0deg;
@@ -1488,19 +1488,23 @@ body.solaris-theme .orbit-light-btn {
     inset 0 1px 0 rgba(204, 251, 241, 0.16);
 }
 
-/* Achievements -> Right & Downward-Right Flow (Centered) */
-.orbit-light-btn--right {
-  animation: orbitBorderRotate 3.6s linear infinite,
-    orbitFlowRightDown 4.4s ease-in-out infinite alternate !important;
+/* Achievements: white highlight sweeps right (clockwise), centered classic breathe */
+.whoami-quick-links--centered .orbit-light-btn--right {
+  transform: translate(0, 0) rotate(0deg);
+  animation:
+    orbitBorderRotate 3.6s linear infinite,
+    classicButtonBreath 5.6s ease-in-out infinite !important;
   animation-delay: 0s, 0s !important;
 }
 
-/* Countries Visit -> Left & Downward-Left Flow (Centered) */
-.orbit-light-btn--left,
-.orbit-light-btn--alt {
-  animation: orbitBorderRotateReverse 3.6s linear infinite,
-    orbitFlowLeftDown 4.4s ease-in-out infinite alternate !important;
-  animation-delay: 0s, -2.2s !important;
+/* Countries Visit: white highlight sweeps left (counter-clockwise), centered classic breathe */
+.whoami-quick-links--centered .orbit-light-btn--left,
+.whoami-quick-links--centered .orbit-light-btn--alt {
+  transform: translate(0, 0) rotate(0deg);
+  animation:
+    orbitBorderRotateReverse 3.6s linear infinite,
+    classicButtonBreath 5.6s ease-in-out infinite !important;
+  animation-delay: 0s, -2.8s !important;
 }
 
 .orbit-btn-label { color: var(--text-primary); }
@@ -1511,7 +1515,7 @@ body.solaris-theme .orbit-light-btn {
 }
 
 .orbit-light-btn:hover {
-  transform: translateY(-2.5px);
+  transform: translateY(-2.5px) scale(1.015);
   box-shadow: 0 14px 34px -8px rgba(56, 189, 248, 0.65),
     0 0 24px -4px rgba(129, 140, 248, 0.45);
 }
@@ -3519,17 +3523,14 @@ body.solaris-theme .social-card:hover { box-shadow: 0 14px 30px -10px rgba(20, 1
   100% { --orbit-angle: 0deg; }
 }
 
-/* Centered Directional Rotation Flow: Right-Down (Achievements) vs Left-Down (Countries Visit) */
-@keyframes orbitFlowRightDown {
-  0% { transform: translate(0px, 0px) rotate(0deg); }
-  50% { transform: translate(12px, 5px) rotate(2.2deg); }
-  100% { transform: translate(0px, 0px) rotate(0deg); }
-}
-
-@keyframes orbitFlowLeftDown {
-  0% { transform: translate(0px, 0px) rotate(0deg); }
-  50% { transform: translate(-12px, 5px) rotate(-2.2deg); }
-  100% { transform: translate(0px, 0px) rotate(0deg); }
+/* Subtle, centered, classic vertical settle only */
+@keyframes classicButtonBreath {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-2px) scale(1.008);
+  }
 }
 
 @keyframes horizonElasticDown {
