@@ -9,10 +9,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=115" type="text/css" />
+    <link rel="stylesheet" href="style.css?v=116" type="text/css" />
   </head>
   <body style="background-color:#03050c;color:#ffffff;">
     <!-- Deep-Space, Aquatic & Nebula Live Background -->
@@ -51,6 +51,18 @@
       <div class="jrn-trans-badge">
         <span class="jrn-trans-dot"></span>
         <span>ENTERING THE JOURNEY</span>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         TRANSITION OVERLAY 1C: AUTHOR DESK LUXURY EDITORIAL UNVEIL
+         ==================================================================== -->
+    <div class="authordesk-unveil-stage" id="authordesk-unveil-stage" aria-hidden="true">
+      <div class="ad-unveil-backdrop"></div>
+      <div class="ad-unveil-gold-beam"></div>
+      <div class="ad-unveil-badge">
+        <span class="ad-unveil-dot"></span>
+        <span>OPENING THE AUTHOR DESK</span>
       </div>
     </div>
 
@@ -107,7 +119,7 @@
     </div>
 
     <!-- ====================================================================
-         MINIMAL CLASSIC MENU DRAWER (WHO AM I? & JOURNEY TEXT FX ONLY)
+         MINIMAL CLASSIC MENU DRAWER (SLOW SHIMMER BAR ON 3 KEY PAGES)
          ==================================================================== -->
     <div class="nav-drawer-backdrop" id="nav-drawer-backdrop" hidden></div>
     <aside class="nav-drawer" id="nav-drawer" aria-hidden="true" aria-label="Menu">
@@ -135,14 +147,14 @@
           <span class="nav-chevron" aria-hidden="true">&rsaquo;</span>
         </button>
 
-        <button type="button" class="nav-drawer-item nav-drawer-item--spotlight" data-nav-target="whoami" style="--m: 1" role="menuitem">
+        <button type="button" class="nav-drawer-item nav-drawer-item--shimmer" data-nav-target="whoami" style="--m: 1" role="menuitem">
           <span class="nav-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="8" r="4" />
               <path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6" />
             </svg>
           </span>
-          <span class="nav-label nav-label--fx">Who am I?</span>
+          <span class="nav-label">Who am I?</span>
           <span class="nav-chevron" aria-hidden="true">&rsaquo;</span>
         </button>
 
@@ -153,14 +165,14 @@
               <path d="M12 17v4" />
               <path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" />
               <path d="M7 6H4v2a3 3 0 0 0 3 3" />
-              <path d="M17 6h3v2a3 0 0 1-3 3" />
+              <path d="M17 6h3v2a3 3 0 0 1-3 3" />
             </svg>
           </span>
           <span class="nav-label">Achievements</span>
           <span class="nav-chevron" aria-hidden="true">&rsaquo;</span>
         </button>
 
-        <button type="button" class="nav-drawer-item nav-drawer-item--spotlight" data-nav-target="journey" style="--m: 3" role="menuitem">
+        <button type="button" class="nav-drawer-item nav-drawer-item--shimmer" data-nav-target="journey" style="--m: 3" role="menuitem">
           <span class="nav-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="4" width="18" height="14" rx="2" />
@@ -170,18 +182,18 @@
               <path d="m21 15-5-5-6 6" />
             </svg>
           </span>
-          <span class="nav-label nav-label--fx">Journey</span>
+          <span class="nav-label">Journey</span>
           <span class="nav-chevron" aria-hidden="true">&rsaquo;</span>
         </button>
 
-        <button type="button" class="nav-drawer-item nav-drawer-item--spotlight" data-nav-target="authordesk" style="--m: 4" role="menuitem">
+        <button type="button" class="nav-drawer-item nav-drawer-item--shimmer" data-nav-target="authordesk" style="--m: 4" role="menuitem">
           <span class="nav-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
               <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
             </svg>
           </span>
-          <span class="nav-label nav-label--fx">The Author Desk</span>
+          <span class="nav-label">The Author Desk</span>
           <span class="nav-chevron" aria-hidden="true">&rsaquo;</span>
         </button>
 
@@ -758,121 +770,218 @@
           </div>
 
           <!-- ==============================================================
-               VIEW 3B: THE AUTHOR DESK (3D OPEN/CLOSE BOOKS SHOWCASE)
+               VIEW 3B: THE AUTHOR DESK (LUXURY EDITORIAL + SCROLL 3D BOOKS)
                ============================================================== -->
           <div class="view-panel authordesk-view" id="authordesk-view" data-view="authordesk" aria-hidden="true">
-            <div class="authordesk-sparkles" aria-hidden="true">
-              <span></span><span></span><span></span><span></span><span></span><span></span>
-            </div>
+            <canvas id="authordesk-fx-canvas" class="authordesk-fx-canvas" aria-hidden="true"></canvas>
+            <div class="ad-ambient-glow ad-ambient-glow--top" aria-hidden="true"></div>
+            <div class="ad-ambient-glow ad-ambient-glow--bottom" aria-hidden="true"></div>
+            <div class="ad-grain-overlay" aria-hidden="true"></div>
 
-            <div class="section-header reveal-item" style="--ri: 0">
-              <span class="section-kicker">PUBLISHED AUTHOR &bull; 3 CHILDREN&rsquo;S BOOKS</span>
-              <h2 class="authordesk-title">The Author Desk</h2>
-              <p class="section-subtitle">
-                Three worlds born from imagination&mdash;hover or tap any book to watch the cover open and reveal the pages.
-              </p>
-            </div>
+            <div class="ad-editorial-shell">
+              <div class="ad-reading-progress" aria-hidden="true">
+                <span class="ad-reading-progress-fill" id="ad-scroll-progress-fill"></span>
+              </div>
 
-            <div class="authordesk-grid reveal-item" style="--ri: 1">
-              <!-- Book 1 -->
-              <article class="author-book-card">
-                <div class="book-open-stage">
-                  <div class="book-open-3d">
-                    <div class="book-back-board"></div>
-                    <div class="book-leaf book-leaf--3"></div>
-                    <div class="book-leaf book-leaf--2"></div>
-                    <div class="book-leaf book-leaf--1">
-                      <span class="book-inner-note">Chapter I<br />Unlocks</span>
-                    </div>
-                    <div class="book-front-hinge">
-                      <img src="book-quest.jpg" alt="The Magical Quest Book Cover" class="book-cover-photo" />
+              <header class="ad-hero reveal-item" style="--ri: 0">
+                <div class="ad-eyebrow">
+                  <span class="ad-eyebrow-line" aria-hidden="true"></span>
+                  <span>THE LITERARY ARCHIVE &bull; 3 EDITIONS</span>
+                  <span class="ad-eyebrow-line" aria-hidden="true"></span>
+                </div>
+                <h2 class="ad-display-title">The Author Desk</h2>
+                <p class="ad-display-subtitle">
+                  Scroll through each volume&mdash;watch the hardcover open, the leaves turn naturally, and close as you move to the next tale.
+                </p>
+                <div class="ad-scroll-cue" aria-hidden="true">
+                  <span class="ad-scroll-cue-text">SCROLL TO TURN PAGES</span>
+                  <span class="ad-scroll-cue-line"></span>
+                </div>
+              </header>
+
+              <div class="ad-showcase-list">
+                <!-- Volume 01: The Magical Quest -->
+                <article class="ad-book-chapter" data-scroll-book="quest" style="--book-progress: 0;">
+                  <div class="ad-book-stage">
+                    <div class="ad-book-pedestal" aria-hidden="true"></div>
+                    <div class="ad-book-3d">
+                      <div class="ad-book-back"></div>
+                      <div class="ad-book-spine"><span>THE MAGICAL QUEST</span></div>
+                      <div class="ad-book-page-block"></div>
+                      <div class="ad-book-leaf ad-book-leaf--3">
+                        <div class="ad-leaf-content">
+                          <span class="ad-leaf-roman">III</span>
+                          <p>Every map hides a secret doorway for those brave enough to look twice.</p>
+                        </div>
+                      </div>
+                      <div class="ad-book-leaf ad-book-leaf--2">
+                        <div class="ad-leaf-content">
+                          <span class="ad-leaf-roman">II</span>
+                          <p>Beyond familiar horizons waits the riddle that changes everything.</p>
+                        </div>
+                      </div>
+                      <div class="ad-book-leaf ad-book-leaf--1">
+                        <div class="ad-leaf-content">
+                          <span class="ad-leaf-roman">I</span>
+                          <span class="ad-leaf-title">The Magical Quest</span>
+                          <span class="ad-leaf-author">Emil Benz Mathew</span>
+                        </div>
+                      </div>
+                      <div class="ad-book-cover-hinge">
+                        <img
+                          src="book-quest.jpg"
+                          alt="The Magical Quest Book Cover"
+                          class="ad-book-cover-img"
+                        />
+                        <div class="ad-cover-sheen" aria-hidden="true"></div>
+                      </div>
                     </div>
                   </div>
-                </div>
-                <span class="book-card-chip">Book 01 &bull; Dare To Enter</span>
-                <h3>The Magical Quest</h3>
-                <p class="book-hook-copy">
-                  One hidden doorway. One impossible riddle. Would you step past the edge of reality to see what&rsquo;s guarding the quest?
-                </p>
-                <a
-                  href="https://www.goodreads.com/book/show/166491073-the-magical-quest?ac=1&from_search=true&qid=uuj0WFAbQ7&rank=3"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="book-cta-btn"
-                >
-                  <span>Unlock On Goodreads</span>
-                  <span aria-hidden="true">&rarr;</span>
-                </a>
-              </article>
 
-              <!-- Book 2 -->
-              <article class="author-book-card">
-                <div class="book-open-stage">
-                  <div class="book-open-3d">
-                    <div class="book-back-board"></div>
-                    <div class="book-leaf book-leaf--3"></div>
-                    <div class="book-leaf book-leaf--2"></div>
-                    <div class="book-leaf book-leaf--1">
-                      <span class="book-inner-note">Royal<br />Chronicles</span>
-                    </div>
-                    <div class="book-front-hinge">
-                      <img src="book-meow.jpg" alt="The Majestic Meow Book Cover" class="book-cover-photo" />
+                  <div class="ad-book-editorial-info">
+                    <div class="ad-volume-tag">VOLUME 01 &bull; FANTASY ADVENTURE</div>
+                    <h3 class="ad-volume-title">The Magical Quest</h3>
+                    <p class="ad-volume-copy">
+                      One hidden doorway. One impossible riddle. Would you step past the edge of reality to see what&rsquo;s guarding the quest?
+                    </p>
+                    <div class="ad-volume-actions">
+                      <a
+                        href="https://www.goodreads.com/book/show/166491073-the-magical-quest?ac=1&from_search=true&qid=uuj0WFAbQ7&rank=3"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="ad-gold-btn"
+                      >
+                        <span>Unlock On Goodreads</span>
+                        <span class="ad-btn-arrow" aria-hidden="true">&rarr;</span>
+                      </a>
                     </div>
                   </div>
-                </div>
-                <span class="book-card-chip">Book 02 &bull; Royal Kitten</span>
-                <h3>The Majestic Meow: Tales of a Royal Kitten</h3>
-                <p class="book-hook-copy">
-                  Tiny paws, zero mercy for boredom, and a throne built on mischief&mdash;meet the kitten who runs the kingdom.
-                </p>
-                <a
-                  href="https://www.goodreads.com/book/show/170009570-the-majestic-meow"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="book-cta-btn"
-                >
-                  <span>Meet The Kitten</span>
-                  <span aria-hidden="true">&rarr;</span>
-                </a>
-              </article>
+                </article>
 
-              <!-- Book 3 -->
-              <article class="author-book-card">
-                <div class="book-open-stage">
-                  <div class="book-open-3d">
-                    <div class="book-back-board"></div>
-                    <div class="book-leaf book-leaf--3"></div>
-                    <div class="book-leaf book-leaf--2"></div>
-                    <div class="book-leaf book-leaf--1">
-                      <span class="book-inner-note">Ancient<br />Legends</span>
-                    </div>
-                    <div class="book-front-hinge">
-                      <img src="book-dragon.jpg" alt="Whispers of the Ancient Chinese Dragon Book Cover" class="book-cover-photo" />
+                <!-- Volume 02: The Majestic Meow -->
+                <article class="ad-book-chapter ad-book-chapter--alt" data-scroll-book="meow" style="--book-progress: 0;">
+                  <div class="ad-book-stage">
+                    <div class="ad-book-pedestal" aria-hidden="true"></div>
+                    <div class="ad-book-3d">
+                      <div class="ad-book-back"></div>
+                      <div class="ad-book-spine"><span>THE MAJESTIC MEOW</span></div>
+                      <div class="ad-book-page-block"></div>
+                      <div class="ad-book-leaf ad-book-leaf--3">
+                        <div class="ad-leaf-content">
+                          <span class="ad-leaf-roman">III</span>
+                          <p>Royalty is not measured by the crown&mdash;it lives in fearless curiosity.</p>
+                        </div>
+                      </div>
+                      <div class="ad-book-leaf ad-book-leaf--2">
+                        <div class="ad-leaf-content">
+                          <span class="ad-leaf-roman">II</span>
+                          <p>Inside the golden halls, tiny paws decide the fate of the day.</p>
+                        </div>
+                      </div>
+                      <div class="ad-book-leaf ad-book-leaf--1">
+                        <div class="ad-leaf-content">
+                          <span class="ad-leaf-roman">I</span>
+                          <span class="ad-leaf-title">The Majestic Meow</span>
+                          <span class="ad-leaf-author">Emil Benz Mathew</span>
+                        </div>
+                      </div>
+                      <div class="ad-book-cover-hinge">
+                        <img
+                          src="book-meow.jpg"
+                          alt="The Majestic Meow Book Cover"
+                          class="ad-book-cover-img"
+                        />
+                        <div class="ad-cover-sheen" aria-hidden="true"></div>
+                      </div>
                     </div>
                   </div>
-                </div>
-                <span class="book-card-chip">Book 03 &bull; Secret Legend</span>
-                <h3>Whispers of the Ancient Chinese Dragon</h3>
-                <p class="book-hook-copy">
-                  Before the sky goes silent, a centuries-old dragon speaks in riddles&mdash;can you hear what it&rsquo;s trying to warn?
-                </p>
-                <a
-                  href="https://www.goodreads.com/book/show/168427427-whispers-of-the-ancient-chinese-dragon"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="book-cta-btn"
-                >
-                  <span>Hear The Whispers</span>
-                  <span aria-hidden="true">&rarr;</span>
-                </a>
-              </article>
-            </div>
 
-            <div class="authordesk-quote reveal-item" style="--ri: 2">
-              <blockquote>
-                &ldquo;A single story can turn a quiet bedroom into an entire universe.&rdquo;
-              </blockquote>
-              <span>&mdash; Emil Benz Mathew</span>
+                  <div class="ad-book-editorial-info">
+                    <div class="ad-volume-tag">VOLUME 02 &bull; ROYAL TALES</div>
+                    <h3 class="ad-volume-title">The Majestic Meow: Tales of a Royal Kitten</h3>
+                    <p class="ad-volume-copy">
+                      Tiny paws, zero mercy for boredom, and a throne built on mischief&mdash;meet the kitten who runs the kingdom.
+                    </p>
+                    <div class="ad-volume-actions">
+                      <a
+                        href="https://www.goodreads.com/book/show/170009570-the-majestic-meow"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="ad-gold-btn"
+                      >
+                        <span>Meet The Kitten</span>
+                        <span class="ad-btn-arrow" aria-hidden="true">&rarr;</span>
+                      </a>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Volume 03: Whispers of the Ancient Chinese Dragon -->
+                <article class="ad-book-chapter" data-scroll-book="dragon" style="--book-progress: 0;">
+                  <div class="ad-book-stage">
+                    <div class="ad-book-pedestal" aria-hidden="true"></div>
+                    <div class="ad-book-3d">
+                      <div class="ad-book-back"></div>
+                      <div class="ad-book-spine"><span>ANCIENT DRAGON</span></div>
+                      <div class="ad-book-page-block"></div>
+                      <div class="ad-book-leaf ad-book-leaf--3">
+                        <div class="ad-leaf-content">
+                          <span class="ad-leaf-roman">III</span>
+                          <p>Old legends never fade; they wait for a listener who understands.</p>
+                        </div>
+                      </div>
+                      <div class="ad-book-leaf ad-book-leaf--2">
+                        <div class="ad-leaf-content">
+                          <span class="ad-leaf-roman">II</span>
+                          <p>When clouds part over the mountain wall, the whisper grows clear.</p>
+                        </div>
+                      </div>
+                      <div class="ad-book-leaf ad-book-leaf--1">
+                        <div class="ad-leaf-content">
+                          <span class="ad-leaf-roman">I</span>
+                          <span class="ad-leaf-title">Whispers of the Dragon</span>
+                          <span class="ad-leaf-author">Emil Benz Mathew</span>
+                        </div>
+                      </div>
+                      <div class="ad-book-cover-hinge">
+                        <img
+                          src="book-dragon.jpg"
+                          alt="Whispers of the Ancient Chinese Dragon Book Cover"
+                          class="ad-book-cover-img"
+                        />
+                        <div class="ad-cover-sheen" aria-hidden="true"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="ad-book-editorial-info">
+                    <div class="ad-volume-tag">VOLUME 03 &bull; MYTH &amp; LEGEND</div>
+                    <h3 class="ad-volume-title">Whispers of the Ancient Chinese Dragon</h3>
+                    <p class="ad-volume-copy">
+                      Before the sky goes silent, a centuries-old dragon speaks in riddles&mdash;can you hear what it&rsquo;s trying to warn?
+                    </p>
+                    <div class="ad-volume-actions">
+                      <a
+                        href="https://www.goodreads.com/book/show/168427427-whispers-of-the-ancient-chinese-dragon"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="ad-gold-btn"
+                      >
+                        <span>Hear The Whispers</span>
+                        <span class="ad-btn-arrow" aria-hidden="true">&rarr;</span>
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <footer class="ad-signature-card reveal-item" style="--ri: 2">
+                <span class="ad-quote-mark" aria-hidden="true">&ldquo;</span>
+                <blockquote>
+                  A single story can turn a quiet bedroom into an entire universe.
+                </blockquote>
+                <span class="ad-quote-author">&mdash; Emil Benz Mathew</span>
+              </footer>
             </div>
           </div>
 
@@ -1585,6 +1694,6 @@
 
     <audio id="whoami-piano-audio" src="Whoami_audio.mp3" loop preload="auto"></audio>
     <audio id="journey-audio" src="Journey.mp3" loop preload="auto"></audio>
-    <script src="app.js?v=115"></script>
+    <script src="app.js?v=116"></script>
   </body>
 </html>
