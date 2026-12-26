@@ -967,7 +967,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ========================================================================
-  // 2A-2. AUTHOR DESK — THEME DUST FX & SCROLL-DRIVEN 3D OPEN/CLOSE BOOKS
+  // 2A-2. AUTHOR DESK — THEME DUST FX & CLOSED-FIRST SCROLL 3D BOOKS
   // ========================================================================
   function stopAuthorDeskFx() {
     if (authorDeskAnimId) {
@@ -1032,21 +1032,28 @@ document.addEventListener("DOMContentLoaded", () => {
     if (currentView !== "authordesk" || !VIEWS.authordesk) return;
     const chapters = Array.from(VIEWS.authordesk.querySelectorAll("[data-scroll-book]"));
     const vh = window.innerHeight || 800;
+    const scrollY = window.scrollY || window.pageYOffset || 0;
 
     chapters.forEach((chapter) => {
+      if (scrollY < 28) {
+        chapter.style.setProperty("--book-progress", "0");
+        chapter.classList.remove("is-reading");
+        return;
+      }
+
       const rect = chapter.getBoundingClientRect();
-      const enterPoint = vh * 0.84;
-      const exitPoint = vh * 0.14;
+      const enterPoint = vh * 0.78;
+      const exitPoint = vh * 0.16;
       const total = Math.max(1, enterPoint - exitPoint);
       const raw = (enterPoint - rect.top) / total;
       const clamped = Math.max(0, Math.min(1, raw));
 
-      // Smooth bell curve: opens as it enters center, turns pages, closes smoothly as it scrolls past
-      const openCurve = clamped <= 0.62 ? clamped / 0.62 : Math.max(0, (1 - clamped) / 0.38);
+      // Starts closed (0), opens smoothly into center, turns pages, then closes as it exits
+      const openCurve = clamped <= 0.56 ? clamped / 0.56 : Math.max(0, (1 - clamped) / 0.44);
       const eased = openCurve * openCurve * (3 - 2 * openCurve);
 
       chapter.style.setProperty("--book-progress", eased.toFixed(3));
-      chapter.classList.toggle("is-reading", eased > 0.28);
+      chapter.classList.toggle("is-reading", eased > 0.26);
     });
 
     if (adProgressFill) {
@@ -1565,10 +1572,14 @@ document.addEventListener("DOMContentLoaded", () => {
     } else if (targetId === "whoami") {
       setTimeout(startWhoamiInspiringBeatFx, 70);
     } else if (targetId === "authordesk") {
+      VIEWS.authordesk.querySelectorAll("[data-scroll-book]").forEach((ch) => {
+        ch.style.setProperty("--book-progress", "0");
+        ch.classList.remove("is-reading");
+      });
       setTimeout(() => {
         startAuthorDeskFx();
         updateAuthorDeskScrollBooks();
-      }, 70);
+      }, 90);
     } else if (targetId === "journey") {
       setTimeout(() => {
         startJourneyMovieFx();
