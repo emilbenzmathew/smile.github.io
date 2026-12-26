@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css?v=113" type="text/css" />
@@ -174,7 +174,18 @@
           <span class="nav-chevron" aria-hidden="true">&rsaquo;</span>
         </button>
 
-        <button type="button" class="nav-drawer-item" data-nav-target="countries" style="--m: 4" role="menuitem">
+        <button type="button" class="nav-drawer-item nav-drawer-item--spotlight" data-nav-target="authordesk" style="--m: 4" role="menuitem">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            </svg>
+          </span>
+          <span class="nav-label nav-label--fx">The Author Desk</span>
+          <span class="nav-chevron" aria-hidden="true">&rsaquo;</span>
+        </button>
+
+        <button type="button" class="nav-drawer-item" data-nav-target="countries" style="--m: 5" role="menuitem">
           <span class="nav-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="9" />
@@ -188,7 +199,7 @@
           <span class="nav-chevron" aria-hidden="true">&rsaquo;</span>
         </button>
 
-        <button type="button" class="nav-drawer-item" data-nav-target="connect" style="--m: 5" role="menuitem">
+        <button type="button" class="nav-drawer-item" data-nav-target="connect" style="--m: 6" role="menuitem">
           <span class="nav-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M22 2 11 13" />
@@ -604,6 +615,11 @@
                     stories that spark curiosity, nurture young minds, and inspire bold
                     thinking from an early age.
                   </p>
+                  <div class="card-action-row" style="margin-top: 14px;">
+                    <button type="button" class="story-trigger-chip" data-nav-target="authordesk">
+                      Enter The Author Desk &rarr;
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -733,11 +749,123 @@
                   <span class="orbit-btn-label">Achievements</span>
                   <span class="orbit-btn-arrow" aria-hidden="true">&rarr;</span>
                 </button>
-                <button type="button" class="orbit-light-btn orbit-light-btn--alt orbit-light-btn--left" data-nav-target="countries">
+                <button type="button" class="orbit-light-btn orbit-light-btn--alt orbit-light-btn--left orbit-light-btn--front-sweep" data-nav-target="countries">
                   <span class="orbit-btn-label">Countries Visit</span>
                   <span class="orbit-btn-arrow" aria-hidden="true">&rarr;</span>
                 </button>
               </div>
+            </div>
+          </div>
+
+          <!-- ==============================================================
+               VIEW 3B: THE AUTHOR DESK (3D CHILDREN'S BOOKS SHOWCASE)
+               ============================================================== -->
+          <div class="view-panel authordesk-view" id="authordesk-view" data-view="authordesk" aria-hidden="true">
+            <div class="section-header reveal-item" style="--ri: 0">
+              <span class="section-kicker">PUBLISHED AUTHOR &bull; 3 CHILDREN&rsquo;S BOOKS</span>
+              <h2 class="authordesk-title">The Author Desk</h2>
+              <p class="section-subtitle">
+                Three worlds born from imagination&mdash;hover or tilt any 3D book to feel the pages come alive.
+              </p>
+            </div>
+
+            <div class="authordesk-grid reveal-item" style="--ri: 1">
+              <!-- Book 1 -->
+              <article class="author-book-card">
+                <div class="book-3d-stage">
+                  <div class="book-3d-object book-3d-object--quest">
+                    <div class="book-3d-spine">THE MAGICAL QUEST</div>
+                    <div class="book-3d-pages"></div>
+                    <div class="book-3d-front">
+                      <span class="book-3d-tag">Fantasy Quest</span>
+                      <span class="book-3d-glyph">&#10024;&#129517;</span>
+                      <strong class="book-3d-name">The Magical Quest</strong>
+                      <span class="book-3d-by">Emil Benz Mathew</span>
+                    </div>
+                  </div>
+                </div>
+                <span class="book-card-chip">Book 01 &bull; Dare To Enter</span>
+                <h3>The Magical Quest</h3>
+                <p class="book-hook-copy">
+                  One hidden doorway. One impossible riddle. Would you step past the edge of reality to see what&rsquo;s guarding the quest?
+                </p>
+                <a
+                  href="https://www.goodreads.com/book/show/166491073-the-magical-quest?ac=1&from_search=true&qid=uuj0WFAbQ7&rank=3"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="book-cta-btn"
+                >
+                  <span>Unlock On Goodreads</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </article>
+
+              <!-- Book 2 -->
+              <article class="author-book-card">
+                <div class="book-3d-stage">
+                  <div class="book-3d-object book-3d-object--meow">
+                    <div class="book-3d-spine">THE MAJESTIC MEOW</div>
+                    <div class="book-3d-pages"></div>
+                    <div class="book-3d-front">
+                      <span class="book-3d-tag">Royal Tales</span>
+                      <span class="book-3d-glyph">&#128081;&#128049;</span>
+                      <strong class="book-3d-name">The Majestic Meow</strong>
+                      <span class="book-3d-by">Emil Benz Mathew</span>
+                    </div>
+                  </div>
+                </div>
+                <span class="book-card-chip">Book 02 &bull; Royal Kitten</span>
+                <h3>The Majestic Meow: Tales of a Royal Kitten</h3>
+                <p class="book-hook-copy">
+                  Tiny paws, zero mercy for boredom, and a throne built on mischief&mdash;meet the kitten who runs the kingdom.
+                </p>
+                <a
+                  href="https://www.goodreads.com/book/show/170009570-the-majestic-meow"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="book-cta-btn"
+                >
+                  <span>Meet The Kitten</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </article>
+
+              <!-- Book 3 -->
+              <article class="author-book-card">
+                <div class="book-3d-stage">
+                  <div class="book-3d-object book-3d-object--dragon">
+                    <div class="book-3d-spine">ANCIENT DRAGON</div>
+                    <div class="book-3d-pages"></div>
+                    <div class="book-3d-front">
+                      <span class="book-3d-tag">Myth &amp; Legend</span>
+                      <span class="book-3d-glyph">&#128009;&#128293;</span>
+                      <strong class="book-3d-name">Whispers of the Ancient Chinese Dragon</strong>
+                      <span class="book-3d-by">Emil Benz Mathew</span>
+                    </div>
+                  </div>
+                </div>
+                <span class="book-card-chip">Book 03 &bull; Secret Legend</span>
+                <h3>Whispers of the Ancient Chinese Dragon</h3>
+                <p class="book-hook-copy">
+                  Before the sky goes silent, a centuries-old dragon speaks in riddles&mdash;can you hear what it&rsquo;s trying to warn?
+                </p>
+                <a
+                  href="https://www.goodreads.com/book/show/168427427-whispers-of-the-ancient-chinese-dragon"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="book-cta-btn"
+                >
+                  <span>Hear The Whispers</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </article>
+            </div>
+
+            <div class="authordesk-quote reveal-item" style="--ri: 2">
+              <blockquote>
+                &ldquo;A single story can turn a quiet bedroom into an entire universe.&rdquo;
+              </blockquote>
+              <span>&mdash; Emil Benz Mathew</span>
             </div>
           </div>
 
