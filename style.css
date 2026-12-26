@@ -1,5 +1,5 @@
 /* ==========================================================================
-   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW (v113.1)
+   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW (v113.2)
    Theme 1: Cosmic Cyan (Default)
    Theme 2: Aquatic Acoustic Ocean (Moon Toggle)
    ========================================================================== */
@@ -1158,7 +1158,7 @@ body.solaris-theme .card-back-ribbon {
 .card-back-veil.is-back-rewinding .card-back-edge { animation: cardBackEdgeSmooth 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 .glass-card.is-card-rewinding { animation: cardSoftRewindSettle 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
-/* Top Bar */
+/* Top Bar — Professional Order: MENU -> Back -> Active Page -> Moon */
 .top-header {
   position: relative;
   z-index: 5;
@@ -1430,7 +1430,7 @@ body.solaris-theme .theme-toggle {
 }
 
 /* ==========================================================================
-   GPU-SAFE ORBITING BORDER LIGHT BUTTONS & WHITE CONNECT BUTTON
+   GPU-SAFE ORBITING BORDER LIGHT BUTTONS (CENTERED + DIRECTIONAL MOTION)
    ========================================================================== */
 .orbit-light-btn {
   --orbit-angle: 0deg;
@@ -1488,9 +1488,19 @@ body.solaris-theme .orbit-light-btn {
     inset 0 1px 0 rgba(204, 251, 241, 0.16);
 }
 
+/* Achievements -> Right & Downward-Right Flow (Centered) */
+.orbit-light-btn--right {
+  animation: orbitBorderRotate 3.6s linear infinite,
+    orbitFlowRightDown 4.4s ease-in-out infinite alternate !important;
+  animation-delay: 0s, 0s !important;
+}
+
+/* Countries Visit -> Left & Downward-Left Flow (Centered) */
+.orbit-light-btn--left,
 .orbit-light-btn--alt {
-  animation: orbitBorderRotateReverse 3.6s linear infinite !important;
-  animation-delay: 0s !important;
+  animation: orbitBorderRotateReverse 3.6s linear infinite,
+    orbitFlowLeftDown 4.4s ease-in-out infinite alternate !important;
+  animation-delay: 0s, -2.2s !important;
 }
 
 .orbit-btn-label { color: var(--text-primary); }
@@ -2449,9 +2459,19 @@ body.solaris-theme .whoami-mantra { background: rgba(4, 24, 36, 0.64); }
 
 .whoami-quick-links {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
   gap: 0.85rem;
+}
+
+.whoami-quick-links--centered {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
 }
 
 /* ==========================================================================
@@ -3497,6 +3517,19 @@ body.solaris-theme .social-card:hover { box-shadow: 0 14px 30px -10px rgba(20, 1
 @keyframes orbitBorderRotateReverse {
   0% { --orbit-angle: 360deg; }
   100% { --orbit-angle: 0deg; }
+}
+
+/* Centered Directional Rotation Flow: Right-Down (Achievements) vs Left-Down (Countries Visit) */
+@keyframes orbitFlowRightDown {
+  0% { transform: translate(0px, 0px) rotate(0deg); }
+  50% { transform: translate(12px, 5px) rotate(2.2deg); }
+  100% { transform: translate(0px, 0px) rotate(0deg); }
+}
+
+@keyframes orbitFlowLeftDown {
+  0% { transform: translate(0px, 0px) rotate(0deg); }
+  50% { transform: translate(-12px, 5px) rotate(-2.2deg); }
+  100% { transform: translate(0px, 0px) rotate(0deg); }
 }
 
 @keyframes horizonElasticDown {
