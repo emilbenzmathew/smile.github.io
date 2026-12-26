@@ -967,7 +967,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ========================================================================
-  // 2A-2. AUTHOR DESK — GOLDEN DUST FX & SCROLL-DRIVEN 3D OPEN/CLOSE BOOKS
+  // 2A-2. AUTHOR DESK — THEME DUST FX & SCROLL-DRIVEN 3D OPEN/CLOSE BOOKS
   // ========================================================================
   function stopAuthorDeskFx() {
     if (authorDeskAnimId) {
@@ -987,7 +987,7 @@ document.addEventListener("DOMContentLoaded", () => {
     authorDeskCanvas.width = w;
     authorDeskCanvas.height = h;
 
-    const sparks = Array.from({ length: 34 }, () => ({
+    const sparks = Array.from({ length: 36 }, () => ({
       x: Math.random() * w,
       y: Math.random() * h,
       r: 0.9 + Math.random() * 1.9,
@@ -1000,6 +1000,9 @@ document.addEventListener("DOMContentLoaded", () => {
     function drawAuthorDeskSparks() {
       if (currentView !== "authordesk") return;
       authorDeskCtx.clearRect(0, 0, authorDeskCanvas.width, authorDeskCanvas.height);
+
+      const isAquatic = body.classList.contains("solaris-theme");
+      const rgb = isAquatic ? "45, 212, 191" : "56, 189, 248";
 
       for (let i = 0; i < sparks.length; i++) {
         const s = sparks[i];
@@ -1017,7 +1020,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const alpha = 0.22 + 0.58 * (0.5 + 0.5 * Math.sin(s.phase));
         authorDeskCtx.beginPath();
         authorDeskCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        authorDeskCtx.fillStyle = `rgba(229, 193, 88, ${alpha.toFixed(3)})`;
+        authorDeskCtx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
         authorDeskCtx.fill();
       }
       authorDeskAnimId = requestAnimationFrame(drawAuthorDeskSparks);
