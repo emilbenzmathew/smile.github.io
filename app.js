@@ -9,6 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Transition Overlays
   const shutterStage = document.getElementById("shutter-transition-stage");
   const journeyStage = document.getElementById("journey-transition-stage");
+  const authorDeskStage = document.getElementById("authordesk-unveil-stage");
   const whoamiUnveilStage = document.getElementById("whoami-unveil-stage");
   const flightStage = document.getElementById("flight-transition-stage");
   const flightDestTag = document.getElementById("flight-dest-tag");
@@ -90,6 +91,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const whoamiCanvas = document.getElementById("whoami-galaxy-canvas");
   const whoamiCtx = whoamiCanvas ? whoamiCanvas.getContext("2d") : null;
   let whoamiAnimId = null;
+
+  const authorDeskCanvas = document.getElementById("authordesk-fx-canvas");
+  const authorDeskCtx = authorDeskCanvas ? authorDeskCanvas.getContext("2d") : null;
+  let authorDeskAnimId = null;
+  const adProgressFill = document.getElementById("ad-scroll-progress-fill");
 
   const spotCanvas = document.getElementById("spotlight-fx-canvas");
   const spotCtx = spotCanvas ? spotCanvas.getContext("2d") : null;
@@ -698,6 +704,10 @@ document.addEventListener("DOMContentLoaded", () => {
       resizeCanvas();
       initCosmicScene();
       if (currentView === "whoami") startWhoamiInspiringBeatFx();
+      if (currentView === "authordesk") {
+        startAuthorDeskFx();
+        updateAuthorDeskScrollBooks();
+      }
       if (currentView === "journey") {
         startJourneyMovieFx();
         startJourneyPopperLoop();
@@ -954,6 +964,95 @@ document.addEventListener("DOMContentLoaded", () => {
       whoamiAnimId = requestAnimationFrame(drawInspiringBeatMotion);
     }
     whoamiAnimId = requestAnimationFrame(drawInspiringBeatMotion);
+  }
+
+  // ========================================================================
+  // 2A-2. AUTHOR DESK — GOLDEN DUST FX & SCROLL-DRIVEN 3D OPEN/CLOSE BOOKS
+  // ========================================================================
+  function stopAuthorDeskFx() {
+    if (authorDeskAnimId) {
+      cancelAnimationFrame(authorDeskAnimId);
+      authorDeskAnimId = null;
+    }
+  }
+
+  function startAuthorDeskFx() {
+    stopAuthorDeskFx();
+    const panel = VIEWS.authordesk;
+    if (!authorDeskCanvas || !authorDeskCtx || !panel) return;
+
+    const rect = panel.getBoundingClientRect();
+    const w = Math.max(260, Math.floor(rect.width));
+    const h = Math.max(480, Math.floor(rect.height));
+    authorDeskCanvas.width = w;
+    authorDeskCanvas.height = h;
+
+    const sparks = Array.from({ length: 34 }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: 0.9 + Math.random() * 1.9,
+      vy: -(0.22 + Math.random() * 0.48),
+      vx: (Math.random() - 0.5) * 0.28,
+      phase: Math.random() * Math.PI * 2,
+      speed: 0.018 + Math.random() * 0.025,
+    }));
+
+    function drawAuthorDeskSparks() {
+      if (currentView !== "authordesk") return;
+      authorDeskCtx.clearRect(0, 0, authorDeskCanvas.width, authorDeskCanvas.height);
+
+      for (let i = 0; i < sparks.length; i++) {
+        const s = sparks[i];
+        s.x += s.vx + Math.sin(s.phase) * 0.16;
+        s.y += s.vy;
+        s.phase += s.speed;
+
+        if (s.y < -12) {
+          s.y = authorDeskCanvas.height + 10;
+          s.x = Math.random() * authorDeskCanvas.width;
+        }
+        if (s.x < -12) s.x = authorDeskCanvas.width + 12;
+        if (s.x > authorDeskCanvas.width + 12) s.x = -12;
+
+        const alpha = 0.22 + 0.58 * (0.5 + 0.5 * Math.sin(s.phase));
+        authorDeskCtx.beginPath();
+        authorDeskCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        authorDeskCtx.fillStyle = `rgba(229, 193, 88, ${alpha.toFixed(3)})`;
+        authorDeskCtx.fill();
+      }
+      authorDeskAnimId = requestAnimationFrame(drawAuthorDeskSparks);
+    }
+    authorDeskAnimId = requestAnimationFrame(drawAuthorDeskSparks);
+  }
+
+  function updateAuthorDeskScrollBooks() {
+    if (currentView !== "authordesk" || !VIEWS.authordesk) return;
+    const chapters = Array.from(VIEWS.authordesk.querySelectorAll("[data-scroll-book]"));
+    const vh = window.innerHeight || 800;
+
+    chapters.forEach((chapter) => {
+      const rect = chapter.getBoundingClientRect();
+      const enterPoint = vh * 0.84;
+      const exitPoint = vh * 0.14;
+      const total = Math.max(1, enterPoint - exitPoint);
+      const raw = (enterPoint - rect.top) / total;
+      const clamped = Math.max(0, Math.min(1, raw));
+
+      // Smooth bell curve: opens as it enters center, turns pages, closes smoothly as it scrolls past
+      const openCurve = clamped <= 0.62 ? clamped / 0.62 : Math.max(0, (1 - clamped) / 0.38);
+      const eased = openCurve * openCurve * (3 - 2 * openCurve);
+
+      chapter.style.setProperty("--book-progress", eased.toFixed(3));
+      chapter.classList.toggle("is-reading", eased > 0.28);
+    });
+
+    if (adProgressFill) {
+      const panelRect = VIEWS.authordesk.getBoundingClientRect();
+      const scrollable = Math.max(1, panelRect.height - vh);
+      const scrolled = Math.max(0, Math.min(scrollable, -panelRect.top));
+      const pct = (scrolled / scrollable) * 100;
+      adProgressFill.style.width = `${pct.toFixed(1)}%`;
+    }
   }
 
   // ========================================================================
@@ -1249,6 +1348,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function handleWindowScroll() {
     markActivelyScrolling();
+    if (currentView === "authordesk") {
+      updateAuthorDeskScrollBooks();
+      return;
+    }
     if (currentView === "journey") {
       updateJourneyReadingRail();
       return;
@@ -1339,6 +1442,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function resetAllOverlays() {
     if (shutterStage) shutterStage.classList.remove("is-shuttering");
     if (journeyStage) journeyStage.classList.remove("is-journeying");
+    if (authorDeskStage) authorDeskStage.classList.remove("is-unveiling");
     if (whoamiUnveilStage) whoamiUnveilStage.classList.remove("is-unveiling");
     if (flightStage) flightStage.classList.remove("is-flying");
     if (spotlightCelebStage) spotlightCelebStage.classList.remove("is-celebrating");
@@ -1412,6 +1516,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!VIEWS[targetId]) return;
     stopSpotlightDotsFx();
     stopWhoamiInspiringBeatFx();
+    stopAuthorDeskFx();
     stopJourneyMovieFx();
     teardownExploreHorizonScroll();
 
@@ -1437,7 +1542,7 @@ document.addEventListener("DOMContentLoaded", () => {
     Object.entries(VIEWS).forEach(([key, panel]) => {
       if (!panel) return;
       const isTarget = key === targetId;
-      panel.classList.remove("active", "enter-from-shutter", "enter-from-journey", "enter-from-whoami", "enter-from-back");
+      panel.classList.remove("active", "enter-from-shutter", "enter-from-journey", "enter-from-authordesk", "enter-from-whoami", "enter-from-back");
       panel.setAttribute("aria-hidden", String(!isTarget));
 
       if (isTarget) {
@@ -1456,6 +1561,11 @@ document.addEventListener("DOMContentLoaded", () => {
       requestAnimationFrame(() => initExploreHorizonScroll());
     } else if (targetId === "whoami") {
       setTimeout(startWhoamiInspiringBeatFx, 70);
+    } else if (targetId === "authordesk") {
+      setTimeout(() => {
+        startAuthorDeskFx();
+        updateAuthorDeskScrollBooks();
+      }, 70);
     } else if (targetId === "journey") {
       setTimeout(() => {
         startJourneyMovieFx();
@@ -1506,6 +1616,14 @@ document.addEventListener("DOMContentLoaded", () => {
       if (cardContainer) { void cardContainer.offsetWidth; cardContainer.classList.add("is-card-rewinding"); }
       transitionTimers.push(setTimeout(() => activateView(targetId, "enter-from-back"), 210));
       transitionTimers.push(setTimeout(resetAllOverlays, 760));
+      return;
+    }
+
+    if (transition === "authordesk") {
+      warpBoost = 4.2;
+      if (authorDeskStage) { void authorDeskStage.offsetWidth; authorDeskStage.classList.add("is-unveiling"); }
+      transitionTimers.push(setTimeout(() => activateView(targetId, "enter-from-authordesk"), 540));
+      transitionTimers.push(setTimeout(resetAllOverlays, 1220));
       return;
     }
 
@@ -1565,7 +1683,13 @@ document.addEventListener("DOMContentLoaded", () => {
       const target = btn.getAttribute("data-nav-target");
       if (!target) return;
       const transition =
-        target === "whoami" ? "whoami" : target === "journey" ? "journey" : "standard";
+        target === "whoami"
+          ? "whoami"
+          : target === "journey"
+          ? "journey"
+          : target === "authordesk"
+          ? "authordesk"
+          : "standard";
       navigateTo(target, { transition, pushHistory: true });
     });
   });
@@ -1702,7 +1826,10 @@ document.addEventListener("DOMContentLoaded", () => {
         } catch (e) {}
 
         if (currentView === "whoami") startWhoamiInspiringBeatFx();
-        else if (currentView === "journey") {
+        else if (currentView === "authordesk") {
+          startAuthorDeskFx();
+          updateAuthorDeskScrollBooks();
+        } else if (currentView === "journey") {
           startJourneyMovieFx();
           startJourneyPopperLoop();
         } else if (currentView === "spotlight" || currentView === "retailking") startSpotlightDotsFx();
