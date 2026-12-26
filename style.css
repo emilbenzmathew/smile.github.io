@@ -1514,13 +1514,26 @@ body.solaris-theme .theme-toggle {
 
 .view-panel.active.enter-from-shutter { animation: shutterArrivalEnter 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
 .view-panel.active.enter-from-journey { animation: journeyArrivalEnter 0.82s cubic-bezier(0.16, 1, 0.3, 1) both; }
-.view-panel.active.enter-from-authordesk { animation: adArrivalEnter 0.84s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.view-panel.active.enter-from-authordesk { animation: adArrivalEnter 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
 .view-panel.active.enter-from-whoami { animation: whoamiArrivalEnter 0.85s cubic-bezier(0.16, 1, 0.3, 1) both; }
 .view-panel.active.enter-from-back { animation: backReturnClassicEnter 0.65s cubic-bezier(0.16, 1, 0.3, 1) both; }
 
 .view-panel.active .reveal-item {
   animation: classicContentReveal 0.72s cubic-bezier(0.16, 1, 0.3, 1)
     calc(0.05s + var(--ri, 0) * 0.075s) both;
+}
+
+.authordesk-view.active .ad-eyebrow {
+  animation: adTextUnfold 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both;
+}
+.authordesk-view.active .ad-display-title {
+  animation: adTextUnfold 0.92s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both;
+}
+.authordesk-view.active .ad-display-subtitle {
+  animation: adTextUnfold 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.44s both;
+}
+.authordesk-view.active .ad-scroll-cue {
+  animation: adTextUnfold 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.62s both;
 }
 
 /* ==========================================================================
@@ -2603,7 +2616,7 @@ body.solaris-theme .whoami-mantra { background: rgba(4, 24, 36, 0.64); }
 }
 
 /* ==========================================================================
-   VIEW 3B: THE AUTHOR DESK — THEME-SYNCED + LIVE HAND-WRITING BG
+   VIEW 3B: THE AUTHOR DESK — LIVE TABLE BG + CLOSED-FIRST 3D BOOKS
    ========================================================================== */
 .authordesk-view {
   --ad-paper: #eef6ff;
@@ -2642,34 +2655,86 @@ body.solaris-theme .authordesk-view {
   overflow: hidden;
 }
 
+.ad-desk-surface {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, rgba(4, 10, 22, 0.35) 55%, rgba(2, 6, 14, 0.72) 100%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(56, 189, 248, 0.025) 0px,
+      rgba(56, 189, 248, 0.025) 1px,
+      transparent 1px,
+      transparent 68px
+    );
+}
+
 .ad-paper-sheet {
   position: absolute;
   width: 240px;
   height: 310px;
   border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: repeating-linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.03) 0px,
-    rgba(255, 255, 255, 0.03) 1px,
-    transparent 1px,
-    transparent 24px
-  );
-  opacity: 0.42;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01)),
+    repeating-linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.045) 0px,
+      rgba(255, 255, 255, 0.045) 1px,
+      transparent 1px,
+      transparent 24px
+    );
+  opacity: 0.46;
 }
 
 .ad-paper-sheet--a {
-  top: 7%;
+  top: 6%;
   left: -48px;
   transform: rotate(-11deg);
   animation: adSheetDriftA 14s ease-in-out infinite alternate;
 }
 
 .ad-paper-sheet--b {
-  bottom: 8%;
+  bottom: 10%;
   right: -54px;
   transform: rotate(12deg);
   animation: adSheetDriftB 16s ease-in-out infinite alternate;
+}
+
+.ad-paper-sheet--c {
+  top: 46%;
+  left: 56%;
+  width: 200px;
+  height: 260px;
+  transform: rotate(-6deg);
+  opacity: 0.24;
+  animation: adSheetDriftA 18s ease-in-out infinite alternate-reverse;
+}
+
+.ad-desk-notebook {
+  position: absolute;
+  left: -36px;
+  top: 52%;
+  width: 190px;
+  height: 135px;
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.04) 49%, rgba(0, 0, 0, 0.35) 50%, rgba(255, 255, 255, 0.04) 51%);
+  transform: rotate(-8deg);
+  opacity: 0.32;
+}
+
+.ad-desk-inkwell {
+  position: absolute;
+  right: 26px;
+  bottom: 42px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.22), rgba(11, 17, 32, 0.85) 75%);
+  box-shadow: 0 0 24px rgba(56, 189, 248, 0.22);
+  opacity: 0.45;
 }
 
 .ad-writing-hand-svg {
@@ -2678,7 +2743,7 @@ body.solaris-theme .authordesk-view {
   top: 18%;
   width: min(460px, 78vw);
   height: auto;
-  opacity: 0.34;
+  opacity: 0.36;
   filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.25));
 }
 
@@ -2688,7 +2753,7 @@ body.solaris-theme .authordesk-view {
   stroke-linecap: round;
   stroke-dasharray: 420;
   stroke-dashoffset: 420;
-  opacity: 0.55;
+  opacity: 0.58;
   animation: adInkWriteLoop 9.5s ease-in-out infinite;
 }
 
@@ -2877,7 +2942,7 @@ body.solaris-theme .ad-ambient-glow--top {
   width: 210px;
   height: 256px;
   margin: 0 auto;
-  perspective: 1450px;
+  perspective: 1500px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2899,17 +2964,22 @@ body.solaris-theme .ad-book-pedestal {
   background: radial-gradient(ellipse at center, rgba(45, 212, 191, 0.38), rgba(0, 0, 0, 0.85) 74%);
 }
 
+/* Subtle 3D idle tilt + scroll-driven open/close */
 .ad-book-3d {
   position: relative;
   width: 154px;
   height: 214px;
   transform-style: preserve-3d;
   transform:
-    rotateX(calc(16deg - var(--book-progress, 0) * 8deg))
-    rotateY(calc(-24deg + var(--book-progress, 0) * 18deg))
-    translateX(calc(var(--book-progress, 0) * 26px));
-  transition: transform 0.12s ease-out;
+    rotateX(calc(14deg - var(--book-progress, 0) * 7deg))
+    rotateY(calc(-22deg + var(--book-progress, 0) * 16deg))
+    translateX(calc(var(--book-progress, 0) * 24px));
+  transition: transform 0.14s ease-out;
+  animation: adBookIdleTilt 6.4s ease-in-out infinite alternate;
 }
+
+.ad-book-chapter--alt .ad-book-3d { animation-delay: -2.1s; }
+.ad-book-chapter:nth-child(3) .ad-book-3d { animation-delay: -4.2s; }
 
 .ad-book-back {
   position: absolute;
@@ -2965,25 +3035,25 @@ body.solaris-theme .ad-book-pedestal {
   align-items: center;
   justify-content: center;
   padding: 0.85rem;
-  transition: transform 0.12s ease-out;
+  transition: transform 0.14s ease-out;
 }
 
 .ad-book-leaf--3 {
-  transform: translateZ(-10px) rotateY(calc(var(--book-progress, 0) * -22deg));
+  transform: translateZ(-10px) rotateY(calc(var(--book-progress, 0) * -18deg));
 }
 
 .ad-book-leaf--2 {
-  transform: translateZ(-4px) rotateY(calc(var(--book-progress, 0) * -58deg));
+  transform: translateZ(-4px) rotateY(calc(var(--book-progress, 0) * -46deg));
 }
 
 .ad-book-leaf--1 {
-  transform: translateZ(2px) rotateY(calc(var(--book-progress, 0) * -96deg));
+  transform: translateZ(2px) rotateY(calc(var(--book-progress, 0) * -78deg));
 }
 
 .ad-leaf-content {
   text-align: center;
   color: var(--ad-ink);
-  opacity: calc(max(0, (var(--book-progress, 0) - 0.18) * 1.4));
+  opacity: calc(max(0, (var(--book-progress, 0) - 0.24) * 1.45));
   transition: opacity 0.16s ease;
 }
 
@@ -3024,16 +3094,60 @@ body.solaris-theme .ad-leaf-roman { color: #0d9488; }
   color: #1e293b;
 }
 
+/* Front & Inner Liner Faces (No Mirror Clipping) */
 .ad-book-cover-hinge {
   position: absolute;
   inset: 0;
   border-radius: 4px 12px 12px 4px;
-  overflow: hidden;
+  transform-style: preserve-3d;
   transform-origin: left center;
-  transform: translateZ(10px) rotateY(calc(var(--book-progress, 0) * -134deg));
+  transform: translateZ(10px) rotateY(calc(var(--book-progress, 0) * -128deg));
   box-shadow: 10px 14px 28px rgba(0, 0, 0, 0.65);
+  transition: transform 0.14s ease-out;
+}
+
+.ad-cover-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px 12px 12px 4px;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.ad-cover-face--front {
   border: 1px solid rgba(255, 255, 255, 0.24);
-  transition: transform 0.12s ease-out;
+}
+
+.ad-cover-face--back {
+  transform: rotateY(180deg);
+  background: linear-gradient(145deg, #0b162c, #13274a);
+  border: 1px solid var(--border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.ad-cover-inner-liner {
+  text-align: center;
+  color: var(--accent-ice);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.ad-cover-inner-liner span {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.22em;
+  color: var(--accent-primary);
+}
+
+.ad-cover-inner-liner strong {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1rem;
+  font-weight: 700;
 }
 
 .ad-book-cover-img {
@@ -4121,8 +4235,18 @@ body.solaris-theme .social-card:hover { box-shadow: 0 14px 30px -10px rgba(20, 1
 }
 
 @keyframes adArrivalEnter {
-  0% { opacity: 0; transform: translateY(18px) scale(0.98); }
+  0% { opacity: 0; transform: translateY(22px) scale(0.975); }
   100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes adTextUnfold {
+  0% { opacity: 0; transform: translateY(16px) scale(0.985); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes adBookIdleTilt {
+  0% { margin-top: 0px; }
+  100% { margin-top: -6px; }
 }
 
 @keyframes adCuePulse {
