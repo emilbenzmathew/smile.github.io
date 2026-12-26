@@ -1,5 +1,5 @@
 /* ==========================================================================
-   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW (v113.3)
+   COSMIC EXECUTIVE FOUNDER THEME — EMIL BENZ MATHEW (v119)
    Theme 1: Cosmic Cyan (Default)
    Theme 2: Aquatic Acoustic Ocean (Moon Toggle)
    ========================================================================== */
@@ -1612,32 +1612,6 @@ body.solaris-theme .orbit-light-btn {
   animation-delay: 0s, -2.8s !important;
 }
 
-.orbit-light-btn--front-sweep {
-  overflow: hidden;
-  isolation: isolate;
-}
-
-.orbit-light-btn--front-sweep::after {
-  content: "";
-  position: absolute;
-  top: -20%;
-  left: -120%;
-  width: 68%;
-  height: 140%;
-  background: linear-gradient(
-    115deg,
-    transparent 12%,
-    rgba(255, 255, 255, 0.14) 36%,
-    rgba(255, 255, 255, 0.56) 50%,
-    rgba(255, 255, 255, 0.14) 64%,
-    transparent 88%
-  );
-  transform: skewX(-22deg);
-  animation: frontWhiteLightSweep 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-  z-index: 3;
-  pointer-events: none;
-}
-
 .orbit-btn-label,
 .orbit-btn-arrow {
   position: relative;
@@ -2616,7 +2590,7 @@ body.solaris-theme .whoami-mantra { background: rgba(4, 24, 36, 0.64); }
 }
 
 /* ==========================================================================
-   VIEW 3B: THE AUTHOR DESK — LIVE TABLE BG + CLOSED-FIRST 3D BOOKS
+   VIEW 3B: THE AUTHOR DESK — LIVE BOOKS & PAPERS BG + 3D BOOKS
    ========================================================================== */
 .authordesk-view {
   --ad-paper: #eef6ff;
@@ -2674,17 +2648,17 @@ body.solaris-theme .authordesk-view {
   width: 240px;
   height: 310px;
   border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.09);
   background:
-    linear-gradient(160deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01)),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.01)),
     repeating-linear-gradient(
       180deg,
-      rgba(255, 255, 255, 0.045) 0px,
-      rgba(255, 255, 255, 0.045) 1px,
+      rgba(255, 255, 255, 0.04) 0px,
+      rgba(255, 255, 255, 0.04) 1px,
       transparent 1px,
       transparent 24px
     );
-  opacity: 0.46;
+  opacity: 0.42;
 }
 
 .ad-paper-sheet--a {
@@ -2695,7 +2669,7 @@ body.solaris-theme .authordesk-view {
 }
 
 .ad-paper-sheet--b {
-  bottom: 10%;
+  bottom: 12%;
   right: -54px;
   transform: rotate(12deg);
   animation: adSheetDriftB 16s ease-in-out infinite alternate;
@@ -2707,72 +2681,67 @@ body.solaris-theme .authordesk-view {
   width: 200px;
   height: 260px;
   transform: rotate(-6deg);
-  opacity: 0.24;
+  opacity: 0.22;
   animation: adSheetDriftA 18s ease-in-out infinite alternate-reverse;
 }
+
+.ad-desk-books-stack {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  opacity: 0.26;
+}
+
+.ad-desk-books-stack span {
+  display: block;
+  border-radius: 4px;
+  border: 1px solid var(--border-subtle);
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.16), rgba(15, 23, 42, 0.72));
+}
+
+.ad-desk-books-stack--left {
+  left: 16px;
+  top: 28%;
+  transform: rotate(-7deg);
+}
+
+.ad-desk-books-stack--left span:nth-child(1) { width: 112px; height: 15px; }
+.ad-desk-books-stack--left span:nth-child(2) { width: 98px; height: 13px; margin-left: 8px; }
+.ad-desk-books-stack--left span:nth-child(3) { width: 122px; height: 16px; }
+
+.ad-desk-books-stack--right {
+  right: 18px;
+  top: 56%;
+  transform: rotate(6deg);
+}
+
+.ad-desk-books-stack--right span:nth-child(1) { width: 108px; height: 14px; }
+.ad-desk-books-stack--right span:nth-child(2) { width: 92px; height: 12px; margin-left: 10px; }
 
 .ad-desk-notebook {
   position: absolute;
   left: -36px;
-  top: 52%;
+  top: 62%;
   width: 190px;
   height: 135px;
   border-radius: 14px;
   border: 1px solid var(--border-subtle);
   background: linear-gradient(90deg, rgba(255, 255, 255, 0.04) 49%, rgba(0, 0, 0, 0.35) 50%, rgba(255, 255, 255, 0.04) 51%);
   transform: rotate(-8deg);
-  opacity: 0.32;
-}
-
-.ad-desk-inkwell {
-  position: absolute;
-  right: 26px;
-  bottom: 42px;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 1px solid var(--border-strong);
-  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.22), rgba(11, 17, 32, 0.85) 75%);
-  box-shadow: 0 0 24px rgba(56, 189, 248, 0.22);
-  opacity: 0.45;
-}
-
-.ad-writing-hand-svg {
-  position: absolute;
-  right: -28px;
-  top: 18%;
-  width: min(460px, 78vw);
-  height: auto;
-  opacity: 0.36;
-  filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.25));
-}
-
-.ad-ink-line {
-  stroke: var(--accent-primary);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-dasharray: 420;
-  stroke-dashoffset: 420;
-  opacity: 0.58;
-  animation: adInkWriteLoop 9.5s ease-in-out infinite;
-}
-
-.ad-ink-line--2 { animation-delay: -3.1s; }
-.ad-ink-line--3 { animation-delay: -6.2s; }
-
-.ad-hand-pen-group {
-  animation: adHandWriteMotion 6.2s ease-in-out infinite;
+  opacity: 0.28;
 }
 
 .ad-ambient-glow {
   position: absolute;
-  width: 340px;
-  height: 340px;
+  width: 280px;
+  height: 280px;
   border-radius: 50%;
   filter: blur(96px);
   pointer-events: none;
   z-index: 0;
-  opacity: 0.26;
+  opacity: 0.24;
+  overflow: hidden;
 }
 
 .ad-ambient-glow--top {
@@ -2789,7 +2758,7 @@ body.solaris-theme .ad-ambient-glow--top {
 .ad-ambient-glow--bottom {
   bottom: -140px;
   right: -80px;
-  background: radial-gradient(circle, rgba(129, 140, 248, 0.4), transparent 72%);
+  background: radial-gradient(circle, rgba(129, 140, 248, 0.38), transparent 72%);
 }
 
 .ad-grain-overlay {
@@ -2797,9 +2766,9 @@ body.solaris-theme .ad-ambient-glow--top {
   inset: 0;
   pointer-events: none;
   z-index: 1;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 0);
   background-size: 22px 22px;
-  opacity: 0.42;
+  opacity: 0.36;
 }
 
 .ad-editorial-shell {
@@ -2914,11 +2883,11 @@ body.solaris-theme .ad-ambient-glow--top {
   border-radius: 26px;
   background:
     linear-gradient(155deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015)),
-    rgba(9, 16, 33, 0.78);
+    rgba(9, 16, 33, 0.82);
   border: 1px solid var(--border-subtle);
   box-shadow: 0 28px 64px -26px rgba(0, 0, 0, 0.9),
     inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  overflow: visible;
+  overflow: hidden;
   transition: border-color 0.45s ease, box-shadow 0.45s ease;
 }
 
@@ -4264,19 +4233,6 @@ body.solaris-theme .social-card:hover { box-shadow: 0 14px 30px -10px rgba(20, 1
   100% { transform: translateY(-18px) rotate(9deg); }
 }
 
-@keyframes adInkWriteLoop {
-  0%, 12% { stroke-dashoffset: 420; opacity: 0.18; }
-  58%, 82% { stroke-dashoffset: 0; opacity: 0.72; }
-  100% { stroke-dashoffset: -420; opacity: 0.12; }
-}
-
-@keyframes adHandWriteMotion {
-  0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
-  25% { transform: translate(-18px, 6px) rotate(-2deg); }
-  50% { transform: translate(-34px, 12px) rotate(1.5deg); }
-  75% { transform: translate(-14px, 18px) rotate(-1.5deg); }
-}
-
 @keyframes jrnStageFade {
   0% { opacity: 0; }
   18% { opacity: 1; }
@@ -4363,12 +4319,6 @@ body.solaris-theme .social-card:hover { box-shadow: 0 14px 30px -10px rgba(20, 1
 @keyframes kmAuroraSweepLoop {
   0%, 32% { transform: translateX(-140%); }
   68%, 100% { transform: translateX(140%); }
-}
-
-@keyframes frontWhiteLightSweep {
-  0%, 38% { left: -120%; opacity: 0; }
-  50% { opacity: 1; }
-  88%, 100% { left: 175%; opacity: 0; }
 }
 
 @keyframes orbitBorderRotate {
