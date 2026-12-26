@@ -12,7 +12,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=113" type="text/css" />
+    <link rel="stylesheet" href="style.css?v=115" type="text/css" />
   </head>
   <body style="background-color:#03050c;color:#ffffff;">
     <!-- Deep-Space, Aquatic & Nebula Live Background -->
@@ -153,7 +153,7 @@
               <path d="M12 17v4" />
               <path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" />
               <path d="M7 6H4v2a3 3 0 0 0 3 3" />
-              <path d="M17 6h3v2a3 3 0 0 1-3 3" />
+              <path d="M17 6h3v2a3 0 0 1-3 3" />
             </svg>
           </span>
           <span class="nav-label">Achievements</span>
@@ -758,29 +758,34 @@
           </div>
 
           <!-- ==============================================================
-               VIEW 3B: THE AUTHOR DESK (3D CHILDREN'S BOOKS SHOWCASE)
+               VIEW 3B: THE AUTHOR DESK (3D OPEN/CLOSE BOOKS SHOWCASE)
                ============================================================== -->
           <div class="view-panel authordesk-view" id="authordesk-view" data-view="authordesk" aria-hidden="true">
+            <div class="authordesk-sparkles" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+
             <div class="section-header reveal-item" style="--ri: 0">
               <span class="section-kicker">PUBLISHED AUTHOR &bull; 3 CHILDREN&rsquo;S BOOKS</span>
               <h2 class="authordesk-title">The Author Desk</h2>
               <p class="section-subtitle">
-                Three worlds born from imagination&mdash;hover or tilt any 3D book to feel the pages come alive.
+                Three worlds born from imagination&mdash;hover or tap any book to watch the cover open and reveal the pages.
               </p>
             </div>
 
             <div class="authordesk-grid reveal-item" style="--ri: 1">
               <!-- Book 1 -->
               <article class="author-book-card">
-                <div class="book-3d-stage">
-                  <div class="book-3d-object book-3d-object--quest">
-                    <div class="book-3d-spine">THE MAGICAL QUEST</div>
-                    <div class="book-3d-pages"></div>
-                    <div class="book-3d-front">
-                      <span class="book-3d-tag">Fantasy Quest</span>
-                      <span class="book-3d-glyph">&#10024;&#129517;</span>
-                      <strong class="book-3d-name">The Magical Quest</strong>
-                      <span class="book-3d-by">Emil Benz Mathew</span>
+                <div class="book-open-stage">
+                  <div class="book-open-3d">
+                    <div class="book-back-board"></div>
+                    <div class="book-leaf book-leaf--3"></div>
+                    <div class="book-leaf book-leaf--2"></div>
+                    <div class="book-leaf book-leaf--1">
+                      <span class="book-inner-note">Chapter I<br />Unlocks</span>
+                    </div>
+                    <div class="book-front-hinge">
+                      <img src="book-quest.jpg" alt="The Magical Quest Book Cover" class="book-cover-photo" />
                     </div>
                   </div>
                 </div>
@@ -802,15 +807,16 @@
 
               <!-- Book 2 -->
               <article class="author-book-card">
-                <div class="book-3d-stage">
-                  <div class="book-3d-object book-3d-object--meow">
-                    <div class="book-3d-spine">THE MAJESTIC MEOW</div>
-                    <div class="book-3d-pages"></div>
-                    <div class="book-3d-front">
-                      <span class="book-3d-tag">Royal Tales</span>
-                      <span class="book-3d-glyph">&#128081;&#128049;</span>
-                      <strong class="book-3d-name">The Majestic Meow</strong>
-                      <span class="book-3d-by">Emil Benz Mathew</span>
+                <div class="book-open-stage">
+                  <div class="book-open-3d">
+                    <div class="book-back-board"></div>
+                    <div class="book-leaf book-leaf--3"></div>
+                    <div class="book-leaf book-leaf--2"></div>
+                    <div class="book-leaf book-leaf--1">
+                      <span class="book-inner-note">Royal<br />Chronicles</span>
+                    </div>
+                    <div class="book-front-hinge">
+                      <img src="book-meow.jpg" alt="The Majestic Meow Book Cover" class="book-cover-photo" />
                     </div>
                   </div>
                 </div>
@@ -832,15 +838,16 @@
 
               <!-- Book 3 -->
               <article class="author-book-card">
-                <div class="book-3d-stage">
-                  <div class="book-3d-object book-3d-object--dragon">
-                    <div class="book-3d-spine">ANCIENT DRAGON</div>
-                    <div class="book-3d-pages"></div>
-                    <div class="book-3d-front">
-                      <span class="book-3d-tag">Myth &amp; Legend</span>
-                      <span class="book-3d-glyph">&#128009;&#128293;</span>
-                      <strong class="book-3d-name">Whispers of the Ancient Chinese Dragon</strong>
-                      <span class="book-3d-by">Emil Benz Mathew</span>
+                <div class="book-open-stage">
+                  <div class="book-open-3d">
+                    <div class="book-back-board"></div>
+                    <div class="book-leaf book-leaf--3"></div>
+                    <div class="book-leaf book-leaf--2"></div>
+                    <div class="book-leaf book-leaf--1">
+                      <span class="book-inner-note">Ancient<br />Legends</span>
+                    </div>
+                    <div class="book-front-hinge">
+                      <img src="book-dragon.jpg" alt="Whispers of the Ancient Chinese Dragon Book Cover" class="book-cover-photo" />
                     </div>
                   </div>
                 </div>
@@ -1578,6 +1585,6 @@
 
     <audio id="whoami-piano-audio" src="Whoami_audio.mp3" loop preload="auto"></audio>
     <audio id="journey-audio" src="Journey.mp3" loop preload="auto"></audio>
-    <script src="app.js?v=113"></script>
+    <script src="app.js?v=115"></script>
   </body>
 </html>
